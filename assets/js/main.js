@@ -108,7 +108,7 @@
     function closeAll(except) { items.forEach(function (it) { if (it !== except) { it.classList.remove("open"); $("button", it).setAttribute("aria-expanded", "false"); } }); }
     items.forEach(function (it) {
       var b = $("button", it);
-      b.addEventListener("click", function () { var o = !it.classList.contains("open"); closeAll(it); it.classList.toggle("open", o); b.setAttribute("aria-expanded", o); });
+      b.addEventListener("click", function () { var o = canHover.matches ? true : !it.classList.contains("open"); /* on desktop hover has already opened it, so a click must not toggle it shut */ closeAll(it); it.classList.toggle("open", o); b.setAttribute("aria-expanded", o); });
       it.addEventListener("mouseenter", function () { if (canHover.matches) { closeAll(it); it.classList.add("open"); b.setAttribute("aria-expanded", "true"); } });
       it.addEventListener("mouseleave", function () { if (canHover.matches) { it.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
     });

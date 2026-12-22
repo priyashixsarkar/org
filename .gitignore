@@ -1,0 +1,10 @@
+# local secrets and settings - never commit
+.env
+.env.*
+!.env.example
+
+# editor / OS noise
+.vscode/
+.DS_Store
+Thumbs.db
+node_modules/

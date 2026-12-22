@@ -10,6 +10,12 @@
   var sectorName = function (id) { var s = D.sectors.filter(function (x) { return x.id === id; })[0]; return s ? s.name : id; };
   var IMGS = ["assets/img/hero-touch.jpg", "assets/img/hero-network.jpg", "assets/img/hero-spiral.jpg", "assets/img/hero-idea.jpg"];
   var pick = function (i) { return IMGS[i % IMGS.length]; };
+  /* generated photos (npm run images -> assets/img/photos/<key>.jpg); the old image is the fallback until they exist */
+  var PH = "assets/img/photos/";
+  var TOPIC = { "aai-renewal": "topic-airport", digital: "topic-digital", sustain: "topic-sustain", "ev-bus": "topic-ev-bus", nigeria: "topic-retail-africa", ageing: "topic-ageing", traceability: "topic-traceability", "computer-vision": "topic-computer-vision", "tier-cities": "topic-tier-cities" };
+  var INSIGHT = ["topic-research-infra", "topic-regulation", "topic-passengers"];
+  var photo = function (key, i) { return { src: PH + key + ".jpg", fb: pick(i) }; };
+  var imgTag = function (p, attrs) { return typeof p === "string" ? '<img src="' + p + '" alt="" loading="lazy"' + (attrs || "") + ">" : '<img src="' + p.src + '" data-fb="' + p.fb + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy"' + (attrs || "") + ">"; };
 
   /* ── icons ── */
   var S = 'viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"';
@@ -167,7 +173,7 @@
   function hero() {
     var root = $("#hero"); if (!root) return;
     var slides = $$(".hero-slide", root), dotsEl = $(".dots", root), cnt = $(".counter", root), cur = 0, timer;
-    slides.forEach(function (s, i) { $(".hero-bg", s).style.backgroundImage = "url(" + s.getAttribute("data-bg") + ")"; var b = document.createElement("button"); b.setAttribute("aria-label", "Show slide " + (i + 1)); b.addEventListener("click", function () { go(i, true); }); dotsEl.appendChild(b); });
+    slides.forEach(function (s, i) { $(".hero-bg", s).style.backgroundImage = s.getAttribute("data-bg").split("|").map(function (u) { return "url(" + u + ")"; }).join(","); var b = document.createElement("button"); b.setAttribute("aria-label", "Show slide " + (i + 1)); b.addEventListener("click", function () { go(i, true); }); dotsEl.appendChild(b); });
     function go(i, user) {
       cur = (i + slides.length) % slides.length;
       slides.forEach(function (s, k) { s.classList.toggle("active", k === cur); s.setAttribute("aria-hidden", k !== cur); $$("a,button", s).forEach(function (a) { a.tabIndex = k === cur ? 0 : -1; }); });
@@ -177,7 +183,7 @@
     function restart() { clearInterval(timer); if (!reduced) timer = setInterval(function () { go(cur + 1); }, 7500); }
     root.addEventListener("mouseenter", function () { clearInterval(timer); }); root.addEventListener("mouseleave", restart); root.addEventListener("focusin", function () { clearInterval(timer); });
     go(0); restart();
-    var wn = $("#hero-news-list"); if (wn) wn.innerHTML = D.updates.slice(0, 4).map(function (u, i) { return '<a class="news-card" href="update.html?id=' + u.id + '"><img src="' + pick(i) + '" alt="" loading="lazy"><span><span class="tag">New</span><span class="t">' + esc(u.title) + "</span></span></a>"; }).join("");
+    var wn = $("#hero-news-list"); if (wn) wn.innerHTML = D.updates.slice(0, 4).map(function (u, i) { return '<a class="news-card" href="update.html?id=' + u.id + '">' + imgTag(photo(TOPIC[u.id] || "", i)) + '<span><span class="tag">New</span><span class="t">' + esc(u.title) + "</span></span></a>"; }).join("");
   }
 
   function counters() {
@@ -192,6 +198,33 @@
     var els = $$(".reveal"); if (!("IntersectionObserver" in window) || reduced) { els.forEach(function (e) { e.classList.add("in"); }); return; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .1 });
     els.forEach(function (e) { io.observe(e); });
+  }
+
+  /* cards: staggered entrance when scrolled into view, plus hover effects (lift, sheen that follows the cursor, accent bar) */
+  function cardMotion() {
+    var ALL = ".cc,.t-card,.res,.card,.project,.value,.person,.svc-card,.prod,.step,.gal-card,.sector,.job,.compare>div,.stat-cards>*,.trust .box,.sol-card,.news-card,.update-card";
+    var NOFX = ".res,.sol-card,.news-card,.compare>div,.trust .box,.update-card";
+    var io = ("IntersectionObserver" in window && !reduced) ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); } }); }, { threshold: .12 }) : null;
+    function scan() {
+      $$(ALL).forEach(function (c) {
+        if (c.hasAttribute("data-m")) return; c.setAttribute("data-m", "");
+        if (!c.matches(NOFX)) c.classList.add("fx");
+        if (!io) return;
+        var sibs = Array.prototype.filter.call(c.parentNode.children, function (x) { return x.matches(ALL); });
+        c.style.setProperty("--d", Math.min(sibs.indexOf(c), 6));
+        c.classList.add("card-anim"); io.observe(c);
+      });
+    }
+    scan();
+    /* cards that are drawn later (gallery filters, carousels) get the same treatment */
+    var main = $("main") || document.body, t = 0;
+    if ("MutationObserver" in window) new MutationObserver(function () { clearTimeout(t); t = setTimeout(scan, 60); }).observe(main, { childList: true, subtree: true });
+    if (!io) return;
+    var raf = 0;
+    document.addEventListener("mousemove", function (e) {
+      var c = e.target.closest && e.target.closest(".fx"); if (!c || raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; var r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+    });
   }
 
   /* solution cards: hover flips on desktop; on touch screens a tap flips (and flips back) */
@@ -247,14 +280,14 @@
   function projectCard(p) {
     return '<article class="project"><span class="meta">' + esc(p.client) + "</span><h3>" + esc(p.title) + "</h3><p>" + esc(p.summary) + '</p><div class="scale"><span>' + esc(p.scale) + '</span><a class="arrow-link" href="case.html?id=' + p.id + '" aria-label="Case summary: ' + esc(p.title) + '">Case</a></div></article>';
   }
-  function resCard(href, img, tagCls, tag, title, p, foot) { return '<a class="res" href="' + href + '"><img src="' + img + '" alt="" loading="lazy"><span class="tag ' + tagCls + '">' + tag + '</span><div class="rb"><h3>' + esc(title) + "</h3>" + (p ? "<p>" + esc(p) + "</p>" : "") + (foot ? "<small>" + foot + "</small>" : "") + "</div></a>"; }
+  function resCard(href, img, tagCls, tag, title, p, foot) { return '<a class="res" href="' + href + '">' + imgTag(img) + '<span class="tag ' + tagCls + '">' + tag + '</span><div class="rb"><h3>' + esc(title) + "</h3>" + (p ? "<p>" + esc(p) + "</p>" : "") + (foot ? "<small>" + foot + "</small>" : "") + "</div></a>"; }
 
   function home() {
     var sp = $("#home-projects"); if (sp) sp.innerHTML = D.projects.slice(0, 8).map(projectCard).join("");
     var rs = $("#home-resources"); if (rs) {
       var out = [];
-      D.updates.slice(0, 3).forEach(function (u, i) { out.push(resCard("update.html?id=" + u.id, pick(i + 1), "cta", "Update", u.title, "", u.year + " \u00B7 " + esc(u.sector))); });
-      D.blogs.forEach(function (b, i) { out.push(resCard("events-media.html#insights", pick(i), "dark", "Blog", b.title, "", esc(b.cat))); });
+      D.updates.slice(0, 3).forEach(function (u, i) { out.push(resCard("update.html?id=" + u.id, photo(TOPIC[u.id], i + 1), "cta", "Update", u.title, "", u.year + " \u00B7 " + esc(u.sector))); });
+      D.blogs.forEach(function (b, i) { out.push(resCard("events-media.html#insights", photo(TOPIC[b.id], i), "dark", "Blog", b.title, "", esc(b.cat))); });
       rs.innerHTML = out.join("");
     }
     var fl = $("#flags"); if (fl) fl.innerHTML = [["ng", "Nigeria"], ["bd", "Bangladesh"], ["lk", "Sri Lanka"], ["np", "Nepal"]].map(function (f) { return '<div class="flag">' + flagSvg(f[0]) + "<span>" + f[1] + "</span></div>"; }).join("");
@@ -341,7 +374,7 @@
     $("#u-more").innerHTML = others.map(function (x) { return '<a class="list-card" href="update.html?id=' + x.id + '"><span class="when">' + x.year + "</span><h3>" + esc(x.title) + '</h3><span class="arrow-link">Read more</span></a>'; }).join("");
   }
   function events() {
-    var a = $("#insights-grid"); if (a) a.innerHTML = D.insights.map(function (i, k) { return resCard("updates.html", pick(k + 1), k === 2 ? "accent" : "brand", i.cat, i.title, i.summary, ""); }).join("");
+    var a = $("#insights-grid"); if (a) a.innerHTML = D.insights.map(function (i, k) { return resCard("updates.html", photo(INSIGHT[k], k + 1), k === 2 ? "accent" : "brand", i.cat, i.title, i.summary, ""); }).join("");
     var p = $("#perspectives"); if (p) p.innerHTML = D.perspectives.map(function (x) { return '<article class="card"><span class="meta">' + esc(x.author) + " \u00B7 " + esc(x.role) + "</span><h3>" + esc(x.title) + "</h3></article>"; }).join("");
     var f = $("#newsletter"); if (f) f.addEventListener("submit", function (e) {
       e.preventDefault(); var inp = $("input", f), em = inp.value.trim();
@@ -371,5 +404,5 @@
   var runners = { home: home, about: about, work: work, case: casePage, updates: updatesPage, update: updatePage, events: events, careers: careers, contact: contact };
   if (runners[page]) runners[page]();
   $$("[data-carousel-host]").forEach(function (host) { var nav = $("[data-nav]", host); if (nav) nav.innerHTML = navBtns; carousel(host); });
-  hero(); counters(); reveal(); flipCards();
+  hero(); counters(); reveal(); flipCards(); cardMotion();
 })();

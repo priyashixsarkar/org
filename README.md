@@ -6,7 +6,8 @@ The website for ORG India (Operations Research Guild India Pvt. Ltd.), built as 
 - **Design:** modelled on https://tolunacorporate.com — navy utility bar, white sticky header with mega-menus, search and pill CTA, photographic hero with a frosted "What's new" panel, radial-gradient intro band, colour-header cards, dark solutions diagram, comparison panel, reasons-to-believe band, image resource carousel, bright-blue contact form band, navy footer, and photo-hero inner pages
 - **Brand colours (from the brief) mapped to Toluna's roles:** Toluna pink CTA -> ORG orange `#F5741E`; cyan -> ORG green `#48AE88`; bright blue -> ORG blue `#000297`. Change them in the `:root` variables at the top of `assets/css/styles.css`.
 - **Fonts:** Figtree (headings) and Raleway (body) from Google Fonts. Toluna's heading face, Sharp Sans, is proprietary, so Figtree is the closest free match.
-- **Photos:** all images come from orgindia.com (home slider images, team portraits, world map, logo). Team members without a published photo show initials.
+- **Photos:** the pages are wired to 27 AI-generated photos made with the Gemini API (see *Generating the photos* below). Until they are generated, the pages show the original orgindia.com images as a fallback. The logo, team portraits (real people) and world map are kept as they are on purpose. Team members without a published photo show initials.
+- **Card motion:** every card fades up in turn as it scrolls into view and, on hover, lifts, gets a light sheen that follows the cursor and an accent bar. The four Solutions cards flip. All of it is switched off for visitors who prefer reduced motion. Code: `cardMotion()` in `assets/js/main.js`, styles at the end of `assets/css/styles.css`.
 
 ## Run locally
 
@@ -30,6 +31,27 @@ Optional settings go in a `.env` file (copy `.env.example`).
 | `data/submissions.jsonl` | Where submissions are stored, one JSON record per line. Git-ignored. |
 
 If `FORM_ENDPOINT` is set, each submission is also forwarded there as JSON (with `FORM_API_KEY` as a bearer token if given), for example to a CRM or Zapier webhook.
+
+## Generating the photos (Gemini)
+
+1. Get a key at https://aistudio.google.com/apikey. Image models usually need billing enabled on the Google account (roughly 1 USD for all 27 photos).
+2. Add it to `.env` (never commit it): `GEMINI_API_KEY=your-key`
+3. Run:
+
+```powershell
+npm run images
+```
+
+Photos are saved to `assets/img/photos/<name>.jpg` and the pages pick them up automatically (refresh the browser). Then commit the new files.
+
+| Command | What it does |
+|---|---|
+| `npm run images` | Generates every photo that does not exist yet |
+| `npm run images -- --only hero-about,topic-airport --force` | Regenerates just those photos |
+| `npm run images -- --force` | Regenerates all photos |
+| `npm run images -- --list-models` | Lists the image models your key can use (set `GEMINI_IMAGE_MODEL` in `.env`) |
+
+What each photo shows is written in `scripts/image-manifest.js`: edit a prompt there to change a picture. The script only runs on your computer; the website itself never calls Gemini and never sees the key.
 
 ## Pages
 

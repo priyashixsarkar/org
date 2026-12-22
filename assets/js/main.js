@@ -194,6 +194,19 @@
     els.forEach(function (e) { io.observe(e); });
   }
 
+  /* solution cards: hover flips on desktop; on touch screens a tap flips (and flips back) */
+  function flipCards() {
+    var cards = $$(".sol-card"); if (!cards.length || !window.matchMedia("(hover: none)").matches) return;
+    cards.forEach(function (c) {
+      c.addEventListener("click", function (e) {
+        if (e.target.closest("a")) return;
+        var on = !c.classList.contains("is-flipped");
+        cards.forEach(function (o) { o.classList.remove("is-flipped"); });
+        c.classList.toggle("is-flipped", on); c.blur();
+      });
+    });
+  }
+
   /* ── enquiry forms (static hosting: opens the visitor's email app) ── */
   function bindEnquiry(form) {
     if (!form) return;
@@ -328,5 +341,5 @@
   var runners = { home: home, about: about, work: work, case: casePage, updates: updatesPage, update: updatePage, events: events, careers: careers, contact: contact };
   if (runners[page]) runners[page]();
   $$("[data-carousel-host]").forEach(function (host) { var nav = $("[data-nav]", host); if (nav) nav.innerHTML = navBtns; carousel(host); });
-  hero(); counters(); reveal();
+  hero(); counters(); reveal(); flipCards();
 })();

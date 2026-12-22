@@ -1,12 +1,17 @@
 {
   "name": "org-india-website",
   "version": "1.0.0",
-  "description": "ORG India website - static HTML/CSS/JS served by a small Node.js dev server",
+  "description": "ORG India website - a Node.js (Express) app serving the site and its form API",
   "private": true,
+  "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20.12"
   }
 }

@@ -207,7 +207,23 @@
     });
   }
 
-  /* ── enquiry forms (static hosting: opens the visitor's email app) ── */
+  /* ── forms: sent to the Node.js API (/api/...). On a static host or file:// there is no API,
+        so they fall back to opening the visitor's email app. ── */
+  function post(url, data) {
+    if (!window.fetch || location.protocol === "file:") return Promise.resolve({ offline: true });
+    return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }).then(function (r) {
+      if ([404, 405, 501].indexOf(r.status) > -1) return { offline: true };
+      return r.json().then(function (j) { return { ok: r.ok && j.ok, error: j.error }; }, function () { return { offline: true }; });
+    }, function () { return { offline: true }; });
+  }
+  function say(box, html, bad) {
+    if (!box) return; if (!box.hasAttribute("data-mail")) box.setAttribute("data-mail", box.innerHTML);
+    box.innerHTML = html; box.classList.toggle("bad", !!bad); box.classList.add("show"); box.focus();
+  }
+  function mailFallback(box, subject, body) {
+    if (box) { box.innerHTML = box.getAttribute("data-mail") || box.innerHTML; box.classList.remove("bad"); box.classList.add("show"); box.focus(); }
+    window.location.href = "mailto:" + D.contact.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
   function bindEnquiry(form) {
     if (!form) return;
     form.addEventListener("submit", function (e) {
@@ -215,10 +231,15 @@
       $$("[data-req]", form).forEach(function (f) { var v = f.value.trim(), bad = !v || (f.type === "email" && !/^\S+@\S+\.\S+$/.test(v)); f.parentElement.classList.toggle("has-error", bad); if (bad) ok = false; });
       if (!ok) { var first = $(".has-error input,.has-error textarea,.has-error select", form); if (first) first.focus(); return; }
       var d = {}; $$("input,select,textarea", form).forEach(function (f) { if ((f.type === "radio" && !f.checked) || !f.name) return; d[f.name] = f.value.trim(); });
-      var lines = []; Object.keys(d).forEach(function (k) { if (d[k] && k !== "message") lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ": " + d[k]); });
-      var body = lines.join("\n") + "\n\n" + (d.message || "");
-      var nt = $(".notice", form.parentElement); if (nt) { nt.classList.add("show"); nt.focus(); }
-      window.location.href = "mailto:" + D.contact.email + "?subject=" + encodeURIComponent("Website enquiry" + (d.about ? ": " + d.about : "")) + "&body=" + encodeURIComponent(body);
+      var btn = $("button[type=submit]", form), box = $(".notice", form.parentElement); if (btn) btn.disabled = true;
+      post("/api/enquiry", d).then(function (r) {
+        if (btn) btn.disabled = false;
+        if (r.ok) { say(box, "<strong>Thank you.</strong> We have received your enquiry and will get back to you soon."); form.reset(); }
+        else if (r.offline) {
+          var lines = []; Object.keys(d).forEach(function (k) { if (d[k] && k !== "message" && k !== "website") lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ": " + d[k]); });
+          mailFallback(box, "Website enquiry" + (d.about ? ": " + d.about : ""), lines.join("\n") + "\n\n" + (d.message || ""));
+        } else say(box, esc(r.error || "Sorry, something went wrong. Please try again."), true);
+      });
     });
   }
 
@@ -322,7 +343,16 @@
   function events() {
     var a = $("#insights-grid"); if (a) a.innerHTML = D.insights.map(function (i, k) { return resCard("updates.html", pick(k + 1), k === 2 ? "accent" : "brand", i.cat, i.title, i.summary, ""); }).join("");
     var p = $("#perspectives"); if (p) p.innerHTML = D.perspectives.map(function (x) { return '<article class="card"><span class="meta">' + esc(x.author) + " \u00B7 " + esc(x.role) + "</span><h3>" + esc(x.title) + "</h3></article>"; }).join("");
-    var f = $("#newsletter"); if (f) f.addEventListener("submit", function (e) { e.preventDefault(); var em = $("input", f).value.trim(); if (!/^\S+@\S+\.\S+$/.test(em)) { $("input", f).focus(); return; } location.href = "mailto:" + D.contact.email + "?subject=" + encodeURIComponent("Newsletter subscription") + "&body=" + encodeURIComponent("Please add " + em + " to the ORG India CXO newsletter."); });
+    var f = $("#newsletter"); if (f) f.addEventListener("submit", function (e) {
+      e.preventDefault(); var inp = $("input", f), em = inp.value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(em)) { inp.focus(); return; }
+      var box = $("#nl-notice"); if (!box) { box = document.createElement("p"); box.id = "nl-notice"; box.className = "notice"; box.setAttribute("role", "status"); box.setAttribute("tabindex", "-1"); box.style.cssText = "max-width:560px;margin:16px auto 0;text-align:left"; f.parentNode.insertBefore(box, f.nextSibling); }
+      post("/api/newsletter", { email: em }).then(function (r) {
+        if (r.ok) { f.reset(); say(box, "<strong>Thank you.</strong> You are on the list for the ORG India CXO newsletter."); }
+        else if (r.offline) location.href = "mailto:" + D.contact.email + "?subject=" + encodeURIComponent("Newsletter subscription") + "&body=" + encodeURIComponent("Please add " + em + " to the ORG India CXO newsletter.");
+        else say(box, esc(r.error || "Sorry, something went wrong. Please try again."), true);
+      });
+    });
   }
   function careers() {
     var r = $("#roles"); if (!r) return;

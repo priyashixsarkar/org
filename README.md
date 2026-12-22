@@ -1,6 +1,6 @@
 # ORG India website
 
-A static, dependency-free website for ORG India (Operations Research Guild India Pvt. Ltd.).
+The website for ORG India (Operations Research Guild India Pvt. Ltd.), built as a **Node.js (Express) app**: `server.js` serves the pages and provides the form API. The front end is plain HTML, CSS and JavaScript.
 
 - **Content:** the *ORG India Website Designer Brief* (11 Dec 2026) and https://orgindia.com
 - **Design:** modelled on https://tolunacorporate.com — navy utility bar, white sticky header with mega-menus, search and pill CTA, photographic hero with a frosted "What's new" panel, radial-gradient intro band, colour-header cards, dark solutions diagram, comparison panel, reasons-to-believe band, image resource carousel, bright-blue contact form band, navy footer, and photo-hero inner pages
@@ -10,15 +10,26 @@ A static, dependency-free website for ORG India (Operations Research Guild India
 
 ## Run locally
 
-Needs [Node.js](https://nodejs.org) 18 or newer. There is nothing to install, because `server.js` uses only Node's built-in modules.
+Needs [Node.js](https://nodejs.org) 20.12 or newer.
 
 ```powershell
+npm install
 npm start
 ```
 
-Then open http://localhost:3000. To use another port: `$env:PORT=8080; npm start`.
+Then open http://localhost:3000. To use another port: `$env:PORT=8080; npm start`. `npm run dev` restarts the server when `server.js` changes.
 
-`server.js` serves only the site's pages and `assets/` folder (never `server.js`, `package.json`, `.env` or `.git`) and turns caching off so edits show on refresh. The site itself is still plain static files, so it also works on GitHub Pages or by opening `index.html` directly.
+Optional settings go in a `.env` file (copy `.env.example`).
+
+| Part | What it does |
+|---|---|
+| `server.js` | Express app. Serves only the pages (`/about` and `/about.html` both work) and `assets/`, never `server.js`, `package.json`, `.env`, `data/` or `.git`. Caching is off, so edits show on refresh. |
+| `POST /api/enquiry` | Contact and home enquiry forms. Needs name, a valid email and a message. Has a hidden spam field and a limit of 6 submissions per 10 minutes per visitor. |
+| `POST /api/newsletter` | CXO newsletter sign-up (valid email). |
+| `GET /api/submissions` | Lists stored submissions. Only works when `ADMIN_TOKEN` is set, sent as `Authorization: Bearer <token>`. |
+| `data/submissions.jsonl` | Where submissions are stored, one JSON record per line. Git-ignored. |
+
+If `FORM_ENDPOINT` is set, each submission is also forwarded there as JSON (with `FORM_API_KEY` as a bearer token if given), for example to a CRM or Zapier webhook.
 
 ## Pages
 
@@ -35,9 +46,11 @@ Then open http://localhost:3000. To use another port: `$env:PORT=8080; npm start
 
 All editable content (projects, updates, blogs, team, roles, sectors) lives in [`assets/js/data.js`](assets/js/data.js). Header and footer are in [`assets/js/main.js`](assets/js/main.js). Styles are in [`assets/css/styles.css`](assets/css/styles.css).
 
-## Publishing on GitHub Pages
+## Deploying
 
-Repository **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)`**.
+Run it anywhere that runs Node.js (a VPS, Render, Railway, Azure App Service and similar): `npm install`, then `npm start`, with `HOST=0.0.0.0` and the host's `PORT`. Keep `data/` on persistent storage, or set `FORM_ENDPOINT` so submissions are also sent elsewhere.
+
+The pages are still plain static files, so they can also go on GitHub Pages (**Settings → Pages → `main` / `(root)`**). Pages has no Node server, so there the forms fall back to opening the visitor's email app.
 
 ## Content status: needs ORG India sign-off
 
@@ -56,4 +69,4 @@ Taken from the brief's own flags and from gaps found while building:
 
 ## Forms
 
-GitHub Pages has no server, so the enquiry and newsletter forms validate in the browser and then open the visitor's email app addressed to `orgindia@orgindia.com`. To capture submissions properly, connect a form service (e.g. Formspree, Netlify Forms) or an API endpoint in `contact()` in `assets/js/main.js`.
+The enquiry and newsletter forms validate in the browser, then send to the Node API above and show a thank-you message. If there is no API (GitHub Pages, or `index.html` opened directly), they open the visitor's email app addressed to `orgindia@orgindia.com` instead. The form code is `bindEnquiry()` and the newsletter handler in `assets/js/main.js`; the server side is in `server.js`.

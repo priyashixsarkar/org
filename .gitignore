@@ -7,3 +7,6 @@
 .DS_Store
 Thumbs.db
 node_modules/
+
+# form submissions stored by the Node server
+data/

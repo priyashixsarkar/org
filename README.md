@@ -3,8 +3,10 @@
 A static, dependency-free website for ORG India (Operations Research Guild India Pvt. Ltd.).
 
 - **Content:** the *ORG India Website Designer Brief* (11 Dec 2026) and https://orgindia.com
-- **Layout language:** inspired by https://tolunacorporate.com (utility bar, sticky nav with CTA, full-bleed hero, "what's new" strip, pill labels, card grids, dark feature bands, bold CTA banner)
-- **Brand:** blue `#000297`, green `#48AE88`, orange `#F5741E`, cream `#F5F0EA`; Playfair Display + Montserrat (from the brief)
+- **Design:** modelled on https://tolunacorporate.com — navy utility bar, white sticky header with mega-menus, search and pill CTA, photographic hero with a frosted "What's new" panel, radial-gradient intro band, colour-header cards, dark solutions diagram, comparison panel, reasons-to-believe band, image resource carousel, bright-blue contact form band, navy footer, and photo-hero inner pages
+- **Brand colours (from the brief) mapped to Toluna's roles:** Toluna pink CTA -> ORG orange `#F5741E`; cyan -> ORG green `#48AE88`; bright blue -> ORG blue `#000297`. Change them in the `:root` variables at the top of `assets/css/styles.css`.
+- **Fonts:** Figtree (headings) and Raleway (body) from Google Fonts. Toluna's heading face, Sharp Sans, is proprietary, so Figtree is the closest free match.
+- **Photos:** all images come from orgindia.com (home slider images, team portraits, world map, logo). Team members without a published photo show initials.
 
 ## Run locally
 

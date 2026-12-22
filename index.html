@@ -8,140 +8,168 @@
 <meta name="theme-color" content="#000297">
 <link rel="icon" href="assets/img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Raleway:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-page="home">
 <div id="site-header"></div>
 <main id="main">
 
-  <!-- Hero: three-frame carousel -->
+  <!-- Hero -->
   <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Introduction">
-    <div class="hero-track">
-      <div class="hero-slide">
-        <div class="hero-copy">
-          <span class="eyebrow">ORG India &middot; Market &amp; social research</span>
-          <h1>Where <em>Experience</em> Meets Technology</h1>
+    <div class="hero-slides">
+      <div class="hero-slide" data-bg="assets/img/hero-network.jpg">
+        <div class="hero-bg"></div><div class="hero-overlay"></div>
+        <div class="wrap hero-inner"><div class="hero-content">
+          <h1>Where Experience Meets Technology</h1>
           <p>India&rsquo;s pioneering research institution, built on a six-decade legacy and powered by a nationwide field network and modern data science.</p>
-          <div class="actions"><a class="btn btn--orange" href="services.html">Our services</a><a class="btn btn--ghost" href="about.html#journey">Read our story</a></div>
-        </div>
-        <div class="hero-art" aria-hidden="false"></div>
+          <div class="hero-buttons"><a class="btn" href="services.html">Explore our services</a><a class="btn btn--outline" href="about.html#journey">Read our story</a></div>
+        </div></div>
       </div>
-      <div class="hero-slide">
-        <div class="hero-copy">
-          <span class="eyebrow">Our reach</span>
+      <div class="hero-slide" data-bg="assets/img/hero-spiral.jpg">
+        <div class="hero-bg"></div><div class="hero-overlay"></div>
+        <div class="wrap hero-inner"><div class="hero-content">
           <h2 class="h1">51 Locations. 5 Markets. One Research Partner.</h2>
           <p>From Tier 3 cities in India to international markets across Asia and Africa, ORG India deploys field-scale intelligence wherever decisions need grounding in reality.</p>
-          <div class="actions"><a class="btn btn--orange" href="#reach">See our reach</a><a class="btn btn--ghost" href="work.html">Our work</a></div>
-        </div>
-        <div class="hero-art"></div>
+          <div class="hero-buttons"><a class="btn" href="#reach">See our reach</a><a class="btn btn--outline" href="work.html">Our work</a></div>
+        </div></div>
       </div>
-      <div class="hero-slide">
-        <div class="hero-copy">
-          <span class="eyebrow">Our legacy</span>
+      <div class="hero-slide" data-bg="assets/img/hero-idea.jpg">
+        <div class="hero-bg"></div><div class="hero-overlay"></div>
+        <div class="wrap hero-inner"><div class="hero-content">
           <h2 class="h1">Decades of Insight. Driven by Modern Intelligence.</h2>
           <p>Partnering with governments, corporations and agencies to deliver research, intelligence and insight across complex and evolving markets.</p>
-          <div class="actions"><a class="btn btn--orange" href="contact.html">Talk to us</a><a class="btn btn--ghost" href="about.html">About ORG</a></div>
-        </div>
-        <div class="hero-art"></div>
+          <div class="hero-buttons"><a class="btn" href="contact.html">Talk to us</a><a class="btn btn--outline" href="about.html">About ORG India</a></div>
+        </div></div>
       </div>
     </div>
+    <aside class="hero-news" aria-label="What's new at ORG India"><div class="label">What&rsquo;s new at ORG India</div><div id="hero-news-list"></div></aside>
     <div class="hero-ui"><div class="wrap"><div class="dots" role="group" aria-label="Slides"></div><span class="counter" aria-live="off"></span></div></div>
   </section>
 
-  <!-- Newsroom strip (Toluna "What's new" pattern) -->
-  <div class="whatsnew" aria-label="What's new"><div class="wrap"><div class="label">What&rsquo;s new</div><div style="display:flex" id="whatsnew-links"></div></div></div>
+  <!-- Intro band -->
+  <section class="intro-band"><div class="wrap">
+    <p>A knowledge partner for governments, corporations and agencies &mdash; combining a six-decade research legacy with a nationwide field network and modern data science.</p>
+    <a class="btn btn--outline" href="contact.html">Contact us</a>
+  </div></section>
 
-  <!-- Credibility bar -->
-  <section class="stats" aria-label="ORG India at a glance"><div class="wrap"><div class="stats-grid">
-    <div class="stat"><b data-count="60" data-suffix="+">60+</b><span>Years of legacy</span></div>
-    <div class="stat"><b data-count="5" data-suffix="+">5+</b><span>International markets</span></div>
-    <div class="stat"><b data-count="250" data-suffix="+">250+</b><span>Field personnel</span></div>
-    <div class="stat"><b data-count="1.2" data-suffix=" Mn">1.2 Mn</b><span>Interviews</span></div>
-  </div></div></section>
-
-  <!-- Updates -->
-  <section class="section" id="updates" data-carousel-host>
-    <div class="wrap">
-      <div class="head-row"><div><span class="eyebrow">Newsroom</span><h2>Updates</h2></div><div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap"><a class="arrow-link" href="updates.html">View all updates</a><div data-nav></div></div></div>
-      <div class="carousel one"><div class="carousel-track" id="home-updates"></div></div>
-    </div>
-  </section>
-
-  <!-- Legacy story -->
-  <section class="section bg-blue" id="legacy">
-    <div class="wrap split reveal">
-      <div><span class="eyebrow">The ORG difference</span><h2>Our Legacy Story</h2></div>
-      <div>
-        <p>In 1962, Dr. Vikram Sarabhai, the scientist who founded India&rsquo;s space programme, established the Operations Research Group with a singular conviction: better information creates better decisions.</p>
-        <p>His goal was to bring the rigour of statistical analysis, operational research and modern computing to Indian business and governance. In 2004, ORG India was re-established, carrying forward the same spirit of innovation through international collaborations, real-time analytics and a field network spanning the subcontinent.</p>
-        <p class="big">Today, that conviction still drives everything we do.</p>
-        <a class="btn btn--ghost" href="about.html#journey">Read our story &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- What we do -->
+  <!-- Leading -->
   <section class="section">
-    <div class="wrap">
-      <div class="reveal" style="margin-bottom:40px"><span class="pill" style="color:var(--blue)">What we do</span><h2>Technology-Driven Research.<br>Experience-Led Insight.</h2></div>
-      <div class="pillars reveal">
-        <a class="pillar" href="services.html#retail"><span class="no">01</span><h3>Retail Research</h3><p>Powering retail tracking programs across India, Asia and Africa with AI, computer vision and automated analytics. From retail audits to shelf-level merchandising, compliance to intermediary pipeline and intelligence, we help organisations decode the marketplace with speed and precision.</p><span class="arrow-link">Learn more</span></a>
-        <a class="pillar" href="services.html#social"><span class="no">02</span><h3>Social Research</h3><p>Executing complex studies, from ethnographic research to national and international-scale insights and outcomes with consistency, authenticity and AI-enabled quality checks.</p><span class="arrow-link">Learn more</span></a>
-        <a class="pillar" href="services.html#consumer"><span class="no">03</span><h3>Consumer Consulting</h3><p>Combining strategic advisory with data-driven execution, our researchers work directly with clients on pricing, branding, distribution, go-to-market strategy and consumer tracking to translate insights into business action.</p><span class="arrow-link">Learn more</span></a>
-        <a class="pillar" href="services.html#b2b"><span class="no">04</span><h3>B2B Consulting</h3><p>Bringing hands-on sector experience across manufacturing, technology and services to deliver solutions across demand estimation, feasibility studies, need-gap analysis, concept testing and market assessment.</p><span class="arrow-link">Learn more</span></a>
+    <div class="wrap center">
+      <div class="reveal narrow">
+        <h2>Leading research that can be traced, trusted and acted upon</h2>
+        <p class="lede" style="margin-inline:auto">Founded in 1962 by Dr. Vikram Sarabhai and re-established in 2004, ORG India pairs institutional rigour with the scale of a field network that reaches Tier 2 and Tier 3 India.</p>
+      </div>
+      <div class="stat-cards reveal">
+        <div class="cc accent"><div class="cc-head"><span class="ic" aria-hidden="true"></span>Heritage of insight</div><div class="cc-body"><p>In 1962, Dr. Vikram Sarabhai, who founded India&rsquo;s space programme, set up the Operations Research Group on one conviction: better information creates better decisions. Over <strong style="font-family:var(--head)" data-count="60" data-suffix="+">60+</strong> years later, that conviction still drives our work.</p><a class="arrow-link accent" href="about.html#journey">Read our story</a></div></div>
+        <div class="cc cta"><div class="cc-head"><span class="ic" aria-hidden="true"></span>Field network at scale</div><div class="cc-body"><p>51 field locations across India, 150+ experienced field researchers and partner organisations in Nigeria, Bangladesh, Sri Lanka and Nepal &mdash; delivering over <strong style="font-family:var(--head)">1.2 million</strong> interviews.</p><a class="arrow-link cta" href="work.html#sectors">See where we work</a></div></div>
+        <div class="cc brand"><div class="cc-head"><span class="ic" aria-hidden="true"></span>Technology-led quality</div><div class="cc-body"><p>AI, computer vision and automated analytics sit alongside seasoned field teams, so every data point can be traced back to where it was collected and checked for quality.</p><a class="arrow-link brand" href="services.html#methods">Our methodologies</a></div></div>
       </div>
     </div>
   </section>
 
-  <!-- Signature projects -->
-  <section class="section bg-cream" id="projects" data-carousel-host>
-    <div class="wrap">
-      <div class="head-row"><div><span class="eyebrow">Signature projects</span><h2>Work That Shaped Policy &amp; Strategy</h2></div><div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap"><a class="arrow-link" href="work.html">All projects</a><div data-nav></div></div></div>
-      <div class="carousel two"><div class="carousel-track" id="home-projects"></div></div>
+  <!-- Solutions -->
+  <section class="section bg-night bg-glow" id="solutions">
+    <div class="wrap center">
+      <div class="reveal narrow"><span class="pill">Solutions</span><h2>Technology-driven research. Experience-led insight.</h2><p class="lede" style="margin-inline:auto">Two strengths, one research partner. Choose the practice that fits the decision in front of you.</p></div>
+      <div class="solutions-grid reveal">
+        <div class="sol-col">
+          <a class="sol-card l" href="services.html#retail"><span class="tag">Amplify</span><h3>Retail Research</h3><p>Retail audits, shelf-level merchandising and tracking powered by AI and computer vision.</p></a>
+          <a class="sol-card l" href="services.html#consumer"><span class="tag">Activate</span><h3>Consumer Consulting</h3><p>Pricing, branding, distribution and go-to-market strategy turned into business action.</p></a>
+        </div>
+        <div class="orb" aria-hidden="true"><div class="orb-inner"><div class="a">Field Network &amp; Experience</div><div class="b">Technology &amp; Intelligence</div></div><div class="orb-mark">ORG</div></div>
+        <div class="sol-col">
+          <a class="sol-card r" href="services.html#social"><span class="tag">Ignite</span><h3>Social Research</h3><p>Ethnographic to national-scale studies with consistency, authenticity and AI-enabled quality checks.</p></a>
+          <a class="sol-card r" href="services.html#b2b"><span class="tag">Design</span><h3>B2B Consulting</h3><p>Demand estimation, feasibility, need-gap analysis, concept testing and market assessment.</p></a>
+        </div>
+      </div>
+      <div class="sol-list reveal" id="sol-list"></div>
+      <div class="explore"><a href="services.html">Explore our services &rarr;</a></div>
     </div>
   </section>
 
-  <!-- Our reach -->
-  <section class="section bg-blue" id="reach">
+  <!-- Compare -->
+  <section class="section bg-grey">
+    <div class="wrap">
+      <div class="head-row reveal"><div><h2>Different decisions, different ways of working</h2><p class="lede">Every study starts with the decision it needs to inform. We match the method to it.</p></div><a class="arrow-link" href="services.html#methods">Compare all methodologies</a></div>
+      <div class="compare reveal">
+        <div style="--c:var(--brand)"><span class="tag brand">Quantitative</span><h3>Large-scale surveys</h3><p>Representative evidence at national or state scale.</p><span class="best">Best for:</span><ul><li>Policy and programme evaluation</li><li>Brand and pricing studies</li><li>Tracking over time</li></ul></div>
+        <div style="--c:var(--accent)"><span class="tag accent">Qualitative</span><h3>Depth &amp; context</h3><p>The &lsquo;why&rsquo; behind behaviour, in the field.</p><span class="best">Best for:</span><ul><li>Ethnographic research</li><li>Concept exploration</li><li>Understanding communities</li></ul></div>
+        <div class="dark" style="--c:var(--cta)"><span class="tag">Technology-enabled</span><h3>AI &amp; computer vision</h3><p>Faster, traceable data with built-in quality checks.</p><span class="best">Best for:</span><ul><li>Retail audits at scale</li><li>Shelf and merchandising</li><li>Automated QA</li></ul></div>
+        <div style="--c:var(--cta)"><span class="tag cta">Consulting</span><h3>Advisory &amp; execution</h3><p>Researchers working alongside your team.</p><span class="best">Best for:</span><ul><li>Go-to-market strategy</li><li>Feasibility and demand</li><li>Market assessment</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reach -->
+  <section class="section bg-night" id="reach">
     <div class="wrap reach reveal">
       <div>
-        <span class="eyebrow">Our reach</span>
-        <p class="india-big">51</p>
+        <span class="pill">Our reach</span>
+        <p class="big-num">51</p>
         <h2>Field centres across India, in Tier 2 and Tier 3 cities</h2>
-        <div class="quote-rule"><p>ORG India partners with local organisations in Nigeria, Bangladesh, Sri Lanka and Nepal to deliver field-scale research and intelligence across developing markets.</p></div>
-        <div class="facts"><div><b>5+</b><span>International markets</span></div><div><b>150+</b><span>Experienced field researchers</span></div></div>
+        <p class="lede">ORG India partners with local organisations in Nigeria, Bangladesh, Sri Lanka and Nepal to deliver field-scale research and intelligence across developing markets.</p>
+        <div class="facts"><div><b>5+</b><span>International markets</span></div><div><b>150+</b><span>Experienced field researchers</span></div><div><b>1.2 Mn</b><span>Interviews</span></div></div>
       </div>
       <div>
-        <h3 style="color:#fff;font-size:1rem;letter-spacing:.2em;text-transform:uppercase;font-family:var(--sans);font-weight:500;margin-bottom:18px">International collaborations</h3>
+        <div class="reach-map"><img src="assets/img/world-map.png" alt="" loading="lazy"></div>
         <div class="flags" id="flags"></div>
       </div>
     </div>
   </section>
 
-  <!-- Testimonials -->
-  <section class="section">
-    <div class="wrap">
-      <div class="reveal" style="margin-bottom:36px"><span class="eyebrow">Testimonials</span><h2>What Our Partners Say</h2></div>
-      <div class="testimonials reveal">
-        <figure class="quote" style="margin:0"><blockquote>&ldquo;ORG India has been our trusted research partner for our annual research study in India. They have a proven ability to execute complex, multi-method studies swiftly without compromising rigorous data quality and delivering research reports on tight timelines.&rdquo;</blockquote><cite>HelpAge India</cite></figure>
+  <!-- Reasons to believe -->
+  <section class="section bg-night bg-glow" id="believe" style="padding-top:0">
+    <div class="wrap center">
+      <div class="reveal narrow" style="padding-top:20px"><span class="pill">Reasons to believe</span><h2>Insights built on data you can trust</h2><p class="lede" style="margin-inline:auto">Traceability and quality assurance are built into every stage, from questionnaire to delivery.</p><a class="arrow-link" href="about.html#certifications">Our certifications</a></div>
+      <h3 style="color:#fff;margin:44px 0 0;font-size:1.3rem">Client testimonials</h3>
+      <div class="t-grid reveal"><div class="t-card"><blockquote>&ldquo;ORG India has been our trusted research partner for our annual research study in India. They have a proven ability to execute complex, multi-method studies swiftly without compromising rigorous data quality and delivering research reports on tight timelines.&rdquo;</blockquote><div class="t-who"><span class="q" aria-hidden="true">&ldquo;</span><div><b>HelpAge India</b><span>Annual research study partner</span></div></div></div></div>
+      <div class="trust reveal">
+        <div><h4>Quality standards</h4><div class="box">ISO 9001:2015<small>Certified</small></div></div>
+        <div><h4>Industry bodies</h4><div class="box">MRSI<small>Member</small></div></div>
+        <div><h4>Global standards</h4><div class="box">ESOMAR<small>Aligned</small></div></div>
       </div>
     </div>
   </section>
 
-  <!-- Blogs -->
-  <section class="section bg-cream" id="blogs" data-carousel-host>
+  <!-- Signature projects -->
+  <section class="section" id="projects" data-carousel-host>
     <div class="wrap">
-      <div class="head-row"><div><span class="eyebrow">Perspectives</span><h2>Blogs</h2></div><div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap"><a class="arrow-link" href="events-media.html#insights">View all</a><div data-nav></div></div></div>
-      <div class="carousel"><div class="carousel-track" id="home-blogs"></div></div>
+      <div class="head-row"><div><h2>Work that shaped policy &amp; strategy</h2><p class="lede">A selection of signature studies across government, development and enterprise.</p></div><div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><a class="arrow-link" href="work.html">All projects</a><div data-nav></div></div></div>
+      <div class="carousel three"><div class="carousel-track" id="home-projects"></div></div>
     </div>
   </section>
 
-  <!-- Enquiry banner -->
-  <section class="cta-band"><div class="wrap">
-    <div><h2>Let&rsquo;s discuss your research needs</h2><p>Share a research challenge and our team will get in touch.</p></div>
-    <a class="btn btn--white" href="contact.html#enquiry">Send an enquiry &rarr;</a>
-  </div></section>
+  <!-- Resources -->
+  <section class="section bg-grey" id="resources" data-carousel-host>
+    <div class="wrap">
+      <div class="head-row"><div><h2>Resources to keep you one step ahead</h2></div><div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><a class="arrow-link" href="updates.html">View all updates</a><div data-nav></div></div></div>
+      <div class="carousel"><div class="carousel-track" id="home-resources"></div></div>
+    </div>
+  </section>
+
+  <!-- Contact band -->
+  <section class="contact-band" id="contact-band">
+    <div class="wrap">
+      <div class="diamond" aria-hidden="true"><span class="d1"></span><span class="d2"></span><div class="photo" style="background-image:url(assets/img/hero-touch.jpg)"></div></div>
+      <div>
+        <h2>One step ahead with ORG India.</h2>
+        <p class="l">Tell us about the research question you are working on and our team will get back to you.</p>
+        <form id="home-form" novalidate>
+          <div class="fgrid">
+            <div class="cf"><label for="hf-name">Name</label><input type="text" id="hf-name" name="name" placeholder="First and last name*" data-req autocomplete="name"><span class="err">Please enter your name.</span></div>
+            <div class="cf"><label for="hf-org">Organisation</label><input type="text" id="hf-org" name="organisation" placeholder="Organisation"></div>
+            <div class="cf"><label for="hf-email">Email</label><input type="email" id="hf-email" name="email" placeholder="Email*" data-req autocomplete="email"><span class="err">Please enter a valid email.</span></div>
+            <div class="cf"><label for="hf-phone">Phone</label><input type="tel" id="hf-phone" name="phone" placeholder="Phone" autocomplete="tel"></div>
+            <div class="cf full"><label for="hf-msg">Message</label><textarea id="hf-msg" name="message" placeholder="How can we help?*" data-req></textarea><span class="err">Please tell us how we can help.</span></div>
+            <p class="fine full">By submitting, your email app will open with a pre-filled message to ORG India. We do not store your details on this site.</p>
+            <button class="submit full" type="submit">Submit</button>
+          </div>
+        </form>
+        <div class="notice" tabindex="-1" role="status">Thank you. Your email app should open with your message ready to send. If it does not, write to <a href="mailto:orgindia@orgindia.com">orgindia@orgindia.com</a>.</div>
+      </div>
+    </div>
+  </section>
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/data.js"></script>

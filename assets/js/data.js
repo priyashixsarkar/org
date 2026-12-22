@@ -133,13 +133,13 @@ window.ORG = {
 
   team: {
     "Board of Directors": [
-      { name: "Amit Roy", role: "Chairperson", cred: "BE, PGDM (IIM Calcutta), LLB", bio: "Over three decades in market research and consulting. Past President, AC Nielsen ORG MARG; Manager, Management Consultancy, S.B. Billimoria & Co; Senior Engineer-Projects, Eicher Goodearth Ltd. and Tata Motors." },
-      { name: "Tapan Bose", role: "Managing Director", cred: "BSc (Calcutta University), MBA", bio: "Over 25 years in market research. Past Executive Director, Data Science, Nielsen; Research Director, ORG-MARG." },
-      { name: "Amrita Biswas", role: "Director", cred: "BSc (Calcutta University), MBA (Madras University)", bio: "Over 25 years in market research. Past Executive Director, IPSOS; Director, Nielsen; Research Director, ORG-MARG." },
-      { name: "Chandramouli Guin", role: "Director", cred: "B.Com, ICWA, MBA", bio: "Over 20 years in market research. Director, Nielsen; Director, MRSS; Research Director, ORG-MARG; Consultant, S.B. Billimoria & Co." },
-      { name: "Devasis Gupta", role: "Director", cred: "B.Tech (IIT Kharagpur), PGDM (IIM Calcutta)", bio: "Over 40 years in software and consulting. Past Managing Director, Binary Fusion International; Management Consultancy at ABC Consultants, Grindlays Bank, Maser and Operations Research Group." },
+      { name: "Amit Roy", photo: "assets/img/team/amit-roy.jpg", role: "Chairperson", cred: "BE, PGDM (IIM Calcutta), LLB", bio: "Over three decades in market research and consulting. Past President, AC Nielsen ORG MARG; Manager, Management Consultancy, S.B. Billimoria & Co; Senior Engineer-Projects, Eicher Goodearth Ltd. and Tata Motors." },
+      { name: "Tapan Bose", photo: "assets/img/team/tapan-bose.jpg", role: "Managing Director", cred: "BSc (Calcutta University), MBA", bio: "Over 25 years in market research. Past Executive Director, Data Science, Nielsen; Research Director, ORG-MARG." },
+      { name: "Amrita Biswas", photo: "assets/img/team/amrita-biswas.jpg", role: "Director", cred: "BSc (Calcutta University), MBA (Madras University)", bio: "Over 25 years in market research. Past Executive Director, IPSOS; Director, Nielsen; Research Director, ORG-MARG." },
+      { name: "Chandramouli Guin", photo: "assets/img/team/chandramouli-guin.jpg", role: "Director", cred: "B.Com, ICWA, MBA", bio: "Over 20 years in market research. Director, Nielsen; Director, MRSS; Research Director, ORG-MARG; Consultant, S.B. Billimoria & Co." },
+      { name: "Devasis Gupta", photo: "assets/img/team/devasis-gupta.jpg", role: "Director", cred: "B.Tech (IIT Kharagpur), PGDM (IIM Calcutta)", bio: "Over 40 years in software and consulting. Past Managing Director, Binary Fusion International; Management Consultancy at ABC Consultants, Grindlays Bank, Maser and Operations Research Group." },
       { name: "Ravish Khare", role: "Director", cred: "BA (Math, Eco), MBA", bio: "Former Chief Data Science Officer, Vumonic; Director, Data Science, Nielsen; Associate Director, ORG-MARG. Holds a US patent for an eCommerce estimation model." },
-      { name: "Sukanya Pal", role: "Director", cred: "MSc (Eco) Calcutta University, MBA Jadavpur University", bio: "Over 25 years in market research. Past Executive Director, IPSOS; Client Service Head, Retail Measurement Services, Nielsen; VP, ORG-MARG." }
+      { name: "Sukanya Pal", photo: "assets/img/team/sukanya-pal.png", role: "Director", cred: "MSc (Eco) Calcutta University, MBA Jadavpur University", bio: "Over 25 years in market research. Past Executive Director, IPSOS; Client Service Head, Retail Measurement Services, Nielsen; VP, ORG-MARG." }
     ],
     "Advisors": [
       { name: "Prof. Asok Banerjee", role: "Senior Professor, IEM", cred: "", bio: "Dean, Heritage Business School; Programme Coordinator, NIS Sparta Business Academy; HOD, IISWBM; Dean, Institute of Modern Management." },

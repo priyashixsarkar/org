@@ -1,0 +1,12 @@
+{
+  "name": "org-india-website",
+  "version": "1.0.0",
+  "description": "ORG India website - static HTML/CSS/JS served by a small Node.js dev server",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

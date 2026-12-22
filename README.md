@@ -10,13 +10,15 @@ A static, dependency-free website for ORG India (Operations Research Guild India
 
 ## Run locally
 
-No build step. Any static server works:
+Needs [Node.js](https://nodejs.org) 18 or newer. There is nothing to install, because `server.js` uses only Node's built-in modules.
 
 ```powershell
-python -m http.server 8000
+npm start
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:3000. To use another port: `$env:PORT=8080; npm start`.
+
+`server.js` serves only the site's pages and `assets/` folder (never `server.js`, `package.json`, `.env` or `.git`) and turns caching off so edits show on refresh. The site itself is still plain static files, so it also works on GitHub Pages or by opening `index.html` directly.
 
 ## Pages
 

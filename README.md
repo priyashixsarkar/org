@@ -7,6 +7,7 @@ The website for ORG India (Operations Research Guild India Pvt. Ltd.), built as 
 - **Brand colours (from the brief) mapped to Toluna's roles:** Toluna pink CTA -> ORG orange `#F5741E`; cyan -> ORG green `#48AE88`; bright blue -> ORG blue `#000297`. Change them in the `:root` variables at the top of `assets/css/styles.css`.
 - **Fonts:** Figtree (headings) and Raleway (body) from Google Fonts. Toluna's heading face, Sharp Sans, is proprietary, so Figtree is the closest free match.
 - **Photos:** the pages are wired to 27 AI-generated photos made with the Gemini API (see *Generating the photos* below). Until they are generated, the pages show the original orgindia.com images as a fallback. The logo, team portraits (real people) and world map are kept as they are on purpose. Team members without a published photo show initials.
+- **Colours:** follow the brand brief ("Our preferred colour scheme"): blue `#000297` for content boxes, their borders and buttons; green `#48ae88` for dividers and borders; orange `#f5741e` only for highlighted text, used very sparingly. The roles are defined in the "Colour roles" block at the end of `assets/css/styles.css`.
 - **Card motion:** every card fades up in turn as it scrolls into view and, on hover, lifts, gets a light sheen that follows the cursor and an accent bar. The four Solutions cards flip. All of it is switched off for visitors who prefer reduced motion. Code: `cardMotion()` in `assets/js/main.js`, styles at the end of `assets/css/styles.css`.
 
 ## Run locally

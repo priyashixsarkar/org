@@ -2,7 +2,7 @@
    Design system modelled on tolunacorporate.com: utility bar + white header with mega-menus and pill CTA,
    photographic hero with a "What's new" panel, navy intro band, coloured-header cards, dark feature sections,
    comparison panel, image resource cards, bright contact band with form, navy footer.
-   Colours are ORG India's brand palette from the designer brief, mapped to Toluna's roles:
+   Colours are ORG India's brand palette from the designer brief (see "Colour roles" at the end of this file). Toluna roles:
    pink CTA -> orange, cyan -> green, bright blue -> ORG blue. Change the variables below to re-theme. */
 
 :root {
@@ -53,7 +53,7 @@ button { font: inherit; cursor: pointer; }
 .bg-night, .bg-blue { background: var(--night); color: #fff; }
 .bg-night h1, .bg-night h2, .bg-night h3, .bg-blue h2, .bg-blue h3 { color: #fff; }
 .bg-night h2 { color: rgba(255,255,255,.92); letter-spacing: -0.05rem; }
-.bg-glow { background-color: var(--night); background-image: radial-gradient(420px 360px at 12% 18%, rgba(245,116,30,.22), rgba(0,6,43,0) 100%), radial-gradient(520px 420px at 92% 70%, rgba(72,174,136,.16), rgba(0,6,43,0) 100%); }
+.bg-glow { background-color: var(--night); background-image: radial-gradient(420px 360px at 12% 18%, rgba(40,60,230,.22), rgba(0,6,43,0) 100%), radial-gradient(520px 420px at 92% 70%, rgba(72,174,136,.16), rgba(0,6,43,0) 100%); }
 
 /* pills, labels */
 .pill { display: inline-block; font-family: var(--head); font-size: .82rem; font-weight: 500; padding: 7px 18px; border-radius: 99px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #fff; margin-bottom: 18px; }
@@ -120,7 +120,7 @@ button { font: inherit; cursor: pointer; }
 .mega-ico svg { width: 24px; height: 24px; }
 .mega-list b { font-family: var(--head); display: block; font-size: .98rem; margin-bottom: 2px; }
 .mega-list span.d { display: block; font-size: .82rem; color: var(--muted); line-height: 1.45; }
-.mega-promo { background: var(--night); color: #fff; padding: 26px; border-radius: 8px; background-image: radial-gradient(300px 200px at 0 0, rgba(245,116,30,.3), rgba(0,6,43,0)); }
+.mega-promo { background: var(--night); color: #fff; padding: 26px; border-radius: 8px; background-image: radial-gradient(300px 200px at 0 0, rgba(40,60,230,.3), rgba(0,6,43,0)); }
 .mega-promo h4 { color: #fff; font-size: 1.15rem; }
 .mega-promo p { font-size: .88rem; color: rgba(255,255,255,.82); }
 .mega-promo a { color: #fff; font-family: var(--head); font-weight: 700; }
@@ -176,7 +176,7 @@ button { font: inherit; cursor: pointer; }
 .cc-body .arrow-link { margin-top: auto; padding-top: 14px; }
 
 /* solutions diagram section (Toluna "Solutions" pattern, ORG colours) */
-.sol-bg { overflow: hidden; background-color: var(--night); background-image: radial-gradient(640px 520px at 10% 55%, rgba(245,116,30,.30), rgba(0,6,43,0) 100%), radial-gradient(560px 460px at 92% 40%, rgba(72,174,136,.22), rgba(0,6,43,0) 100%); }
+.sol-bg { overflow: hidden; background-color: var(--night); background-image: radial-gradient(640px 520px at 10% 55%, rgba(40,60,230,.30), rgba(0,6,43,0) 100%), radial-gradient(560px 460px at 92% 40%, rgba(72,174,136,.22), rgba(0,6,43,0) 100%); }
 .solutions-grid { display: grid; grid-template-columns: 1fr 430px 1fr; gap: 34px; align-items: center; margin-top: 50px; }
 .sol-col { display: grid; gap: 16px; }
 /* flip cards: front shows the headline, hover / focus / tap flips to the detail (as on Toluna) */
@@ -188,7 +188,7 @@ button { font: inherit; cursor: pointer; }
 .sol-card:hover .sc-face.sc-front, .sol-card:focus-within .sc-face.sc-front, .sol-card.is-flipped .sc-face.sc-front { visibility: hidden; }
 .sol-card:hover .sc-face.sc-back, .sol-card:focus-within .sc-face.sc-back, .sol-card.is-flipped .sc-face.sc-back { visibility: visible; }
 .sol-card:focus-visible .sc-face { outline: 2px solid #fff; outline-offset: 2px; }
-.sol-card.l .sc-front { background: linear-gradient(150deg, rgba(160,62,12,.80), rgba(98,36,10,.92)); }
+.sol-card.l .sc-front { background: linear-gradient(150deg, rgba(20,40,200,.80), rgba(0,6,100,.92)); }
 .sol-card.r .sc-front { background: linear-gradient(150deg, rgba(18,110,96,.85), rgba(6,62,70,.94)); }
 .sol-card.l .sc-back { background: linear-gradient(150deg, #d9560f, #a63d0a); }
 .sol-card.r .sc-back { background: linear-gradient(150deg, #2a9b86, #14707a); }
@@ -203,7 +203,7 @@ button { font: inherit; cursor: pointer; }
 .orb-lines { position: absolute; left: -40px; right: -40px; top: 0; bottom: 0; width: calc(100% + 80px); height: 100%; overflow: visible; z-index: 0; pointer-events: none; }
 /* glass disc + soft two-tone glow behind the halves */
 .orb-outer { position: absolute; inset: 0; border-radius: 50%; background: rgba(140,140,140,.13); box-shadow: 0 0 5px rgba(0,0,0,.12), inset 0 0 0 1px rgba(255,255,255,.23); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); pointer-events: none; }
-.orb-glow { position: absolute; width: 89%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(255,255,255,.12); filter: blur(15px); background: radial-gradient(65% 75% at 27% 50%, rgba(245,116,30,.6) 0%, rgba(197,71,10,.28) 50%, transparent 80%), radial-gradient(65% 75% at 73% 50%, rgba(72,174,136,.6) 0%, rgba(28,127,148,.28) 50%, transparent 80%); box-shadow: inset 0 0 30px rgba(255,255,255,.2); pointer-events: none; }
+.orb-glow { position: absolute; width: 89%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(255,255,255,.12); filter: blur(15px); background: radial-gradient(65% 75% at 27% 50%, rgba(40,60,230,.6) 0%, rgba(0,2,151,.28) 50%, transparent 80%), radial-gradient(65% 75% at 73% 50%, rgba(72,174,136,.6) 0%, rgba(28,127,148,.28) 50%, transparent 80%); box-shadow: inset 0 0 30px rgba(255,255,255,.2); pointer-events: none; }
 /* the animation: a two-tone ring and its seam arrows travel round the circle (16s, linear, endless) */
 .orb-ring, .orb-orbit { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; animation: orb-spin 16s linear infinite; }
 .orb-ring { z-index: 1; opacity: .95; background: conic-gradient(var(--accent) 0deg 180deg, var(--cta) 180deg 360deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); }
@@ -213,7 +213,7 @@ button { font: inherit; cursor: pointer; }
 .orb-orbit .bottom { bottom: 0; left: 50%; translate: -50% 50%; }
 @keyframes orb-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .sc-inner { transition: none; } }
-.orb-inner { position: relative; z-index: 2; width: 80%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; box-shadow: 0 0 50px rgba(245,116,30,.28), 0 0 70px rgba(72,174,136,.25); }
+.orb-inner { position: relative; z-index: 2; width: 80%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; box-shadow: 0 0 50px rgba(40,60,230,.28), 0 0 70px rgba(72,174,136,.25); }
 .orb-inner::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 22%, rgba(255,255,255,.32), rgba(255,255,255,0) 46%); pointer-events: none; }
 .orb-inner > a { display: grid; place-items: center; text-align: center; padding: 20px 14px 20px 22px; font-family: var(--head); font-weight: 400; font-size: 1.4rem; overflow-wrap: anywhere; line-height: 1.2; color: #fff; transition: box-shadow .25s; }
 .orb-inner > a:hover, .orb-inner > a:focus-visible { text-decoration: none; box-shadow: inset 0 0 0 999px rgba(255,255,255,.12); }
@@ -661,3 +661,45 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
   .fx, .res, .res .rb, .fx::after, .cc-head .ic { transition: none; }
   .fx:hover, .res:hover { transform: none; }
 }
+
+/* ── Colour roles (ORG brand brief: "Our preferred colour scheme") ──
+   Blue   #000297  content boxes and their borders (and primary buttons)
+   Green  #48ae88  dividers / borders
+   Orange #f5741e  highlighted text, used very sparingly (numbers, small links, focus, the active nav mark) */
+:root { --line: #48ae88; --box: #000297; }
+.cc, .compare, .card, .update-card, .list-card, .project, .value, .person, .cert, .svc-card, .step, .gal-card,
+.facts-table, .featured, .reason, .job, .office, .form-card, .prod, .press { border-color: var(--box); }
+input, select, textarea { border-color: var(--box); }
+.value:nth-child(4) { border-left-color: var(--brand); }
+.reason:nth-child(3) { border-top-color: var(--brand); } .reason:nth-child(4) { border-top-color: var(--accent); }
+.prod { border-top-color: var(--brand); }
+.press { border-left-color: var(--accent); }
+.clients h3 { border-bottom-color: var(--accent); }
+/* orange is no longer a fill: buttons are blue (white on dark sections), labels and bullets blue or green */
+.btn { background: var(--brand); }
+.btn:hover { background: var(--brand-dark); }
+.hero .btn:not(.btn--outline), .photo-hero .btn:not(.btn--outline), .bg-night .btn:not(.btn--outline), .bg-blue .btn:not(.btn--outline),
+.contact-band .btn:not(.btn--outline), .approach .btn:not(.btn--outline), .svc-section.dark .btn:not(.btn--outline),
+.intro-band .btn:not(.btn--outline), .mega-promo .btn:not(.btn--outline), .modal-side .btn:not(.btn--outline) { background: #fff; color: var(--brand); }
+.hero .btn:not(.btn--outline):hover, .photo-hero .btn:not(.btn--outline):hover, .bg-night .btn:not(.btn--outline):hover, .bg-blue .btn:not(.btn--outline):hover,
+.contact-band .btn:not(.btn--outline):hover, .approach .btn:not(.btn--outline):hover, .svc-section.dark .btn:not(.btn--outline):hover,
+.intro-band .btn:not(.btn--outline):hover, .mega-promo .btn:not(.btn--outline):hover, .modal-side .btn:not(.btn--outline):hover { background: var(--accent); color: #fff; }
+.tag.cta, .tag.amber { background: var(--brand); color: #fff; }
+.cc.cta .cc-head, .svc-card:nth-child(3) .cc-head { background: var(--brand-dark); }
+.arrow-link.cta { color: var(--brand); }
+.dots button[aria-current="true"] { background: var(--accent); }
+.bullets li::before, .t-item::before { background: var(--accent); }
+.radio-row input { accent-color: var(--brand); }
+.fx::after { background: linear-gradient(90deg, var(--brand), var(--accent)); }
+.trust h4 { color: var(--accent); }
+.diamond .d1 { background: linear-gradient(135deg, #1830c9, var(--brand) 60%, var(--brand-dark) 120%); }
+.sol-card.l .sc-back { background: linear-gradient(150deg, #1830c9, #00006b); }
+.sol-card.l .tag::before { background: #fff; }
+.orb-ring { background: conic-gradient(var(--accent) 0deg 180deg, var(--brand) 180deg 360deg); }
+.orb-inner .a { background: radial-gradient(circle at 100% 50%, #6b78ff, #1830c9 35%, #00006b 100%); }
+/* the orange that stays: highlighted text and small marks (step/reason numbers, "now" year, "more" links, active nav mark, focus rings) */
+.nav-item > [aria-current="page"] { box-shadow: inset 0 -3px 0 var(--cta); }
+/* dividers on dark sections are green too */
+.sol-lead, .trust, .hero-stats, .foot-bottom { border-top-color: rgba(72,174,136,.7); }
+.sol-list { border-bottom-color: rgba(72,174,136,.7); }
+.timeline::before { background: rgba(72,174,136,.6); }

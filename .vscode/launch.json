@@ -5,25 +5,17 @@
       "name": "Open site in Edge (starts server)",
       "type": "msedge",
       "request": "launch",
-      "url": "http://localhost:3000/",
+      "url": "http://127.0.0.1:8765/index.html",
       "webRoot": "${workspaceFolder}",
-      "preLaunchTask": "Run ORG site (npm start)"
+      "preLaunchTask": "Run ORG site (http://127.0.0.1:8765)"
     },
     {
       "name": "Open site in Chrome (starts server)",
       "type": "chrome",
       "request": "launch",
-      "url": "http://localhost:3000/",
+      "url": "http://127.0.0.1:8765/index.html",
       "webRoot": "${workspaceFolder}",
-      "preLaunchTask": "Run ORG site (npm start)"
-    },
-    {
-      "name": "Debug the Node server",
-      "type": "node",
-      "request": "launch",
-      "program": "${workspaceFolder}/server.js",
-      "cwd": "${workspaceFolder}",
-      "console": "integratedTerminal"
+      "preLaunchTask": "Run ORG site (http://127.0.0.1:8765)"
     }
   ]
 }

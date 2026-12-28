@@ -32,39 +32,26 @@ Optional settings go in a `.env` file (copy `.env.example`).
 
 If `FORM_ENDPOINT` is set, each submission is also forwarded there as JSON (with `FORM_API_KEY` as a bearer token if given), for example to a CRM or Zapier webhook.
 
-## Generating the photos (Gemini / Nano Banana)
+## Generating the photos (Gemini)
 
-Every picture on the site has a name (`hero-about`, `topic-airport`, `sol-retail`, ... 27 in all, listed with their prompts in `scripts/image-manifest.js`). The pages show the original image first and swap in a generated one as soon as it exists in `assets/img/photos/<name>.jpg`.
-
-**Automatic generation in the browser.** When the site is opened through `npm start`, `assets/js/imagegen.js` asks the server which photos exist and requests the missing ones from `POST /api/generate-image`. While a photo is being made the spot shows a shimmer and a "Generating image..." badge; temporary failures retry by themselves (3 tries) and then show a **Retry** button. If the service as a whole is unavailable (no billing, bad key) one notice appears and the original images stay. Generated photos are saved on the server, so each is made once and then served to everyone from disk.
-
-1. Get a key at https://aistudio.google.com/apikey and **turn on billing for its project**: Gemini image models have no free-tier quota, so a free key answers "limit 0" (roughly 1 USD for all 27 photos).
-2. Put it in `.env` (git-ignored, never commit it): `GEMINI_API_KEY=your-key`
-3. Restart `npm start` and open http://localhost:3000.
-
-Model: `gemini-2.5-flash-image` (Nano Banana) by default. If your key cannot use it the server picks another image model it can (`GEMINI_IMAGE_MODEL` in `.env` overrides). Other settings: `IMAGE_CONCURRENCY` (parallel calls, default 3) and `IMAGE_DAILY_LIMIT` (cap on images generated per day, default 100).
-
-To make them all in one go instead (and commit the files so the deployed site has them):
+1. Get a key at https://aistudio.google.com/apikey. Image models usually need billing enabled on the Google account (roughly 1 USD for all 27 photos).
+2. Add it to `.env` (never commit it): `GEMINI_API_KEY=your-key`
+3. Run:
 
 ```powershell
 npm run images
 ```
+
+Photos are saved to `assets/img/photos/<name>.jpg` and the pages pick them up automatically (refresh the browser). Then commit the new files.
 
 | Command | What it does |
 |---|---|
 | `npm run images` | Generates every photo that does not exist yet |
 | `npm run images -- --only hero-about,topic-airport --force` | Regenerates just those photos |
 | `npm run images -- --force` | Regenerates all photos |
-| `npm run images -- --list-models` | Lists the image models your key can use |
+| `npm run images -- --list-models` | Lists the image models your key can use (set `GEMINI_IMAGE_MODEL` in `.env`) |
 
-| Endpoint | What it does |
-|---|---|
-| `GET /api/images` | `{enabled, model, problem, images}`: which photos exist (never the key) |
-| `POST /api/generate-image` | Body `{"key":"hero-about"}`. Returns `{ok, url}` or `{ok:false, code, error, retryable}`. The browser sends only a photo name; the prompt comes from the manifest, so the endpoint cannot be used to generate arbitrary images. Limited to 60 new photos per visitor per hour. `force` (regenerate) needs `ADMIN_TOKEN`. |
-
-The key is read only by the server (`lib/gemini-images.js`), is redacted from error messages and never sent to the browser. The logo, team portraits and world map are deliberately not replaced.
-
-In VS Code: opening the folder runs the "Run ORG site (npm start)" task, and the Edge/Chrome launch configurations open http://localhost:3000.
+What each photo shows is written in `scripts/image-manifest.js`: edit a prompt there to change a picture. The script only runs on your computer; the website itself never calls Gemini and never sees the key.
 
 ## Pages
 

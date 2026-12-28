@@ -405,6 +405,4 @@
   if (runners[page]) runners[page]();
   $$("[data-carousel-host]").forEach(function (host) { var nav = $("[data-nav]", host); if (nav) nav.innerHTML = navBtns; carousel(host); });
   hero(); counters(); reveal(); flipCards(); cardMotion();
-  /* generated photos: only when served over http(s) (the Node server provides /api/generate-image) */
-  if (location.protocol !== "file:") { var gs = document.createElement("script"); gs.src = "assets/js/imagegen.js"; document.body.appendChild(gs); }
 })();

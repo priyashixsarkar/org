@@ -51,8 +51,9 @@ BASE = os.environ.get("GEMINI_API_BASE", "https://generativelanguage.googleapis.
 
 # Image models, best first. "Nano Banana" is gemini-2.5-flash-image. The first one your key can use is taken.
 IMAGE_MODELS = ["gemini-2.5-flash-image", "gemini-2.5-flash-image-preview", "gemini-3.1-flash-image", "gemini-3-pro-image"]
-# Vision model used to check that a picture has no logo / text (layer 2).
-CHECK_MODEL = "gemini-2.5-flash"
+# Vision models used to check that a picture has no logo / text (layer 2), best first. Google retires models from time
+# to time, so if one answers "not found" the next is tried automatically ("-latest" always points at a current one).
+CHECK_MODELS = ["gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"]
 
 # Appended to EVERY prompt. This is layer 1 of the no-logo protection.
 STYLE = (
@@ -100,6 +101,7 @@ for _s in (sys.stdout, sys.stderr):  # never crash on odd characters in a Window
         pass
 
 _KEY = ""
+_check_ok = ""  # the vision model that worked for the logo check
 
 
 def say(msg=""):
@@ -213,7 +215,18 @@ def check_clean(image, mime):
                  "text, letters, numbers, signage, caption or watermark anywhere, even small or blurred? "
                  "Answer with exactly one word: CLEAN if there is none, FOUND if there is any."}]}],
         "generationConfig": {"temperature": 0}}
-    resp = with_retries(lambda: call("models/%s:generateContent" % CHECK_MODEL, body))
+    global _check_ok
+    resp = None
+    for m in ([_check_ok] if _check_ok else CHECK_MODELS):
+        try:
+            resp = with_retries(lambda: call("models/%s:generateContent" % m, body))
+            _check_ok = m
+            break
+        except GeminiError as e:
+            if e.status != 404 or _check_ok:  # only "model not found" moves on to the next candidate
+                raise
+    if resp is None:
+        raise GeminiError("No vision model is available for the logo check (tried %s)." % ", ".join(CHECK_MODELS), 404)
     text = ""
     for c in resp.get("candidates") or []:
         for p in (c.get("content") or {}).get("parts") or []:

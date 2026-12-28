@@ -1,13 +1,14 @@
 {
   // VS Code tasks (Terminal > Run Task). This file allows comments.
-  // The site task below starts the local Python file server on port 8765 when you open the folder.
-  // To run the Node.js version instead (forms API, port 3000): terminal, then  npm.cmd install  and  npm.cmd start
+  // Starts the website (Node.js + Express, see server.js) at http://localhost:3000 when you open the folder.
+  // The port comes from PORT in .env (default 3000).
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Run ORG site (http://127.0.0.1:8765)",
+      "label": "Run ORG site (npm start)",
       "type": "shell",
-      "command": "python -m http.server 8765 --bind 127.0.0.1",
+      "command": "npm start",
+      "windows": { "command": "npm.cmd start" },
       "options": { "cwd": "${workspaceFolder}" },
       "isBackground": true,
       "group": { "kind": "build", "isDefault": true },
@@ -15,7 +16,7 @@
       "runOptions": { "runOn": "folderOpen" },
       "problemMatcher": {
         "pattern": { "regexp": "^$" },
-        "background": { "activeOnStart": true, "beginsPattern": "^Serving HTTP", "endsPattern": "^Serving HTTP" }
+        "background": { "activeOnStart": true, "beginsPattern": "^> .*start$", "endsPattern": "ORG India site running at" }
       }
     }
   ]

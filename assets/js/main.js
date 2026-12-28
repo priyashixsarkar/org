@@ -34,12 +34,7 @@
   var sectorName = function (id) { var s = D.sectors.filter(function (x) { return x.id === id; })[0]; return s ? s.name : id; };
   var IMGS = ["assets/img/hero-touch.jpg", "assets/img/hero-network.jpg", "assets/img/hero-spiral.jpg", "assets/img/hero-idea.jpg"];
   var pick = function (i) { return IMGS[i % IMGS.length]; };
-  /* generated photos (npm run images -> assets/img/photos/<key>.jpg); the old image is the fallback until they exist */
-  var PH = "assets/img/photos/";
-  var TOPIC = { "aai-renewal": "topic-airport", digital: "topic-digital", sustain: "topic-sustain", "ev-bus": "topic-ev-bus", nigeria: "topic-retail-africa", ageing: "topic-ageing", traceability: "topic-traceability", "computer-vision": "topic-computer-vision", "tier-cities": "topic-tier-cities" };
-  var INSIGHT = ["topic-research-infra", "topic-regulation", "topic-passengers"];
-  var photo = function (key, i) { return { src: PH + key + ".jpg", fb: pick(i) }; };
-  var imgTag = function (p, attrs) { return typeof p === "string" ? '<img src="' + p + '" alt="" loading="lazy"' + (attrs || "") + ">" : '<img src="' + p.src + '" data-fb="' + p.fb + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy"' + (attrs || "") + ">"; };
+  var imgTag = function (src) { return '<img src="' + src + '" alt="" loading="lazy">'; };
 
 
   /* ═══════════════════════════════════════════════════════════════
@@ -237,7 +232,7 @@
     function restart() { clearInterval(timer); if (!reduced) timer = setInterval(function () { go(cur + 1); }, 7500); }
     root.addEventListener("mouseenter", function () { clearInterval(timer); }); root.addEventListener("mouseleave", restart); root.addEventListener("focusin", function () { clearInterval(timer); });
     go(0); restart();
-    var wn = $("#hero-news-list"); if (wn) wn.innerHTML = D.updates.slice(0, 4).map(function (u, i) { return '<a class="news-card" href="update.html?id=' + u.id + '">' + imgTag(photo(TOPIC[u.id] || "", i)) + '<span><span class="tag">New</span><span class="t">' + esc(u.title) + "</span></span></a>"; }).join("");
+    var wn = $("#hero-news-list"); if (wn) wn.innerHTML = D.updates.slice(0, 4).map(function (u, i) { return '<a class="news-card" href="update.html?id=' + u.id + '">' + imgTag(pick(i)) + '<span><span class="tag">New</span><span class="t">' + esc(u.title) + "</span></span></a>"; }).join("");
   }
 
 
@@ -291,6 +286,37 @@
     });
   }
 
+
+  /* ═══════════════════════════════════════════════════════════════
+     7b. PAGE MOTION: everything else that is not a card
+     Headings, text, buttons, links, images, list items, form fields and footer items animate in as they scroll into view
+     (the cards are handled by cardMotion above). A thin progress bar at the top shows how far down the page you are.
+     TO CHANGE: add a selector to MOVE to animate more things, or to SKIP to leave an area alone. Look and speed: styles.css section 22b.
+     ═══════════════════════════════════════════════════════════════ */
+  function pageMotion() {
+    if (reduced) return;
+    var bar = document.createElement("div"); bar.className = "scroll-bar"; bar.setAttribute("aria-hidden", "true"); document.body.appendChild(bar);
+    var tick = 0;
+    function progress() { var h = document.documentElement.scrollHeight - window.innerHeight; bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ")"; tick = 0; }
+    window.addEventListener("scroll", function () { if (!tick) tick = requestAnimationFrame(progress); }, { passive: true }); progress();
+    if (!("IntersectionObserver" in window)) return;
+    var MOVE = "main h1,main h2,main h3,main h4,main p,main .eyebrow,main .pill,main .btn,main .arrow-link,main li,main img,main figure,main dl>div,main .chip,main .flag,main .form-grid>div,main .fgrid>*,main .acc-item,main .facts-table>div," +
+      "footer h5,footer p,footer li,footer img,footer address,footer .foot-row";
+    var SKIP = ".card-anim,.reveal,.hero,.photo-hero,.mega,.search-pop,dialog,.orb,.sol-card,.carousel-track,.modal,.site-header,.utility,.modal-side";
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } }); }, { threshold: .08, rootMargin: "0px 0px -30px 0px" });
+    function variant(el) { var t = el.tagName; return (t === "IMG" || t === "FIGURE") ? "rv-zoom" : (t === "LI" ? "rv-left" : (el.matches(".btn,.chip,.pill,.flag") ? "rv-pop" : "")); }
+    function scan() {
+      $$(MOVE).forEach(function (el) {
+        if (el.hasAttribute("data-rv") || el.closest(SKIP)) return; el.setAttribute("data-rv", "");
+        var sibs = Array.prototype.filter.call(el.parentNode.children, function (x) { return x.matches(MOVE); });
+        el.style.setProperty("--rd", Math.min(sibs.indexOf(el), 6));
+        el.classList.add("rv"); var v = variant(el); if (v) el.classList.add(v);
+        io.observe(el);
+      });
+    }
+    scan();
+    var t = 0; if ("MutationObserver" in window) new MutationObserver(function () { clearTimeout(t); t = setTimeout(scan, 60); }).observe(document.body, { childList: true, subtree: true });
+  }
 
   /* ═══════════════════════════════════════════════════════════════
      8. SOLUTIONS FLIP CARDS
@@ -368,8 +394,8 @@
     var sp = $("#home-projects"); if (sp) sp.innerHTML = D.projects.slice(0, 8).map(projectCard).join("");
     var rs = $("#home-resources"); if (rs) {
       var out = [];
-      D.updates.slice(0, 3).forEach(function (u, i) { out.push(resCard("update.html?id=" + u.id, photo(TOPIC[u.id], i + 1), "cta", "Update", u.title, "", u.year + " \u00B7 " + esc(u.sector))); });
-      D.blogs.forEach(function (b, i) { out.push(resCard("events-media.html#insights", photo(TOPIC[b.id], i), "dark", "Blog", b.title, "", esc(b.cat))); });
+      D.updates.slice(0, 3).forEach(function (u, i) { out.push(resCard("update.html?id=" + u.id, pick(i + 1), "cta", "Update", u.title, "", u.year + " \u00B7 " + esc(u.sector))); });
+      D.blogs.forEach(function (b, i) { out.push(resCard("events-media.html#insights", pick(i), "dark", "Blog", b.title, "", esc(b.cat))); });
       rs.innerHTML = out.join("");
     }
     var fl = $("#flags"); if (fl) fl.innerHTML = [["ng", "Nigeria"], ["bd", "Bangladesh"], ["lk", "Sri Lanka"], ["np", "Nepal"]].map(function (f) { return '<div class="flag">' + flagSvg(f[0]) + "<span>" + f[1] + "</span></div>"; }).join("");
@@ -463,7 +489,7 @@
   }
   /* EVENTS & MEDIA page: insights cards, perspectives, CXO newsletter sign-up */
   function events() {
-    var a = $("#insights-grid"); if (a) a.innerHTML = D.insights.map(function (i, k) { return resCard("updates.html", photo(INSIGHT[k], k + 1), k === 2 ? "accent" : "brand", i.cat, i.title, i.summary, ""); }).join("");
+    var a = $("#insights-grid"); if (a) a.innerHTML = D.insights.map(function (i, k) { return resCard("updates.html", pick(k + 1), k === 2 ? "accent" : "brand", i.cat, i.title, i.summary, ""); }).join("");
     var p = $("#perspectives"); if (p) p.innerHTML = D.perspectives.map(function (x) { return '<article class="card"><span class="meta">' + esc(x.author) + " \u00B7 " + esc(x.role) + "</span><h3>" + esc(x.title) + "</h3></article>"; }).join("");
     var f = $("#newsletter"); if (f) f.addEventListener("submit", function (e) {
       e.preventDefault(); var inp = $("input", f), em = inp.value.trim();
@@ -501,5 +527,5 @@
   var runners = { home: home, about: about, work: work, case: casePage, updates: updatesPage, update: updatePage, events: events, careers: careers, contact: contact };
   if (runners[page]) runners[page]();
   $$("[data-carousel-host]").forEach(function (host) { var nav = $("[data-nav]", host); if (nav) nav.innerHTML = navBtns; carousel(host); });
-  hero(); counters(); reveal(); flipCards(); cardMotion();
+  hero(); counters(); reveal(); flipCards(); cardMotion(); pageMotion();
 })();

@@ -13,7 +13,7 @@
      8. Comparison, testimonials, trust      19. Contact page form
      9. Carousels & resource cards           20. Scroll reveal
     10. Contact band & form fields           21. Responsive (tablet & phone)
-    11. Photo hero (inner pages)             22. Card motion   23. Colour roles (LAST, wins)
+    11. Photo hero (inner pages)             22. Card motion (22b. Page motion)   23. Colour roles (LAST, wins)
 
    QUICK CHANGES
      - Brand colours / fonts / widths ......... section 1 (variables just below)
@@ -285,7 +285,7 @@ button { font: inherit; cursor: pointer; }
 .sol-list a { display: flex; align-items: center; gap: 16px; color: #fff; font-family: var(--head); font-weight: 700; font-size: 1.05rem; line-height: 1.2; }
 .sol-list a:hover { text-decoration: none; }
 .sol-list a:hover .ti { border-color: rgba(255,255,255,.7); transform: translateY(-2px); }
-.sol-list .ti { width: 90px; height: 64px; border-radius: 3px; flex: none; border: 1px solid rgba(255,255,255,.3); background-color: #0a1550; background-image: var(--ph); background-size: cover, var(--zoom, 220%); background-position: center, var(--pos, 50% 50%); background-repeat: no-repeat; transition: border-color .2s, transform .2s; }
+.sol-list .ti { width: 90px; height: 64px; border-radius: 3px; flex: none; border: 1px solid rgba(255,255,255,.3); background-color: #0a1550; background-image: var(--ph); background-size: var(--zoom, 220%); background-position: var(--pos, 50% 50%); transition: border-color .2s, transform .2s; }
 .explore { text-align: center; margin-top: 40px; }
 .explore a { font-family: var(--head); font-weight: 700; color: #fff; font-size: 1.05rem; }
 
@@ -788,6 +788,89 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
   .card-anim, .card-anim.in-view { opacity: 1; animation: none; }
   .fx, .res, .res .rb, .fx::after, .cc-head .ic { transition: none; }
   .fx:hover, .res:hover { transform: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   22b. PAGE MOTION  (animation for every element)
+   - On load: page fades in, header slides down, hero / banner text rises in one line at a time, the hero photo slowly zooms.
+   - On scroll: headings, text, buttons, images, list items, form fields and footer items animate in (main.js pageMotion()).
+   - On hover: buttons lift, links and menu items get a sliding underline, images zoom, icons pop, chips lift, inputs glow.
+   - Always on (subtle): scroll-progress bar, floating diamond, pulsing "now" dot and "New" tag dot.
+   TO CHANGE: speed = the .7s / .6s values; distance = translateY(...) in the rv-* keyframes;
+              turn everything here off = delete this section (and the pageMotion() call in main.js).
+   All of it is switched off for visitors who set "reduce motion" in their system.
+   ═══════════════════════════════════════════════════════════════════ */
+/* on load */
+body { animation: page-in .6s ease both; }
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+.site-header { animation: head-in .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes head-in { from { transform: translateY(-100%); } to { transform: none; } }
+.hero-slide.active .hero-content > *, .photo-hero .wrap > * { animation: rv-up .8s cubic-bezier(.2,.7,.2,1) backwards; }
+.hero-slide.active .hero-content > :nth-child(2), .photo-hero .wrap > :nth-child(2) { animation-delay: .12s; }
+.hero-slide.active .hero-content > :nth-child(3), .photo-hero .wrap > :nth-child(3) { animation-delay: .24s; }
+.hero-slide.active .hero-content > :nth-child(4), .photo-hero .wrap > :nth-child(4) { animation-delay: .36s; }
+.hero-news .news-card { animation: rv-left .7s cubic-bezier(.2,.7,.2,1) backwards; }
+.hero-news .news-card:nth-child(2) { animation-delay: .12s; } .hero-news .news-card:nth-child(3) { animation-delay: .24s; } .hero-news .news-card:nth-child(4) { animation-delay: .36s; }
+.photo-hero::before { animation: bg-drift 18s ease-in-out infinite alternate; }
+@keyframes bg-drift { from { transform: scale(1); } to { transform: scale(1.07); } }
+/* on scroll: main.js adds .rv (hidden) then .rv-in (play) to each element */
+.rv { opacity: 0; }
+.rv.rv-in { opacity: 1; animation: rv-up .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--rd, 0) * 70ms); }
+.rv.rv-in.rv-zoom { animation-name: rv-zoom; }
+.rv.rv-in.rv-left { animation-name: rv-left; }
+.rv.rv-in.rv-pop { animation-name: rv-pop; }
+@keyframes rv-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes rv-left { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
+@keyframes rv-zoom { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes rv-pop { from { opacity: 0; transform: translateY(14px) scale(.9); } 60% { transform: translateY(-3px) scale(1.03); } to { opacity: 1; transform: none; } }
+/* scroll progress bar (top of the page) */
+.scroll-bar { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 400; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--brand), var(--accent)); pointer-events: none; }
+/* always-on, subtle */
+.diamond .d1 { animation: float-a 7s ease-in-out infinite alternate; }
+.diamond .d2 { animation: float-b 5s ease-in-out infinite alternate; }
+@keyframes float-a { from { transform: rotate(45deg) translate(0, 0); } to { transform: rotate(45deg) translate(10px, -10px); } }
+@keyframes float-b { from { transform: rotate(45deg) translate(0, 0); } to { transform: rotate(45deg) translate(-8px, 8px); } }
+.t-item.now::before { animation: dot-pulse 2s ease-out infinite; }
+@keyframes dot-pulse { 0% { box-shadow: 0 0 0 6px var(--night), 0 0 0 6px rgba(72,174,136,.6); } 100% { box-shadow: 0 0 0 6px var(--night), 0 0 0 20px rgba(72,174,136,0); } }
+.news-card .tag::before { animation: dot-blink 1.6s ease-in-out infinite; }
+@keyframes dot-blink { 50% { opacity: .25; } }
+/* on hover */
+@media (hover: hover) {
+  .btn { transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,2,120,.28); }
+  .btn:active { transform: translateY(0); box-shadow: none; }
+  .brand-logo img { transition: transform .3s; } .brand-logo:hover img { transform: scale(1.05); }
+  @media (min-width: 981px) {
+    .nav-item > button { position: relative; }
+    .nav-item > button::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 20px; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform .3s; }
+    .nav-item:hover > button::after { transform: scaleX(1); }
+  }
+  .mega-list a { transition: background .2s, transform .25s; } .mega-list a:hover { transform: translateX(6px); }
+  .mega-ico { transition: transform .3s; } .mega-list a:hover .mega-ico { transform: rotate(-8deg) scale(1.1); }
+  .res img, .featured .art img, .news-card img, .gal-card, .person .avatar { transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
+  .res:hover img, .featured:hover .art img { transform: scale(1.07); }
+  .news-card:hover img { transform: scale(1.1); } .news-card { overflow: hidden; }
+  .person:hover .avatar { transform: scale(1.08); }
+  .sector svg, .tech-list svg, .cert svg, .step .n { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+  .sector:hover svg, .tech-list li:hover svg, .cert:hover svg { transform: scale(1.18) rotate(-6deg); }
+  .step:hover .n { transform: translateX(6px); }
+  .chip, .pill, .tag { transition: transform .2s, background .2s, color .2s, border-color .2s; }
+  .chip:hover, .pill:hover { transform: translateY(-3px); border-color: var(--brand); }
+  .sol-list a:hover .ti { transform: translateY(-3px) scale(1.06); }
+  .clients li, .method li, .facts-table > div, .bullets li, .tech-list li { transition: padding-left .25s, background .25s; }
+  .clients li:hover, .method li:hover { padding-left: 10px; }
+  .facts-table > div:hover { background: var(--grey-bg); }
+  .site-footer a { transition: padding-left .2s, color .2s; } .site-footer li a:hover { padding-left: 6px; color: var(--accent); text-decoration: none; }
+  .flag { transition: transform .3s; } .flag:hover { transform: translateY(-5px); }
+  .acc-btn { transition: background .2s, padding-left .25s; } .acc-btn:hover { padding-left: 10px; }
+}
+input, select, textarea { transition: border-color .2s, box-shadow .25s; }
+input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px rgba(72,174,136,.25); }
+.acc-btn .chev, .acc-btn svg { transition: transform .3s; } .acc-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  body, .site-header, .hero-content > *, .photo-hero .wrap > *, .hero-news .news-card, .photo-hero::before, .diamond .d1, .diamond .d2, .t-item.now::before, .news-card .tag::before { animation: none; }
+  .rv, .rv.rv-in { opacity: 1; animation: none; }
+  .scroll-bar { display: none; }
 }
 
 /* ═══ 23. COLOUR ROLES ═══ (ORG brand brief: "Our preferred colour scheme"). Keep this section LAST so it overrides the rules above.

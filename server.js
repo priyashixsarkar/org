@@ -2,6 +2,8 @@
    Serves the site's pages and assets, and provides the form API:
      POST /api/enquiry      contact / home enquiry form
      POST /api/newsletter   CXO newsletter sign-up
+     GET  /api/images          which generated photos exist (and whether generation is switched on)
+     POST /api/generate-image  generate one photo with Gemini (Nano Banana): { "key": "hero-about" }
      GET  /api/health       status check
      GET  /api/submissions  stored submissions (only when ADMIN_TOKEN is set)
    Run:  npm install  then  npm start   (http://localhost:3000) */
@@ -11,6 +13,9 @@ const path = require("path");
 const express = require("express");
 
 const ROOT = __dirname;
+/* .env must be loaded before lib/gemini-images.js reads GEMINI_API_KEY */
+try { process.loadEnvFile(path.join(ROOT, ".env")); } catch (e) { /* no .env file: use defaults */ }
+const images = require("./lib/gemini-images");
 const DATA_DIR = path.join(ROOT, "data");
 const STORE = path.join(DATA_DIR, "submissions.jsonl");
 
@@ -86,6 +91,29 @@ api.post("/newsletter", async (req, res) => {
   try { await save({ type: "newsletter", receivedAt: new Date().toISOString(), fields: { email } }); }
   catch (e) { console.error(e); return res.status(500).json({ ok: false, error: "We could not save your sign-up. Please email us directly." }); }
   res.json({ ok: true });
+});
+
+/* ── generated photos (Gemini / Nano Banana). The key stays in .env on this server; the browser only ever
+      sends an image name from scripts/image-manifest.js, never a prompt, and never sees the key. ── */
+const genHits = new Map();
+function genLimited(ip) { /* only pictures that really have to be generated count: 60 per hour per visitor */
+  const now = Date.now(), win = 60 * 60 * 1000, list = (genHits.get(ip) || []).filter((t) => now - t < win);
+  list.push(now); genHits.set(ip, list);
+  if (genHits.size > 5000) for (const [k, v] of genHits) if (!v.some((t) => now - t < win)) genHits.delete(k);
+  return list.length > 60;
+}
+api.get("/images", (req, res) => res.json({ ok: true, enabled: images.enabled(), model: images.currentModel() || null, problem: images.problem(), images: images.available() }));
+api.post("/generate-image", async (req, res) => {
+  const key = clean(req.body && req.body.key, 60), force = !!(req.body && req.body.force);
+  if (req.body && req.body.retry) images.clearProblem(); /* the visitor pressed Retry: try Gemini again now */
+  if (force && !(ADMIN_TOKEN && req.get("Authorization") === "Bearer " + ADMIN_TOKEN)) return res.status(403).json({ ok: false, code: "forbidden", error: "Regenerating needs the admin token.", retryable: false });
+  if (images.known(key) && !images.exists(key) && images.enabled() && !images.problem() && genLimited(req.ip)) return res.status(429).json({ ok: false, code: "rate_limit", error: "Too many images requested. Please wait a little and retry.", retryable: true });
+  try { res.json(Object.assign({ ok: true }, await images.ensure(key, { force }))); }
+  catch (e) {
+    const status = e.status || 500;
+    if (!(e instanceof images.GenError)) console.error("generate-image: " + images.redact(e.stack || e.message));
+    res.status(status).json({ ok: false, code: e.code || "server", error: e instanceof images.GenError ? e.message : "Image generation failed.", retryable: !!e.retryable });
+  }
 });
 
 api.get("/submissions", async (req, res) => {

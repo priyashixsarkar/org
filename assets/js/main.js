@@ -51,6 +51,7 @@
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>',
     play: '<svg viewBox="0 0 8 8" fill="currentColor" width="10" height="10"><path d="M1 1v6l6-3z"/></svg>',
+    pause: '<svg viewBox="0 0 8 8" fill="currentColor" width="10" height="10"><path d="M1.5 1h2v6h-2zM4.5 1h2v6h-2z"/></svg>',
     tick: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg>',
     pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
     phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>',
@@ -177,13 +178,20 @@
       var r = (q ? index.filter(function (x) { return x[0].toLowerCase().indexOf(q) > -1; }) : index.slice(0, 8)).slice(0, 12);
       res.innerHTML = r.length ? r.map(function (x) { return '<a href="' + x[1] + '"><small>' + x[2] + "</small>" + esc(x[0]) + "</a>"; }).join("") : '<p style="padding:14px 6px;margin:0;color:#555">No results.</p>';
     }
-    function openSearch() { pop.classList.add("open"); render(""); setTimeout(function () { inp.focus(); }, 30); }
-    function closeSearch() { pop.classList.remove("open"); }
+    var lastFocus = null;
+    function openSearch() { lastFocus = document.activeElement; pop.classList.add("open"); render(""); setTimeout(function () { inp.focus(); }, 30); }
+    function closeSearch() { if (!pop.classList.contains("open")) return; pop.classList.remove("open"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+    /* keep Tab inside the open search pop-up (it is a modal dialog) */
+    pop.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var f = $$("input,a[href]", pop); if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     $("#search-open").addEventListener("click", openSearch);
     pop.addEventListener("click", function (e) { if (e.target === pop) closeSearch(); });
     inp.addEventListener("input", function () { render(inp.value); });
   }
-  function closeSearch() { var p = $("#search-pop"); if (p) p.classList.remove("open"); }
 
   /* builds the footer (company links, address, phone, email, branches). Address/phone/email come from data.js "contact". */
   function footer() {
@@ -229,8 +237,16 @@
       $$("button", dotsEl).forEach(function (b, k) { b.setAttribute("aria-current", k === cur); });
       cnt.textContent = "0" + (cur + 1) + " / 0" + slides.length; if (user) restart();
     }
-    function restart() { clearInterval(timer); if (!reduced) timer = setInterval(function () { go(cur + 1); }, 7500); }
-    root.addEventListener("mouseenter", function () { clearInterval(timer); }); root.addEventListener("mouseleave", restart); root.addEventListener("focusin", function () { clearInterval(timer); });
+    var paused = false;
+    function restart() { clearInterval(timer); if (!reduced && !paused) timer = setInterval(function () { go(cur + 1); }, 7500); }
+    root.addEventListener("mouseenter", function () { clearInterval(timer); }); root.addEventListener("mouseleave", restart); root.addEventListener("focusin", function () { clearInterval(timer); }); root.addEventListener("focusout", restart);
+    /* pause / play button (accessibility: moving content must be stoppable). Not needed when the visitor prefers reduced motion, because then it never auto-plays. */
+    var ui = $(".hero-ui .wrap", root);
+    if (ui && !reduced) {
+      var pb = document.createElement("button"); pb.type = "button"; pb.className = "hero-pause";
+      var setPaused = function (p) { paused = p; pb.setAttribute("aria-pressed", p); pb.setAttribute("aria-label", p ? "Play slideshow" : "Pause slideshow"); pb.innerHTML = p ? I.play : I.pause; restart(); };
+      pb.addEventListener("click", function () { setPaused(!paused); }); ui.appendChild(pb); setPaused(false);
+    }
     go(0); restart();
     var wn = $("#hero-news-list"); if (wn) wn.innerHTML = D.updates.slice(0, 4).map(function (u, i) { return '<a class="news-card" href="update.html?id=' + u.id + '">' + imgTag(pick(i)) + '<span><span class="tag">New</span><span class="t">' + esc(u.title) + "</span></span></a>"; }).join("");
   }

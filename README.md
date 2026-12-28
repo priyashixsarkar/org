@@ -24,7 +24,8 @@ Every file starts with a map of its sections, and each section is labelled with 
 | Slider speed, card animation, forms behaviour | `assets/js/main.js` (sections 5, 7 and 9) |
 | Headings and fixed paragraphs of a page | that page's `.html` file (a "PAGE GUIDE" comment at the top of `<body>` lists its sections) |
 | Form rules, spam limit, where submissions go | `server.js` and `.env` |
-| Port, admin token, API keys | `.env` (copy `.env.example`) |
+| Port, admin token, mail account | `.env` (copy `.env.example`) |
+| Check for mistakes after editing pages or data | run `npm test` (finds broken links and anchors, duplicate ids, missing alt text, bad data) |
 
 ## Run locally
 

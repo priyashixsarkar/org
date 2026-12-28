@@ -14,6 +14,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 const express = require("express");
 
 
@@ -44,6 +45,8 @@ const SMTP_PASS = (process.env.SMTP_PASS || "").trim();
 const MAIL_TO = (process.env.MAIL_TO || "orgindia@orgindia.com").trim();
 const MAIL_FROM = (process.env.MAIL_FROM || SMTP_USER || MAIL_TO).trim();
 
+/* compares two secrets in constant time, so the response time cannot be used to guess the admin token one character at a time */
+const sameSecret = (a, b) => { const h = (v) => crypto.createHash("sha256").update(String(v || "")).digest(); return crypto.timingSafeEqual(h(a), h(b)); };
 /* EMAIL = what counts as a valid address; clean() = strips control characters and limits length of text we accept */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clean = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim().slice(0, max);
@@ -123,7 +126,10 @@ async function notify(record) {
    ═══════════════════════════════════════════════════════════════ */
 const app = express();
 app.disable("x-powered-by");
-app.set("trust proxy", "loopback");
+/* TRUST_PROXY (in .env): how many reverse proxies sit in front of this server (e.g. 1 on Render / Nginx / Azure).
+   Without it every visitor behind a proxy looks like the same IP and shares one spam limit. Default: only a proxy on this same computer. */
+const TP = (process.env.TRUST_PROXY || "").trim();
+app.set("trust proxy", TP ? (/^\d+$/.test(TP) ? Number(TP) : TP) : "loopback");
 app.use((req, res, next) => {
   res.set({ "X-Content-Type-Options": "nosniff", "X-Frame-Options": "SAMEORIGIN", "Referrer-Policy": "strict-origin-when-cross-origin" });
   next();
@@ -169,7 +175,7 @@ api.post("/newsletter", async (req, res) => {
 
 /* GET /api/submissions: list stored submissions. Only works if ADMIN_TOKEN is set; send it as "Authorization: Bearer <token>". */
 api.get("/submissions", async (req, res) => {
-  if (!ADMIN_TOKEN || req.get("Authorization") !== "Bearer " + ADMIN_TOKEN) return res.status(404).json({ ok: false });
+  if (!ADMIN_TOKEN || !sameSecret(req.get("Authorization"), "Bearer " + ADMIN_TOKEN)) return res.status(404).json({ ok: false });
   let text = ""; try { text = await fs.promises.readFile(STORE, "utf8"); } catch (e) { /* none yet */ }
   res.json(text.split("\n").filter(Boolean).map((l) => JSON.parse(l)));
 });

@@ -24,7 +24,7 @@ window.ORG = {
   /* ───── CONTACT DETAILS ───── */
   /* Used in the footer, contact page, case pages and the email fallback of the forms. Change the phone, email, address or branch list here and it updates everywhere. */
   contact: {
-    email: "orgindia@orgindia.com",
+    email: "priyashi@softoffice.com",
     phone: "+91 33 2283 0663 / 0742",
     address: ["Operations Research Guild India Private Limited", "32/1, Broad Street", "Kolkata 700019, India"],
     branches: ["Kolkata", "Vadodara", "Mumbai", "Pune", "New Delhi"]

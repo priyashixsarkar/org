@@ -24,6 +24,10 @@ RUN (from the project folder)
         (a JSON list like [{"name": "pic-1", "aspect": "16:9", "prompt": "..."}])
   python scripts/generate_images.py --list-models         show which image models your key can use
 
+SAME LOOK AS THE SITE: the prompts follow the idea of the site's current hero pictures (cinematic, dark navy and blue, glowing
+network / light concepts), and those pictures (assets/img/hero-*.jpg) are attached to each request as style references.
+Use --no-style-ref to turn the references off.
+
 HOW "NO LOGO" IS ENFORCED (two layers)
   1. Every prompt gets strict "no logos / no text / no brand names / no signage / no watermark" rules appended.
   2. Each finished picture is inspected by a Gemini vision model ("is there any logo, text or watermark?").
@@ -55,40 +59,50 @@ IMAGE_MODELS = ["gemini-2.5-flash-image", "gemini-2.5-flash-image-preview", "gem
 # to time, so if one answers "not found" the next is tried automatically ("-latest" always points at a current one).
 CHECK_MODELS = ["gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"]
 
-# Appended to EVERY prompt. This is layer 1 of the no-logo protection.
+# Look of the pictures. It is matched to the site's existing hero images (assets/img/hero-*.jpg): cinematic, conceptual,
+# dark navy / deep blue with a cool glow and a few warm accents. Appended to EVERY prompt.
 STYLE = (
-    "Photorealistic editorial photograph, natural lighting, shallow depth of field, rich colour, "
-    "authentic Indian setting, candid and unposed."
+    "Cinematic conceptual photograph in the same visual style as the reference pictures: dark navy and deep blue palette, "
+    "cool cyan-white glowing light with small warm amber accents, moody low-key lighting, shallow depth of field, "
+    "sharp detail, futuristic yet photorealistic, premium corporate-technology look, wide cinematic composition."
+)
+# Pictures from the site that are attached to every request as style references (set to [] to turn this off, or use --no-style-ref).
+STYLE_REFS = ["hero-network.jpg", "hero-idea.jpg", "hero-touch.jpg", "hero-spiral.jpg"]
+STYLE_REF_NOTE = (
+    "The attached reference pictures are the visual style to follow: match their colour, mood, lighting and cinematic feel, "
+    "but create a NEW composition for the subject below. Do not copy their layouts, and do not copy any text-like glyphs or marks that appear in them."
 )
 NO_LOGO_RULES = (
     "STRICT RULES: the image must contain NO logos, NO brand marks, NO emblems, NO trademarks, NO company or product names, "
     "NO text of any kind, NO letters, NO numbers, NO signage, NO captions, NO labels, NO watermarks and NO UI with readable words. "
     "Clothing, vehicles, packaging, walls, buildings, screens and documents must be plain and unbranded: blank, abstract or out of focus, "
-    "never carrying any printed mark. Do not add any border, frame or signature."
+    "never carrying any printed mark. Screens and holograms may show only abstract light, lines, dots and shapes, never characters. "
+    "Do not add any border, frame or signature."
 )
 
 # ════════════════════════════════════════════════════════════════════════════════
 # 2. THE IMAGES  (name = output file name, aspect = "16:9" wide banners / "4:3" cards, prompt = what to show)
-#    Edit, add or delete entries. These match the pictures the ORG India pages use.
+#    Edit, add or delete entries. Each one is a concept in the same spirit as the site's current pictures
+#    (glowing network + city silhouettes, spiral architecture, hand on a holographic interface, glowing light bulb).
 # ════════════════════════════════════════════════════════════════════════════════
 IMAGES = [
     # home page hero slides
-    {"name": "hero-home-1", "aspect": "16:9", "prompt": "A market research field executive holding a tablet, interviewing a shopkeeper in a lively Indian neighbourhood market, warm morning light, both people engaged in conversation."},
-    {"name": "hero-home-2", "aspect": "16:9", "prompt": "Wide aerial view over India at golden hour: a dense city, farmland, a river and small towns, with a faint network of thin glowing lines and dots linking the places together, cinematic."},
-    {"name": "hero-home-3", "aspect": "16:9", "prompt": "A small team of data analysts in a bright modern office reviewing charts and dashboards on large screens, a heritage colonial-era building visible through the tall window behind them."},
+    {"name": "hero-home-1", "aspect": "16:9", "prompt": "Silhouettes of a few researchers standing inside a curved glass observation hall at night, looking up at a huge glowing constellation of connected nodes floating above a vast Indian city skyline, glossy reflective floor."},
+    {"name": "hero-home-2", "aspect": "16:9", "prompt": "Night aerial view over the Indian subcontinent: clusters of warm city lights linked by fine glowing blue lines into one connected network, thin atmosphere glowing at the horizon, deep navy sky."},
+    {"name": "hero-home-3", "aspect": "16:9", "prompt": "A glowing filament light bulb on a dark wooden desk beside a stack of old leather ledgers, thin streams of luminous blue data particles rising from the ledgers into the bulb, dark moody background."},
     # inner page banners
-    {"name": "hero-about", "aspect": "16:9", "prompt": "A group of experienced researchers around a table in a Kolkata office with books, papers and laptops, a sense of six decades of accumulated expertise, warm window light."},
-    {"name": "hero-services", "aspect": "16:9", "prompt": "A researcher scanning shelves in a retail store with a smartphone for an audit, rows of plain unbranded products on the shelves, bright store lighting."},
-    {"name": "hero-work", "aspect": "16:9", "prompt": "A field team conducting a household survey in a village courtyard, a surveyor with a tablet and a family seated outside their home, soft afternoon light."},
-    {"name": "hero-events", "aspect": "16:9", "prompt": "A conference audience in a modern hall watching a speaker present data on a large screen, seen from behind, dim room with the stage softly lit, the screen showing abstract charts only."},
-    {"name": "hero-careers", "aspect": "16:9", "prompt": "Young Indian professionals collaborating around a whiteboard of sticky notes in a sunlit open-plan office, smiling and engaged."},
-    {"name": "hero-contact", "aspect": "16:9", "prompt": "A friendly client meeting in a bright meeting room: two professionals shaking hands across a table with a laptop and notebooks, city skyline softly visible outside."},
-    {"name": "hero-updates", "aspect": "16:9", "prompt": "A newsroom-style desk with a laptop showing abstract graphs, a notebook, a cup of tea and a window overlooking an Indian city at dusk."},
+    {"name": "hero-about", "aspect": "16:9", "prompt": "Looking straight up the circular atrium of a heritage building, concentric balconies spiralling toward a glowing glass dome and blue sky, six decades of history meeting modern glass and light."},
+    {"name": "hero-services", "aspect": "16:9", "prompt": "A hand in a dark suit sleeve touching a floating transparent holographic dashboard made of abstract glowing circles, lines and bars, blurred dark control room behind."},
+    {"name": "hero-work", "aspect": "16:9", "prompt": "Silhouettes of field researchers with tablets standing on a hill at dusk, below them villages and small towns whose lights are joined by glowing blue lines into a network that rises into the sky."},
+    {"name": "hero-events", "aspect": "16:9", "prompt": "A dark auditorium seen from the back, silhouetted audience facing a vast blank stage lit by sweeping beams of blue and white light and drifting particles, cinematic atmosphere."},
+    {"name": "hero-careers", "aspect": "16:9", "prompt": "Silhouettes of young professionals climbing a glowing glass spiral staircase that curves upward into a bright blue skylight, motion and ambition, dark surroundings lit by the stair edges."},
+    {"name": "hero-contact", "aspect": "16:9", "prompt": "Two hands reaching toward each other across a dark space, a bright thread of cyan light connecting their fingertips and branching into a delicate network of glowing nodes."},
+    {"name": "hero-updates", "aspect": "16:9", "prompt": "A dark modern newsroom corridor with a river of glowing blue data streams flowing along the floor and walls toward a bright window at the end, lone silhouette walking toward the light."},
     # topic images (cards)
-    {"name": "topic-airport", "aspect": "4:3", "prompt": "Passengers being interviewed by a surveyor with a tablet in a modern Indian airport terminal, bright interior, travellers with luggage."},
-    {"name": "topic-digital", "aspect": "4:3", "prompt": "A data scientist at a desk with several monitors showing abstract glowing visualisations, a quiet modern office at night."},
-    {"name": "topic-sustain", "aspect": "4:3", "prompt": "Solar panels and green planting beside an airport runway at sunrise, clean and calm, long soft shadows."},
-    {"name": "topic-ev-bus", "aspect": "4:3", "prompt": "A modern electric city bus with plain unbranded white bodywork at a bus stop in an Indian city, passengers boarding, morning light."},
+    {"name": "topic-airport", "aspect": "4:3", "prompt": "A modern airport terminal at dusk with a tall glass facade, glowing arcs of light tracing flight paths across the sky outside, a few traveller silhouettes in the foreground."},
+    {"name": "topic-digital", "aspect": "4:3", "prompt": "A luminous abstract neural network of glowing blue nodes and fine lines forming the shape of a human head in profile against a dark navy background."},
+    {"name": "topic-sustain", "aspect": "4:3", "prompt": "Rows of solar panels at dusk reflecting a deep blue sky with a glowing green-white horizon, a thin network of light lines arcing above them."},
+    {"name": "topic-ev-bus", "aspect": "4:3", "prompt": "A sleek plain unbranded electric bus gliding along a night road through a city, long streaks of blue and white light trails, wet road reflections, cinematic motion blur."},
 ]
 
 # ════════════════════════════════════════════════════════════════════════════════
@@ -190,13 +204,34 @@ def pick_part(resp):
 # ════════════════════════════════════════════════════════════════════════════════
 # 4. GENERATE + CHECK
 # ════════════════════════════════════════════════════════════════════════════════
-def build_prompt(text):
-    return "%s %s\n\n%s" % (text.strip(), STYLE, NO_LOGO_RULES)
+def build_prompt(text, refs=False):
+    note = (STYLE_REF_NOTE + "\n\n") if refs else ""
+    return "%s%s %s\n\n%s" % (note, text.strip(), STYLE, NO_LOGO_RULES)
 
 
-def generate(model, prompt, aspect):
+_ref_parts = None
+
+
+def style_ref_parts(enabled):
+    """The site's own hero pictures, as inline image parts, attached to every request as style references."""
+    global _ref_parts
+    if not enabled or not STYLE_REFS:
+        return []
+    if _ref_parts is None:
+        _ref_parts = []
+        for f in STYLE_REFS:
+            path = ROOT / "assets" / "img" / f
+            if path.exists():
+                mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+                _ref_parts.append({"inlineData": {"mimeType": mime, "data": base64.b64encode(path.read_bytes()).decode("ascii")}})
+        if not _ref_parts:
+            say("      (no style reference pictures found in assets/img, using the written style only)")
+    return _ref_parts
+
+
+def generate(model, prompt, aspect, refs=()):
     def one(modalities):
-        body = {"contents": [{"parts": [{"text": prompt}]}],
+        body = {"contents": [{"parts": [{"text": prompt}] + list(refs)}],
                 "generationConfig": {"responseModalities": modalities, "imageConfig": {"aspectRatio": aspect}}}
         return pick_part(call("models/%s:generateContent" % model, body))
     try:
@@ -255,13 +290,14 @@ def ext_for(mime):
     return {"image/png": "png", "image/jpeg": "jpg", "image/jpg": "jpg", "image/webp": "webp"}.get(mime.lower(), "png")
 
 
-def make_one(item, model, out_dir, tries, do_check, to_jpg):
+def make_one(item, model, out_dir, tries, do_check, to_jpg, use_refs=True):
     name, aspect = item["name"], item.get("aspect", "16:9")
-    prompt = build_prompt(item["prompt"])
+    refs = style_ref_parts(use_refs)
+    prompt = build_prompt(item["prompt"], bool(refs))
     last = None
     for attempt in range(1, tries + 1):
         say("  [%s] generating (try %d/%d, %s)..." % (name, attempt, tries, aspect))
-        image, mime = generate(model, prompt, aspect)
+        image, mime = generate(model, prompt, aspect, refs)
         ok = True
         if do_check:
             try:
@@ -318,6 +354,7 @@ def main():
     ap.add_argument("--out", default=str(DEFAULT_OUT), help="output folder (default: generated_images/)")
     ap.add_argument("--model", help="force a model (default: Nano Banana, gemini-2.5-flash-image)")
     ap.add_argument("--tries", type=int, default=3, help="regenerations allowed when a logo/text is found (default 3)")
+    ap.add_argument("--no-style-ref", action="store_true", help="do not attach the site's hero pictures as style references")
     ap.add_argument("--no-check", action="store_true", help="skip the logo inspection (faster, but unverified)")
     ap.add_argument("--jpg", action="store_true", help="save as .jpg (needs: pip install pillow)")
     ap.add_argument("--force", action="store_true", help="regenerate pictures that already exist")
@@ -348,7 +385,7 @@ def main():
     if a.dry_run:
         say("DRY RUN: nothing is sent. Output folder would be: %s\n" % out_dir)
         for i in items:
-            say("[%s]  %s  (%s)\n%s\n" % (i["name"], i.get("aspect", "16:9"), "exists, would skip" if exists(out_dir, i["name"]) and not a.force else "to generate", build_prompt(i["prompt"])))
+            say("[%s]  %s  (%s)\n%s\n" % (i["name"], i.get("aspect", "16:9"), "exists, would skip" if exists(out_dir, i["name"]) and not a.force else "to generate", build_prompt(i["prompt"], not a.no_style_ref and bool(STYLE_REFS))))
         return 0
 
     _KEY = load_key()
@@ -373,7 +410,7 @@ def main():
             if n:
                 time.sleep(a.delay)
             try:
-                _, clean = make_one(item, model, out_dir, max(1, a.tries), not a.no_check, a.jpg)
+                _, clean = make_one(item, model, out_dir, max(1, a.tries), not a.no_check, a.jpg, not a.no_style_ref)
                 made += clean
                 review += not clean
             except GeminiError as e:

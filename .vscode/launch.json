@@ -1,4 +1,6 @@
 {
+  // Run and Debug (F5): starts the site task from tasks.json, then opens the browser at the address below.
+  // If you change the port in tasks.json, change the url here too.
   "version": "0.2.0",
   "configurations": [
     {

@@ -1,7 +1,28 @@
-/* ORG India — site content.
+/* ═══════════════════════════════════════════════════════════════════
+   ORG India: SITE CONTENT  (assets/js/data.js)
+   All the words, lists and people shown by the JavaScript-built parts of the site live here.
+   You can edit text in this file without touching any other code. Keep the quotes and commas as they are.
+
+   WHAT IS IN HERE            WHERE IT SHOWS
+     contact ................ footer, contact page, case pages
+     sectors, methods ....... Work page filters, Services page
+     projects ............... Work page, home page, case pages
+     clientGroups ........... Work page (Clients & Partners)
+     updates ................ home "What's new", Updates page, Events & Media
+     blogs, insights ........ home cards and Events & Media
+     perspectives ........... Events & Media
+     roles .................. Careers page
+     team ................... About page (team + pop-up profiles)
+     journey ................ About page timeline
+
+   Page headings and fixed paragraphs are NOT here: they are in the .html files.
+   Menu items are in main.js (MENUS).
    Sources: ORG India Website Designer Brief (11 Dec 2026) and orgindia.com.
-   Items marked sample:true are design-sample copy from the brief and need client approval. */
+   Items marked sample:true are design-sample copy from the brief and need client approval.
+   ═══════════════════════════════════════════════════════════════════ */
 window.ORG = {
+  /* ───── CONTACT DETAILS ───── */
+  /* Used in the footer, contact page, case pages and the email fallback of the forms. Change the phone, email, address or branch list here and it updates everywhere. */
   contact: {
     email: "orgindia@orgindia.com",
     phone: "+91 33 2283 0663 / 0742",
@@ -9,6 +30,8 @@ window.ORG = {
     branches: ["Kolkata", "Vadodara", "Mumbai", "Pune", "New Delhi"]
   },
 
+  /* ───── SECTORS ───── */
+  /* Shown on the Work page (sector tiles + gallery filter) and Services. id = short code used by projects below; name = label shown; icon = one of the icon names in main.js (landmark, cart, plane, people, leaf, pulse, chip). */
   sectors: [
     { id: "govt", name: "Government & Public Policy", icon: "landmark" },
     { id: "fmcg", name: "FMCG & Retail", icon: "cart" },
@@ -19,8 +42,13 @@ window.ORG = {
     { id: "tech", name: "Technology & Digital Services", icon: "chip" }
   ],
 
+  /* ───── RESEARCH METHODS ───── */
+  /* Options of the "All methods" filter on the Work page. A project's "method" must match one of these exactly. */
   methods: ["Survey", "M&E", "Tracer study", "Impact assessment", "Customer satisfaction"],
 
+  /* ───── PROJECTS (Work page, home page, case pages) ───── */
+  /* One block per study. id = used in the page address (case.html?id=...); sector = a sector id above; method = a method above; the first 8 projects appear on the home page and all of them in the Work page carousel and gallery; fy = financial year (leave "" if unknown). */
+  /* To add a project: copy one block, give it a new unique id, and fill every field. To remove one: delete its block. */
   projects: [
     { id: "aai-csi", client: "Airports Authority of India", title: "Customer Satisfaction Survey, 58 Airports", sector: "infra", method: "Customer satisfaction", fy: "2026-27", scale: "80,000+ flyers over two years",
       summary: "Ongoing survey covering more than 80,000 passengers across domestic and international terminals.",
@@ -80,12 +108,17 @@ window.ORG = {
       coverage: "India", spotlight: true }
   ],
 
+  /* ───── CLIENT GROUPS (Work page, "Clients & Partners") ───── */
+  /* Each group has a title and a list of names. */
   clientGroups: [
     { title: "Government", items: ["Airports Authority of India", "DPIIT", "Ministry of Skill Development and Entrepreneurship", "Ministry of DoNER", "NITI Aayog", "Assam Government"] },
     { title: "Development agencies and multilaterals", items: ["World Bank", "WWF", "NABARD"] },
     { title: "Corporate and consulting", items: ["Deloitte Touche Tohmatsu India", "ITC"] }
   ],
 
+  /* ───── UPDATES / NEWS (home "What's new", Updates page, Events & Media) ───── */
+  /* id = page address (update.html?id=...); year + sector drive the filters; excerpt = short card text; body = list of paragraphs on the full article page. */
+  /* The newest items should come first: the first 4 appear in the home hero panel, the first 3 as cards on the home page. */
   updates: [
     { id: "aai-renewal", year: 2026, sector: "Infrastructure & Transport", title: "ORG India Awarded Renewal of Airports Authority of India CSI Programme",
       excerpt: "ORG India will continue to lead the Customer Satisfaction Index programme across 58 domestic and international airports for a further two-year cycle, covering more than 80,000 passenger interviews annually.",
@@ -107,30 +140,40 @@ window.ORG = {
       body: ["HelpAge India's 2025 Survey on Ageing in India, fielded by ORG India, encompassed over 4,000 respondents across 10 urban cities, both metro and non-metro.", "It looks at the emotional, relational and psychological dimensions of intergenerational bonds, highlighting both enduring family ties and persistent challenges."] }
   ],
 
+  /* ───── BLOG POSTS (cards on the home page) ───── */
+  /* id also picks the picture (see TOPIC in main.js); cat = small label under the title. */
   blogs: [
     { id: "traceability", cat: "Retail Research", title: "Why Traceability Is the New Currency of Research Trust", excerpt: "As AI augments every stage of the research pipeline, the ability to trace a finding back to a verified respondent has become the defining marker of credibility.", date: "12 July 2026", read: "6 min read", art: 1 },
     { id: "computer-vision", cat: "Retail Research", title: "Computer Vision in Retail Audits: A Practical View", excerpt: "Image-based shelf measurement has matured from a curiosity to a production capability. Here is what works, what doesn't, and where the human auditor remains indispensable.", date: "12 July 2026", read: "6 min read", art: 2 },
     { id: "tier-cities", cat: "Retail Research", title: "Field Research in Tier 2 and Tier 3 Cities: What's Changing", excerpt: "The story of Indian consumption is increasingly being written outside the metros. Field research design has to keep up.", date: "12 July 2026", read: "6 min read", art: 3 }
   ],
 
+  /* ───── INSIGHTS ARCHIVE (Events & Media page) ───── */
+  /* Three article cards: title, summary and cat (label). */
   insights: [
     { title: "The New Research Infrastructure: Integrating Field Intelligence, Data Science and AI", summary: "How a nationwide field network, data science teams and AI-enabled validation combine into one research system.", cat: "Report" },
     { title: "What Large-Scale Business Feedback Reveals About Regulatory Reform", summary: "Lessons from feedback surveys of tens of thousands of business units on the pace and experience of reform.", cat: "Report" },
     { title: "What 80,000+ Passenger Responses Reveal About Airport Experience", summary: "What two years of passenger satisfaction data say about what travellers value most in an airport.", cat: "Article" }
   ],
 
+  /* ───── LEADERSHIP PERSPECTIVES (Events & Media page) ───── */
+  /* Author, role and article title shown as small cards. */
   perspectives: [
     { author: "Sukanya Pal", role: "Director", title: "Understanding Consumers Across Markets" },
     { author: "Abhik Gupta", role: "Director, Academic, Mentor, Consultant", title: "Research Across Markets: Why Context Matters" },
     { author: "Tapan Bose", role: "Managing Director", title: "From Data to Decision: The Role of Data Science in Large-Scale Research" }
   ],
 
+  /* ───── CAREERS: OPEN ROLES (Careers page) ───── */
+  /* title, loc (location), exp (experience), resp (one-line responsibility). The "Apply now" button opens the contact form with the role filled in. */
   roles: [
     { title: "Research Manager", loc: "Kolkata / Mumbai / Delhi NCR", exp: "5\u20138 years", resp: "Lead study design and delivery." },
     { title: "Data Analyst", loc: "Kolkata / Mumbai", exp: "2\u20135 years", resp: "Validate datasets and develop dashboards." },
     { title: "Field Operations Manager", loc: "Multiple locations across India", exp: "5+ years", resp: "Coordinate field teams and quality checks." }
   ],
 
+  /* ───── TEAM (About page accordion + profile pop-ups) ───── */
+  /* Group name = accordion heading. Each person: name, role, cred (qualifications), bio (pop-up text), photo (optional image path; initials are shown when there is none). */
   team: {
     "Board of Directors": [
       { name: "Amit Roy", photo: "assets/img/team/amit-roy.jpg", role: "Chairperson", cred: "BE, PGDM (IIM Calcutta), LLB", bio: "Over three decades in market research and consulting. Past President, AC Nielsen ORG MARG; Manager, Management Consultancy, S.B. Billimoria & Co; Senior Engineer-Projects, Eicher Goodearth Ltd. and Tata Motors." },
@@ -158,6 +201,8 @@ window.ORG = {
     ]
   },
 
+  /* ───── JOURNEY TIMELINE (About page) ───── */
+  /* y = year label, t = heading, d = description; now:true highlights the entry (the orange "current era" marker). */
   journey: [
     { y: "1962", t: "Operations Research Group", d: "Founded by Dr. Vikram Sarabhai, with a mission to bring statistical rigour and modern computing to Indian business and governance." },
     { y: "1963\u20131990", t: "Building the Discipline", d: "Pioneered retail audits in India. Established ORG as the country's foremost market research institution." },

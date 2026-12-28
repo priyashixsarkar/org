@@ -12,9 +12,15 @@
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-page="updates">
+  <!-- ═══ PAGE GUIDE: UPDATES LIST PAGE (data-page="updates") ═══
+       All updates with year + sector filters. The list is drawn into #updates-list from data.js "updates".
+       Fixed text is written in this file. Lists, cards and people are filled in by assets/js/main.js from assets/js/data.js. Menu + footer are built by main.js. Look = assets/css/styles.css.
+  -->
 <div id="site-header"></div>
 <main id="main">
+  <!-- Page banner (photo = --img) -->
   <section class="photo-hero" style="--img:url(../img/photos/hero-updates.jpg), url(../img/hero-idea.jpg)"><div class="wrap"><a class="back" href="index.html">Back to home</a><h1>Updates</h1><p class="sub">Programme milestones, recent assignments and announcements from across ORG India&rsquo;s research practice, organised by year.</p></div></section>
+  <!-- Filters (#u-year, #u-sector) and the list -->
   <section class="section bg-grey">
     <div class="wrap">
       <h2 style="font-size:1.6rem">Through the years</h2>

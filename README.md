@@ -10,6 +10,22 @@ The website for ORG India (Operations Research Guild India Pvt. Ltd.), built as 
 - **Colours:** follow the brand brief ("Our preferred colour scheme"): blue `#000297` for content boxes, their borders and buttons; green `#48ae88` for dividers and borders; orange `#f5741e` only for highlighted text, used very sparingly. The roles are defined in the "Colour roles" block at the end of `assets/css/styles.css`.
 - **Card motion:** every card fades up in turn as it scrolls into view and, on hover, lifts, gets a light sheen that follows the cursor and an accent bar. The four Solutions cards flip. All of it is switched off for visitors who prefer reduced motion. Code: `cardMotion()` in `assets/js/main.js`, styles at the end of `assets/css/styles.css`.
 
+## Where to change what
+
+Every file starts with a map of its sections, and each section is labelled with a comment saying what it does and how to change it.
+
+| I want to change... | Edit |
+|---|---|
+| Brand colours, fonts, page width, header height | `assets/css/styles.css`, section 1 (the variables at the top) |
+| Which colour is used for boxes, dividers, highlights | `assets/css/styles.css`, section 23 "Colour roles" (end of the file) |
+| Look of one part (header, hero, cards, footer...) | `assets/css/styles.css`, the numbered section for that part (map at the top) |
+| Contact details, projects, updates, team, careers roles, timeline, clients | `assets/js/data.js` (text only, no code) |
+| Menu items and the boxes inside the menus | `MENUS` in `assets/js/main.js`, section 3 |
+| Slider speed, card animation, forms behaviour | `assets/js/main.js` (sections 5, 7 and 9) |
+| Headings and fixed paragraphs of a page | that page's `.html` file (a "PAGE GUIDE" comment at the top of `<body>` lists its sections) |
+| Form rules, spam limit, where submissions go | `server.js` and `.env` |
+| Port, admin token, API keys | `.env` (copy `.env.example`) |
+
 ## Run locally
 
 Needs [Node.js](https://nodejs.org) 20.12 or newer.

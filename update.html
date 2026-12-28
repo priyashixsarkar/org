@@ -12,12 +12,19 @@
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-page="update">
+  <!-- ═══ PAGE GUIDE: SINGLE UPDATE PAGE (data-page="update") ═══
+       One update, chosen by the address (update.html?id=...). Title, text and related items are drawn by main.js updatePage() from data.js "updates".
+       Fixed text is written in this file. Lists, cards and people are filled in by assets/js/main.js from assets/js/data.js. Menu + footer are built by main.js. Look = assets/css/styles.css.
+  -->
 <div id="site-header"></div>
 <main id="main">
+  <!-- Page banner: #u-meta and #u-title are filled in by JavaScript -->
   <section class="photo-hero wide" style="--img:url(../img/photos/hero-updates.jpg), url(../img/hero-idea.jpg)"><div class="wrap"><a class="back" href="updates.html">All updates</a><span class="eyebrow" id="u-meta"></span><h1 id="u-title" style="font-size:clamp(2rem,4vw,3rem)"></h1></div></section>
+  <!-- Article text (#u-body) -->
   <section class="section">
     <div class="wrap article" id="u-body"></div>
   </section>
+  <!-- More updates (#u-more) -->
   <section class="section bg-grey">
     <div class="wrap article"><h2 style="font-size:1.6rem">More updates</h2><div id="u-more" style="margin-top:14px"></div></div>
   </section>

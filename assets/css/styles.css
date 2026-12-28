@@ -1,32 +1,64 @@
-/* ORG India — website styles
-   Design system modelled on tolunacorporate.com: utility bar + white header with mega-menus and pill CTA,
-   photographic hero with a "What's new" panel, navy intro band, coloured-header cards, dark feature sections,
-   comparison panel, image resource cards, bright contact band with form, navy footer.
-   Colours are ORG India's brand palette from the designer brief (see "Colour roles" at the end of this file). Toluna roles:
-   pink CTA -> orange, cyan -> green, bright blue -> ORG blue. Change the variables below to re-theme. */
+/* ═══════════════════════════════════════════════════════════════════
+   ORG India website styles  (assets/css/styles.css)
+   One stylesheet for every page. The design follows tolunacorporate.com, in ORG's colours.
+
+   MAP OF THIS FILE (search for the number, e.g. "7." to jump):
+     1. Colours, fonts & sizes (variables)   12. Generic content blocks
+     2. Base & layout helpers                13. About page: timeline, values, team
+     3. Pills, tags & buttons                14. Services page
+     4. Header, menus & search               15. Work page
+     5. Home hero                            16. Events & media page
+     6. Intro band & cards                   17. Careers & contact pages
+     7. Solutions circle                     18. Footer
+     8. Comparison, testimonials, trust      19. Contact page form
+     9. Carousels & resource cards           20. Scroll reveal
+    10. Contact band & form fields           21. Responsive (tablet & phone)
+    11. Photo hero (inner pages)             22. Card motion   23. Colour roles (LAST, wins)
+
+   QUICK CHANGES
+     - Brand colours / fonts / widths ......... section 1 (variables just below)
+     - Which colour is used for what .......... section 23 (end of file): blue = boxes + buttons,
+                                                green = dividers, orange = highlighted text only
+     - Page text and menus .................... assets/js/data.js (not here)
+     - Page layout and wording ................ the .html files
+   Later rules override earlier ones, so a change in section 23 beats the same thing set above it.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════════
+   1. COLOURS, FONTS & SIZES  (change these to re-theme the whole site)
+   ═══════════════════════════════════════════════════════════════════ */
 
 :root {
-  --brand: #000297;          /* ORG blue  (Toluna: bright blue #007ee2) */
-  --brand-dark: #00006b;
-  --cta: #f5741e;            /* ORG orange (Toluna: pink #ed0a8d) */
-  --cta-dark: #d85f0f;
-  --accent: #48ae88;         /* ORG green  (Toluna: cyan #00caeb) */
-  --amber: #e4b100;
-  --utility: #040a44;        /* Toluna #042444 */
-  --night: #00062b;          /* Toluna #000b24 */
-  --footer: #050c46;         /* Toluna #123456 */
-  --grey-bg: #f7f7fb;
-  --line: #e3e5ee;
-  --text: #111322;
-  --muted: #4a4d63;
-  --head: "Figtree", "Sharp Sans", "Helvetica Neue", Arial, sans-serif;
-  --body: "Raleway", "Helvetica Neue", Arial, sans-serif;
-  --wrap: 1200px;
-  --pad: clamp(20px, 4vw, 40px);
-  --util-h: 32px;
-  --nav-h: 78px;
+  /* brand colours (from the ORG designer brief) */
+  --brand: #000297;          /* ORG blue: content boxes, borders, buttons, headings */
+  --brand-dark: #00006b;     /* darker blue: button hover, dark card headers */
+  --cta: #f5741e;            /* ORG orange: highlighted text only, very sparingly */
+  --cta-dark: #d85f0f;       /* darker orange: small orange links on white (better contrast) */
+  --accent: #48ae88;         /* ORG green: dividers and borders, some card headers */
+  --amber: #e4b100;          /* spare yellow, no longer used for fills */
+  /* dark backgrounds (navy shades of the brand blue) */
+  --utility: #040a44;        /* top utility bar, hero base, dark panels */
+  --night: #00062b;          /* darkest sections (.bg-night) */
+  --footer: #050c46;         /* footer */
+  /* neutrals */
+  --grey-bg: #f7f7fb;        /* light grey section background */
+  --line: #e3e5ee;           /* divider colour (overridden to green in section 23) */
+  --text: #111322;           /* main text */
+  --muted: #4a4d63;          /* secondary text */
+  /* fonts and sizes */
+  --head: "Figtree", "Sharp Sans", "Helvetica Neue", Arial, sans-serif;   /* headings, buttons */
+  --body: "Raleway", "Helvetica Neue", Arial, sans-serif;                 /* paragraphs */
+  --wrap: 1200px;            /* maximum content width */
+  --pad: clamp(20px, 4vw, 40px);   /* side padding of pages */
+  --util-h: 32px;            /* top utility bar height */
+  --nav-h: 78px;             /* main header height */
 }
 
+/* ═══════════════════════════════════════════════════════════════════
+   2. BASE & LAYOUT HELPERS
+   Reset, body text, headings, links, focus ring, the .wrap page width, .section spacing, background helpers (.bg-night, .bg-grey, .bg-glow).
+   TO CHANGE: page width = --wrap; section spacing = .section; heading sizes = h1/h2/h3 below; dark background helpers = .bg-night / .bg-glow
+   ═══════════════════════════════════════════════════════════════════ */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--util-h) + var(--nav-h) + 20px); }
 body { margin: 0; font-family: var(--body); font-size: 16px; line-height: 1.6; color: var(--text); background: #fff; -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums; }
@@ -55,6 +87,11 @@ button { font: inherit; cursor: pointer; }
 .bg-night h2 { color: rgba(255,255,255,.92); letter-spacing: -0.05rem; }
 .bg-glow { background-color: var(--night); background-image: radial-gradient(420px 360px at 12% 18%, rgba(40,60,230,.22), rgba(0,6,43,0) 100%), radial-gradient(520px 420px at 92% 70%, rgba(72,174,136,.16), rgba(0,6,43,0) 100%); }
 
+/* ═══════════════════════════════════════════════════════════════════
+   3. PILLS, TAGS & BUTTONS
+   Small rounded labels (.pill, .tag, .eyebrow) and every button (.btn, .btn--outline, .btn--pill).
+   TO CHANGE: button colour = .btn; hover = .btn:hover; outline version = .btn--outline
+   ═══════════════════════════════════════════════════════════════════ */
 /* pills, labels */
 .pill { display: inline-block; font-family: var(--head); font-size: .82rem; font-weight: 500; padding: 7px 18px; border-radius: 99px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #fff; margin-bottom: 18px; }
 .pill.light { background: #fff; color: var(--brand); border-color: var(--line); font-weight: 600; }
@@ -90,6 +127,11 @@ button { font: inherit; cursor: pointer; }
 .arrow-link.accent { color: #2f8a68; } .arrow-link.cta { color: var(--cta-dark); } .arrow-link.brand { color: var(--brand); }
 .bg-night .arrow-link { color: #fff; }
 
+/* ═══════════════════════════════════════════════════════════════════
+   4. HEADER, MENUS & SEARCH
+   Top utility bar, logo bar, desktop mega-menus, search panel and the mobile menu (mobile rules are in section 25).
+   TO CHANGE: header height = --nav-h; utility-bar height = --util-h; active-page underline = .nav-item > [aria-current]; mega-menu panel = .mega
+   ═══════════════════════════════════════════════════════════════════ */
 /* ───────── header ───────── */
 .utility { background: var(--utility); color: #fff; font-size: .72rem; height: var(--util-h); }
 .utility .wrap { display: flex; justify-content: flex-end; align-items: center; height: 100%; }
@@ -133,6 +175,11 @@ button { font: inherit; cursor: pointer; }
 .search-results a:hover { background: var(--grey-bg); text-decoration: none; }
 .search-results small { display: block; color: var(--muted); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
 
+/* ═══════════════════════════════════════════════════════════════════
+   5. HOME HERO
+   Full-width slider on the home page, the "What's new" panel on its right, slide dots and counter.
+   TO CHANGE: slide height = .hero-slides; dots = .dots; news panel = .hero-news / .news-card; slide text/images live in index.html (data-bg)
+   ═══════════════════════════════════════════════════════════════════ */
 /* ───────── hero ───────── */
 .hero { position: relative; color: #fff; background: var(--utility); overflow: hidden; }
 .hero-slides { position: relative; min-height: min(78vh, 680px); }
@@ -160,6 +207,11 @@ button { font: inherit; cursor: pointer; }
 .dots button[aria-current="true"] { background: var(--cta); width: 58px; }
 .hero-ui .counter { font-family: var(--head); font-size: .78rem; letter-spacing: .14em; color: rgba(255,255,255,.8); }
 
+/* ═══════════════════════════════════════════════════════════════════
+   6. INTRO BAND & CARDS
+   Blue band under the hero and the three coloured-header cards (.cc) of the "Leading research" section.
+   TO CHANGE: band colour = .intro-band; card header colours = .cc.accent / .cc.brand / .cc.cta
+   ═══════════════════════════════════════════════════════════════════ */
 /* intro band */
 .intro-band { background: var(--utility) radial-gradient(ellipse at 50% 0%, #1830c9 0%, #04093f 100%); color: #fff; }
 .intro-band .wrap { display: flex; justify-content: space-between; align-items: center; gap: 40px; padding-block: 52px; flex-wrap: wrap; }
@@ -175,6 +227,11 @@ button { font: inherit; cursor: pointer; }
 .cc-body { padding: 26px 26px 28px; display: flex; flex-direction: column; flex: 1; font-size: .97rem; }
 .cc-body .arrow-link { margin-top: auto; padding-top: 14px; }
 
+/* ═══════════════════════════════════════════════════════════════════
+   7. SOLUTIONS CIRCLE
+   The animated "Solutions" diagram: flip cards, rotating ring and arrows, the two-colour circle, and the tiles below it.
+   TO CHANGE: circle halves = .orb-inner .a / .b; ring colours = .orb-ring; flip cards = .sol-card; rotation speed = the 16s in .orb-ring animation; tile photos = .ti
+   ═══════════════════════════════════════════════════════════════════ */
 /* solutions diagram section (Toluna "Solutions" pattern, ORG colours) */
 .sol-bg { overflow: hidden; background-color: var(--night); background-image: radial-gradient(640px 520px at 10% 55%, rgba(40,60,230,.30), rgba(0,6,43,0) 100%), radial-gradient(560px 460px at 92% 40%, rgba(72,174,136,.22), rgba(0,6,43,0) 100%); }
 .solutions-grid { display: grid; grid-template-columns: 1fr 430px 1fr; gap: 34px; align-items: center; margin-top: 50px; }
@@ -232,6 +289,11 @@ button { font: inherit; cursor: pointer; }
 .explore { text-align: center; margin-top: 40px; }
 .explore a { font-family: var(--head); font-weight: 700; color: #fff; font-size: 1.05rem; }
 
+/* ═══════════════════════════════════════════════════════════════════
+   8. COMPARISON PANEL, TESTIMONIALS & TRUST
+   The four-column methodology comparison, quotes, and the trust/ISO strip.
+   TO CHANGE: column styles = .compare; quotes = .t-* classes; trust strip = .trust
+   ═══════════════════════════════════════════════════════════════════ */
 /* comparison panel */
 .compare { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-radius: 8px; border: 1px solid var(--line); overflow: hidden; margin-top: 34px; }
 .compare > div { padding: 28px 24px 30px; }
@@ -255,6 +317,11 @@ button { font: inherit; cursor: pointer; }
 .trust .box { border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); border-radius: 3px; padding: 18px 12px; font-family: var(--head); font-weight: 800; color: #fff; font-size: 1.2rem; }
 .trust .box small { display: block; font-family: var(--body); font-weight: 400; font-size: .74rem; letter-spacing: .08em; color: rgba(255,255,255,.7); margin-top: 2px; text-transform: uppercase; }
 
+/* ═══════════════════════════════════════════════════════════════════
+   9. CAROUSELS & RESOURCE CARDS
+   Scrolling rows (arrows, dots) and the image cards with overlay titles (.res).
+   TO CHANGE: card height = .res min-height; arrows = .car-nav; scrolling row = .carousel-track; card text overlay = .res .rb
+   ═══════════════════════════════════════════════════════════════════ */
 /* carousels */
 .carousel { position: relative; }
 .carousel-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px 0 8px; scroll-behavior: smooth; }
@@ -281,6 +348,11 @@ button { font: inherit; cursor: pointer; }
 .res p { margin: 0 0 4px; font-size: .84rem; color: rgba(255,255,255,.86); }
 .res small { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
 
+/* ═══════════════════════════════════════════════════════════════════
+   10. CONTACT BAND & FORM FIELDS
+   Blue enquiry band on the home page, the diamond picture, and the shared form inputs.
+   TO CHANGE: band colour = .contact-band; input look = input/select/textarea rules; error text = .err
+   ═══════════════════════════════════════════════════════════════════ */
 /* contact band */
 .contact-band { background: var(--brand); color: #fff; overflow: hidden; }
 .contact-band .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; padding-block: 70px; }
@@ -317,6 +389,11 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--cta); outli
 .radio-row input { accent-color: var(--cta); width: 17px; height: 17px; }
 .flabel-w { font-family: var(--head); font-weight: 700; font-size: .8rem; margin-bottom: 4px; display: block; }
 
+/* ═══════════════════════════════════════════════════════════════════
+   11. PHOTO HERO (inner pages)
+   The banner with a background photo at the top of About, Services, Work, Events, Careers, Contact and Updates.
+   TO CHANGE: picture = --img set in each page's HTML; height = .photo-hero; darkening overlay = .photo-hero::after
+   ═══════════════════════════════════════════════════════════════════ */
 /* ───────── photo hero (inner pages) ───────── */
 .photo-hero { position: relative; color: #fff; background: var(--utility); isolation: isolate; overflow: hidden; }
 /* --img is resolved relative to this stylesheet, hence ../img/ in the HTML */
@@ -333,6 +410,11 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--cta); outli
 .hero-stats b { display: block; font-family: var(--head); font-weight: 800; font-size: clamp(2rem, 3.6vw, 2.9rem); color: #fff; line-height: 1; letter-spacing: -.04em; }
 .hero-stats span { font-size: .84rem; color: rgba(255,255,255,.88); display: block; margin-top: 8px; }
 
+/* ═══════════════════════════════════════════════════════════════════
+   12. GENERIC CONTENT BLOCKS
+   Cards, update lists, project cards, "reach" map, and other building blocks reused across pages.
+   TO CHANGE: card look = .card / .update-card / .list-card / .project; map = .reach*
+   ═══════════════════════════════════════════════════════════════════ */
 /* generic content */
 .prose { max-width: 820px; margin-inline: auto; }
 .prose p { font-size: 1.02rem; }
@@ -375,6 +457,11 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--cta); outli
 .flag { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); border-radius: 6px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; font-family: var(--head); font-weight: 700; font-size: .92rem; color: #fff; }
 .flag svg { width: 46px; height: 31px; border-radius: 2px; flex: none; }
 
+/* ═══════════════════════════════════════════════════════════════════
+   13. ABOUT PAGE: TIMELINE, VALUES, TEAM
+   Journey timeline, values boxes, approach band, team grid and the team pop-up (modal).
+   TO CHANGE: timeline = .timeline / .t-item; value boxes = .value; team = .person; pop-up = .modal*
+   ═══════════════════════════════════════════════════════════════════ */
 /* timeline */
 .timeline { position: relative; max-width: 900px; margin: 56px auto 0; }
 .timeline::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.25); }
@@ -430,6 +517,11 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
 .cert b { font-family: var(--head); font-size: 1.2rem; display: block; }
 .cert span { font-size: .78rem; color: var(--muted); letter-spacing: .04em; }
 
+/* ═══════════════════════════════════════════════════════════════════
+   14. SERVICES PAGE
+   Service overview cards, coloured service sections, product boxes, steps, tech list and certificates.
+   TO CHANGE: service card header colours = .svc-card:nth-child(n) .cc-head; dark sections = .svc-section.dark; product box = .prod
+   ═══════════════════════════════════════════════════════════════════ */
 /* services */
 .svc-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .svc-card { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(0,6,60,.05); color: var(--text); transition: transform .2s, box-shadow .2s; }
@@ -475,6 +567,11 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
 .iso-badge { width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent); display: grid; place-items: center; text-align: center; font-size: .6rem; line-height: 1.25; color: #fff; flex: none; font-weight: 700; }
 .iso-badge b { display: block; font-size: 1.1rem; font-family: var(--head); }
 
+/* ═══════════════════════════════════════════════════════════════════
+   15. WORK PAGE
+   Spotlight projects, project gallery filters, sector icons and client lists.
+   TO CHANGE: project card = .gal-card; filters = .chip; clients list = .clients
+   ═══════════════════════════════════════════════════════════════════ */
 /* work */
 .filters { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; align-items: end; }
 .field { display: flex; flex-direction: column; gap: 8px; min-width: 220px; flex: 1 1 220px; max-width: 340px; }
@@ -508,6 +605,11 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
 .facts-table dt { font-family: var(--head); font-size: .8rem; font-weight: 700; color: var(--brand); background: var(--grey-bg); }
 .facts-table dd { font-size: 1rem; }
 
+/* ═══════════════════════════════════════════════════════════════════
+   16. EVENTS & MEDIA PAGE
+   Featured event, news/press cards and updates.
+   TO CHANGE: featured block = .featured; press box = .press
+   ═══════════════════════════════════════════════════════════════════ */
 /* events */
 .featured { display: grid; grid-template-columns: 1.1fr 1fr; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,6,60,.05); }
 .featured .art { min-height: 340px; position: relative; }
@@ -519,6 +621,11 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
 .newsletter { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; justify-content: center; }
 .newsletter input { flex: 1 1 260px; max-width: 420px; }
 
+/* ═══════════════════════════════════════════════════════════════════
+   17. CAREERS & CONTACT PAGES
+   "Why join" reason boxes, job rows, office details and location chips.
+   TO CHANGE: reason boxes = .reason; job rows = .job; office box = .office
+   ═══════════════════════════════════════════════════════════════════ */
 /* careers + contact page */
 .reasons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 36px; }
 .reason { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--brand); border-radius: 8px; padding: 24px 20px; box-shadow: 0 4px 14px rgba(0,6,60,.05); }
@@ -537,6 +644,11 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
 .office address { font-style: normal; color: #444; }
 .office hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
 
+/* ═══════════════════════════════════════════════════════════════════
+   18. FOOTER
+   Navy footer: link columns, newsletter box, legal line.
+   TO CHANGE: footer colour = --footer; bottom line = .foot-bottom
+   ═══════════════════════════════════════════════════════════════════ */
 /* footer */
 .site-footer { background: var(--footer); color: #fff; }
 .foot-grid { display: grid; grid-template-columns: 1.1fr 1fr 1.2fr; gap: 50px; padding-block: 54px 48px; }
@@ -550,6 +662,11 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
 .foot-bottom { border-top: 1px solid rgba(255,255,255,.18); }
 .foot-bottom .wrap { padding-block: 20px; text-align: center; font-size: .82rem; color: rgba(255,255,255,.92); }
 
+/* ═══════════════════════════════════════════════════════════════════
+   19. CONTACT PAGE FORM
+   The light form card on contact.html, radio buttons and success/error notices.
+   TO CHANGE: form card = .form-card; notices = .notice / .notice.bad
+   ═══════════════════════════════════════════════════════════════════ */
 /* contact page form (light) */
 .contact-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 34px; align-items: start; }
 .form-card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: clamp(24px, 4vw, 40px); box-shadow: 0 4px 14px rgba(0,6,60,.05); }
@@ -566,6 +683,11 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
 @media (max-width: 980px) { .contact-grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
 
+/* ═══════════════════════════════════════════════════════════════════
+   20. SCROLL REVEAL
+   Fade-in used by sections as they scroll into view (added by main.js).
+   TO CHANGE: speed/distance = .reveal
+   ═══════════════════════════════════════════════════════════════════ */
 /* reveal */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
@@ -575,6 +697,11 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
   .hero-slide, .hero-bg, .carousel-track { transition: none; scroll-behavior: auto; }
 }
 
+/* ═══════════════════════════════════════════════════════════════════
+   21. RESPONSIVE (tablet & phone)
+   Every rule below only applies on narrower screens. Breakpoints: 1180px, 980px, 760px (see each @media).
+   TO CHANGE: change a breakpoint by editing the number in the @media line; mobile menu = rules mentioning .nav
+   ═══════════════════════════════════════════════════════════════════ */
 /* ───────── responsive ───────── */
 @media (max-width: 1180px) {
   .hero-news { display: none; }
@@ -633,7 +760,8 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
   .update-card { padding: 26px 22px; }
 }
 
-/* ── card motion (every card): staggered entrance, lift, cursor-following sheen, growing accent bar ──
+/* ═══ 22. CARD MOTION ═══ every card: staggered entrance, lift, cursor-following sheen, growing accent bar.
+   TO CHANGE: entrance speed = .card-anim.in-view animation; hover lift = .fx:hover; turn off = delete this section.
    main.js adds .card-anim (entrance) and .fx (hover effects) to the cards and sets --d, --mx, --my */
 .card-anim { opacity: 0; }
 .card-anim.in-view { opacity: 1; animation: card-in .75s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--d, 0) * 90ms); }
@@ -662,7 +790,7 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
   .fx:hover, .res:hover { transform: none; }
 }
 
-/* ── Colour roles (ORG brand brief: "Our preferred colour scheme") ──
+/* ═══ 23. COLOUR ROLES ═══ (ORG brand brief: "Our preferred colour scheme"). Keep this section LAST so it overrides the rules above.
    Blue   #000297  content boxes and their borders (and primary buttons)
    Green  #48ae88  dividers / borders
    Orange #f5741e  highlighted text, used very sparingly (numbers, small links, focus, the active nav mark) */

@@ -12,10 +12,17 @@
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-page="contact">
+  <!-- ═══ PAGE GUIDE: CONTACT PAGE (data-page="contact") ═══
+       The enquiry form on the left posts to /api/enquiry (server.js); the office details and branches are on the right.
+       Fixed text is written in this file. Lists, cards and people are filled in by assets/js/main.js from assets/js/data.js. Menu + footer are built by main.js. Look = assets/css/styles.css.
+       Required inputs carry data-req. Office address / phone / email come from data.js "contact".
+  -->
 <div id="site-header"></div>
 <main id="main">
+  <!-- Page banner (photo = --img) -->
   <section class="photo-hero" style="--img:url(../img/photos/hero-contact.jpg), url(../img/hero-network.jpg)"><div class="wrap"><h1>Let&rsquo;s discuss your research needs</h1><p class="sub">Whether you are looking for research expertise, a knowledge partner or support with a specific research challenge, share your requirements and our team will get in touch.</p></div></section>
 
+  <!-- Enquiry form + office details -->
   <section class="section" id="enquiry">
     <div class="wrap contact-grid">
       <div class="form-card">

@@ -1,4 +1,7 @@
 {
+  // VS Code tasks (Terminal > Run Task). This file allows comments.
+  // The site task below starts the local Python file server on port 8765 when you open the folder.
+  // To run the Node.js version instead (forms API, port 3000): terminal, then  npm.cmd install  and  npm.cmd start
   "version": "2.0.0",
   "tasks": [
     {

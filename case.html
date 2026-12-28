@@ -12,9 +12,15 @@
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-page="case">
+  <!-- ═══ PAGE GUIDE: CASE PAGE (data-page="case") ═══
+       One project, chosen by the address (case.html?id=...). Everything is drawn by main.js casePage() from data.js "projects".
+       Fixed text is written in this file. Lists, cards and people are filled in by assets/js/main.js from assets/js/data.js. Menu + footer are built by main.js. Look = assets/css/styles.css.
+  -->
 <div id="site-header"></div>
 <main id="main">
+  <!-- Page banner: #case-client and #case-title are filled in by JavaScript -->
   <section class="photo-hero wide" style="--img:url(../img/photos/hero-case.jpg), url(../img/hero-spiral.jpg)"><div class="wrap"><a class="back" href="work.html#gallery">Back to gallery</a><span class="eyebrow" id="case-client"></span><h1 id="case-title"></h1></div></section>
+  <!-- At a glance: summary (#case-summary), facts (#case-facts) and next-project link (#case-next) -->
   <section class="section">
     <div class="wrap article">
       <p class="lede" id="case-summary" style="max-width:none"></p>

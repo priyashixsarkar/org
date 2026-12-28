@@ -1,6 +1,30 @@
-/* ORG India — shared behaviour: header (mega-menus, search), footer, hero, carousels, renderers */
+/* ═══════════════════════════════════════════════════════════════════
+   ORG India: SITE BEHAVIOUR  (assets/js/main.js)
+   Runs on every page. It builds the header and footer, fills each page with content from data.js,
+   and adds the interactive parts (menus, search, slider, carousels, filters, forms, card animation).
+
+   MAP OF THIS FILE (search for the number, e.g. "5." to jump):
+     1. Icons                 6. Scroll effects (counters, reveal)
+     2. Flags                 7. Card motion
+     3. Header & footer       8. Solutions flip cards
+     4. Carousels             9. Forms
+     5. Home hero slider     10. Page builders (home, about, work, case, updates, events, careers, contact)
+     BOOT (bottom) = what runs on load
+
+   QUICK CHANGES
+     - Words / lists / people / projects .... assets/js/data.js
+     - Menu items and promo boxes ........... MENUS in section 3
+     - Slider speed ......................... restart() in section 5 (7500 ms)
+     - Look of anything ..................... assets/css/styles.css
+   ═══════════════════════════════════════════════════════════════════ */
 (function () {
   "use strict";
+
+  /* ═══════════════════════════════════════════════════════════════
+     SETUP: shared helpers used everywhere below
+     D = the content from data.js. page = the name in <body data-page="..."> which decides which page function runs (see BOOT at the bottom).
+     $ = find one element, $$ = find all, esc = make text safe to put in HTML.
+     ═══════════════════════════════════════════════════════════════ */
   var D = window.ORG;
   var page = document.body.getAttribute("data-page") || "";
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -17,6 +41,11 @@
   var photo = function (key, i) { return { src: PH + key + ".jpg", fb: pick(i) }; };
   var imgTag = function (p, attrs) { return typeof p === "string" ? '<img src="' + p + '" alt="" loading="lazy"' + (attrs || "") + ">" : '<img src="' + p.src + '" data-fb="' + p.fb + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" loading="lazy"' + (attrs || "") + ">"; };
 
+
+  /* ═══════════════════════════════════════════════════════════════
+     1. ICONS (inline SVG)
+     Used by the menus, cards and sector tiles. To add an icon: add a new entry in I below, then use its name as "ic" in MENUS or "icon" in data.js sectors.
+     ═══════════════════════════════════════════════════════════════ */
   /* ── icons ── */
   var S = 'viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"';
   var I = {
@@ -50,6 +79,11 @@
     flag: '<svg ' + S + '><path d="M10 44V6M10 8h26l-6 8 6 8H10"/></svg>'
   };
 
+
+  /* ═══════════════════════════════════════════════════════════════
+     2. FLAGS
+     Small SVG flags for the "international" strip on the home page (Nigeria, Bangladesh, Sri Lanka, Nepal).
+     ═══════════════════════════════════════════════════════════════ */
   /* ── generative art kept for cards without photos ── */
   function flagSvg(n) {
     var f = {
@@ -61,6 +95,12 @@
     return f[n];
   }
 
+
+  /* ═══════════════════════════════════════════════════════════════
+     3. HEADER & FOOTER
+     MENUS = the four mega-menus. Each has a label, a link, a list of items (t = title, d = description, href = link, ic = icon) and a "promo" box on the right.
+     TO CHANGE the menu text or links: edit MENUS. TO CHANGE the logo/utility bar/Contact button: edit header() below. TO CHANGE the footer: edit footer().
+     ═══════════════════════════════════════════════════════════════ */
   /* ── header / footer ── */
   var MENUS = [
     { key: "about", label: "About Us", href: "about.html", items: [
@@ -92,9 +132,11 @@
       { t: "Press Coverage", d: "ORG India in the news.", href: "events-media.html#press", ic: "flag" }],
       promo: { t: "CXO newsletter", p: "A quarterly briefing on market trends and changing purchase habits.", a: "Subscribe", href: "events-media.html#newsletter-section" } }
   ];
+  /* which menu is highlighted for each page (inner pages light up their parent menu) */
   var parentOf = { case: "work", updates: "events", update: "events", careers: "about" };
   var activeKey = parentOf[page] || page;
 
+  /* builds the top bar, logo, menus, Contact button and the search pop-up; also wires hover/click/keyboard behaviour of the menus */
   function header() {
     var nav = MENUS.map(function (m, i) {
       var cur = activeKey === m.key ? ' aria-current="page"' : "";
@@ -125,6 +167,7 @@
     t.addEventListener("click", function () { var o = n.classList.toggle("open"); t.setAttribute("aria-expanded", o); t.innerHTML = o ? I.close : I.menu; document.body.style.overflow = o ? "hidden" : ""; });
     $$("#nav a").forEach(function (a) { a.addEventListener("click", function () { n.classList.remove("open"); document.body.style.overflow = ""; t.innerHTML = I.menu; t.setAttribute("aria-expanded", "false"); }); });
 
+    /* search pop-up: "index" is the list of things people can find. Pages are listed by hand; projects, updates and team come from data.js automatically. */
     /* search */
     var pop = $("#search-pop"), inp = $("#search-input"), res = $("#search-results");
     var index = [
@@ -147,6 +190,7 @@
   }
   function closeSearch() { var p = $("#search-pop"); if (p) p.classList.remove("open"); }
 
+  /* builds the footer (company links, address, phone, email, branches). Address/phone/email come from data.js "contact". */
   function footer() {
     var c = D.contact, f = '<footer class="site-footer"><div class="wrap"><div class="foot-grid">' +
       '<div><img src="assets/img/logo.jpg" alt="ORG India" width="160" height="40"><p>Six decades of market research insight. India\u2019s pioneering research institution, founded in 2004.</p><p>Branches: ' + c.branches.join(" | ") + "</p></div>" +
@@ -156,6 +200,11 @@
     var m = document.getElementById("site-footer"); if (m) m.innerHTML = f;
   }
 
+
+  /* ═══════════════════════════════════════════════════════════════
+     4. CAROUSELS
+     Scrolling rows with previous/next arrows (the .carousel-track in the HTML). navBtns = the arrow buttons markup.
+     ═══════════════════════════════════════════════════════════════ */
   /* ── carousels ── */
   function carousel(root) {
     var track = $(".carousel-track", root), prev = $("[data-prev]", root), next = $("[data-next]", root);
@@ -169,6 +218,11 @@
   }
   var navBtns = '<div class="car-nav"><button data-prev aria-label="Previous">' + I.chevL + '</button><button data-next aria-label="Next">' + I.chevR + "</button></div>";
 
+
+  /* ═══════════════════════════════════════════════════════════════
+     5. HOME HERO SLIDER
+     Auto-advances every 7.5 seconds (change 7500 in restart()); pauses on hover/focus. Slide text and pictures are in index.html; the "What's new" panel on the right comes from data.js updates.
+     ═══════════════════════════════════════════════════════════════ */
   /* ── hero ── */
   function hero() {
     var root = $("#hero"); if (!root) return;
@@ -186,6 +240,11 @@
     var wn = $("#hero-news-list"); if (wn) wn.innerHTML = D.updates.slice(0, 4).map(function (u, i) { return '<a class="news-card" href="update.html?id=' + u.id + '">' + imgTag(photo(TOPIC[u.id] || "", i)) + '<span><span class="tag">New</span><span class="t">' + esc(u.title) + "</span></span></a>"; }).join("");
   }
 
+
+  /* ═══════════════════════════════════════════════════════════════
+     6. SCROLL EFFECTS
+     counters() = numbers that count up (data-count attribute in the HTML). reveal() = fade-in of .reveal elements.
+     ═══════════════════════════════════════════════════════════════ */
   function counters() {
     $$("[data-count]").forEach(function (el) {
       var end = parseFloat(el.getAttribute("data-count")), dec = (el.getAttribute("data-count").split(".")[1] || "").length, suf = el.getAttribute("data-suffix") || "";
@@ -200,6 +259,11 @@
     els.forEach(function (e) { io.observe(e); });
   }
 
+
+  /* ═══════════════════════════════════════════════════════════════
+     7. CARD MOTION
+     To add a card type to the animation, add its CSS class to ALL. To exclude one from hover effects, add it to NOFX. Visuals are in styles.css section 22.
+     ═══════════════════════════════════════════════════════════════ */
   /* cards: staggered entrance when scrolled into view, plus hover effects (lift, sheen that follows the cursor, accent bar) */
   function cardMotion() {
     var ALL = ".cc,.t-card,.res,.card,.project,.value,.person,.svc-card,.prod,.step,.gal-card,.sector,.job,.compare>div,.stat-cards>*,.trust .box,.sol-card,.news-card,.update-card";
@@ -227,6 +291,11 @@
     });
   }
 
+
+  /* ═══════════════════════════════════════════════════════════════
+     8. SOLUTIONS FLIP CARDS
+     Hover flips them on desktop (pure CSS); this only adds tap-to-flip on touch screens.
+     ═══════════════════════════════════════════════════════════════ */
   /* solution cards: hover flips on desktop; on touch screens a tap flips (and flips back) */
   function flipCards() {
     var cards = $$(".sol-card"); if (!cards.length || !window.matchMedia("(hover: none)").matches) return;
@@ -240,6 +309,12 @@
     });
   }
 
+
+  /* ═══════════════════════════════════════════════════════════════
+     9. FORMS (enquiry + newsletter)
+     post() sends data to the Node server (/api/...). If there is no server (static hosting or opening the file directly) the forms fall back to opening the visitor's email app (mailFallback).
+     bindEnquiry() checks the required fields (data-req), then sends the form. Server-side rules are in server.js.
+     ═══════════════════════════════════════════════════════════════ */
   /* ── forms: sent to the Node.js API (/api/...). On a static host or file:// there is no API,
         so they fall back to opening the visitor's email app. ── */
   function post(url, data) {
@@ -276,12 +351,19 @@
     });
   }
 
+
+  /* ═══════════════════════════════════════════════════════════════
+     10. PAGE BUILDERS (one function per page)
+     Each page's HTML has empty placeholders (e.g. <div id="home-projects">); the functions below fill them using data.js. To change WHICH items show, edit the function; to change the WORDS, edit data.js.
+     projectCard / resCard = the shared card templates (edit these to change how all project / resource cards look).
+     ═══════════════════════════════════════════════════════════════ */
   /* ── renderers ── */
   function projectCard(p) {
     return '<article class="project"><span class="meta">' + esc(p.client) + "</span><h3>" + esc(p.title) + "</h3><p>" + esc(p.summary) + '</p><div class="scale"><span>' + esc(p.scale) + '</span><a class="arrow-link" href="case.html?id=' + p.id + '" aria-label="Case summary: ' + esc(p.title) + '">Case</a></div></article>';
   }
   function resCard(href, img, tagCls, tag, title, p, foot) { return '<a class="res" href="' + href + '">' + imgTag(img) + '<span class="tag ' + tagCls + '">' + tag + '</span><div class="rb"><h3>' + esc(title) + "</h3>" + (p ? "<p>" + esc(p) + "</p>" : "") + (foot ? "<small>" + foot + "</small>" : "") + "</div></a>"; }
 
+  /* HOME page (data-page="home"): project cards, update + blog cards, flags, solution list, home enquiry form */
   function home() {
     var sp = $("#home-projects"); if (sp) sp.innerHTML = D.projects.slice(0, 8).map(projectCard).join("");
     var rs = $("#home-resources"); if (rs) {
@@ -296,9 +378,11 @@
     bindEnquiry($("#home-form"));
   }
 
+  /* team helpers: initials() makes the letters shown when a person has no photo */
   function initials(n) { var w = n.replace(/^(Prof\.|Dr\.|Shri\.?)\s+/i, "").split(/\s+/); return (w[0][0] + (w[1] ? w[w.length - 1][0] : "")).toUpperCase(); }
   function avatar(p) { return p.photo ? '<img src="' + p.photo + '" alt="' + esc(p.name) + '" loading="lazy">' : esc(initials(p.name)); }
 
+  /* ABOUT page: journey timeline, team accordion and the profile pop-up */
   function about() {
     var t = $("#timeline"); if (t) t.innerHTML = D.journey.map(function (j) { return '<div class="t-item reveal' + (j.now ? " now" : "") + '"><div class="t-body"><span class="t-year">' + esc(j.y) + "</span><h3>" + esc(j.t) + "</h3><p>" + esc(j.d) + "</p></div></div>"; }).join("");
     var acc = $("#team"); if (!acc) return;
@@ -321,6 +405,7 @@
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
   }
 
+  /* WORK page: spotlight carousel, sector tiles, client lists, and the filterable project gallery */
   function work() {
     var sp = $("#spotlight"); if (sp) sp.innerHTML = D.projects.map(projectCard).join("");
     var sec = $("#sectors-grid"); if (sec) sec.innerHTML = D.sectors.map(function (s) {
@@ -343,6 +428,7 @@
     }
     fs.addEventListener("change", draw); fm.addEventListener("change", draw); draw();
   }
+  /* CASE page (case.html?id=...): one project's details */
   function casePage() {
     var q = new URLSearchParams(location.search), p = D.projects.filter(function (x) { return x.id === q.get("id"); })[0] || D.projects[7];
     document.title = p.title + " \u2013 ORG India";
@@ -353,6 +439,7 @@
     $("#case-next").href = "case.html?id=" + nx.id; $("#case-next").textContent = "Next: " + nx.title;
   }
 
+  /* UPDATES list page (updates.html): year and sector filters */
   function updatesPage() {
     var list = $("#updates-list"); if (!list) return;
     var fy = $("#u-year"), fs = $("#u-sector"), years = D.updates.map(function (u) { return u.year; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort().reverse();
@@ -365,6 +452,7 @@
     }
     fy.addEventListener("change", draw); fs.addEventListener("change", draw); draw();
   }
+  /* single UPDATE page (update.html?id=...) */
   function updatePage() {
     var q = new URLSearchParams(location.search), u = D.updates.filter(function (x) { return x.id === q.get("id"); })[0] || D.updates[0];
     document.title = u.title + " \u2013 ORG India";
@@ -373,6 +461,7 @@
     var others = D.updates.filter(function (x) { return x !== u; }).slice(0, 2);
     $("#u-more").innerHTML = others.map(function (x) { return '<a class="list-card" href="update.html?id=' + x.id + '"><span class="when">' + x.year + "</span><h3>" + esc(x.title) + '</h3><span class="arrow-link">Read more</span></a>'; }).join("");
   }
+  /* EVENTS & MEDIA page: insights cards, perspectives, CXO newsletter sign-up */
   function events() {
     var a = $("#insights-grid"); if (a) a.innerHTML = D.insights.map(function (i, k) { return resCard("updates.html", photo(INSIGHT[k], k + 1), k === 2 ? "accent" : "brand", i.cat, i.title, i.summary, ""); }).join("");
     var p = $("#perspectives"); if (p) p.innerHTML = D.perspectives.map(function (x) { return '<article class="card"><span class="meta">' + esc(x.author) + " \u00B7 " + esc(x.role) + "</span><h3>" + esc(x.title) + "</h3></article>"; }).join("");
@@ -387,10 +476,12 @@
       });
     });
   }
+  /* CAREERS page: open roles from data.js */
   function careers() {
     var r = $("#roles"); if (!r) return;
     r.innerHTML = D.roles.map(function (x) { return '<article class="job"><div><h3>' + esc(x.title) + "</h3><p>" + esc(x.resp) + '</p></div><dl><dt>Location</dt><dd>' + esc(x.loc) + "</dd><dt>Experience</dt><dd>" + esc(x.exp) + '</dd></dl><a class="btn btn--pill" href="contact.html?role=' + encodeURIComponent(x.title) + '#enquiry">Apply now</a></article>'; }).join("");
   }
+  /* CONTACT page: pre-selects a role when coming from "Apply now", shows branches, handles the enquiry form */
   function contact() {
     var form = $("#enquiry-form"); if (!form) return;
     var q = new URLSearchParams(location.search), role = q.get("role");
@@ -399,6 +490,12 @@
     bindEnquiry(form);
   }
 
+
+  /* ═══════════════════════════════════════════════════════════════
+     BOOT: runs when the page loads
+     Builds header + footer on every page, then runs the function for this page (runners: key = the data-page value in the HTML), then the shared effects.
+     To add a new page: give its <body> a data-page name, write a function for it above, and add it to runners.
+     ═══════════════════════════════════════════════════════════════ */
   /* ── boot ── */
   header(); footer();
   var runners = { home: home, about: about, work: work, case: casePage, updates: updatesPage, update: updatePage, events: events, careers: careers, contact: contact };

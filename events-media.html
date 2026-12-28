@@ -12,11 +12,18 @@
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-page="events">
+  <!-- ═══ PAGE GUIDE: EVENTS & MEDIA PAGE (data-page="events") ═══
+       Sections: hero, featured article, insights archive, perspectives, press coverage, CXO newsletter.
+       Fixed text is written in this file. Lists, cards and people are filled in by assets/js/main.js from assets/js/data.js. Menu + footer are built by main.js. Look = assets/css/styles.css.
+       The newsletter form posts to /api/newsletter (server.js).
+  -->
 <div id="site-header"></div>
 <main id="main">
 
+  <!-- Page banner (photo = --img) -->
   <section class="photo-hero" style="--img:url(../img/photos/hero-events.jpg), url(../img/hero-idea.jpg)"><div class="wrap"><h1>Ideas, insight and the stories behind our research.</h1></div></section>
 
+  <!-- Featured article (picture + text are written here) -->
   <section class="section">
     <div class="wrap">
       <span class="pill light">Featured story</span>
@@ -31,6 +38,7 @@
     </div>
   </section>
 
+  <!-- Insights archive: cards drawn into #insights-grid from data.js "insights" -->
   <section class="section bg-grey" id="insights">
     <div class="wrap">
       <div class="head-row"><div><span class="pill light">Insights archive</span><h2>Articles &amp; Reports</h2></div></div>
@@ -39,6 +47,7 @@
     </div>
   </section>
 
+  <!-- Leadership perspectives: cards drawn into #perspectives from data.js "perspectives" -->
   <section class="section" id="perspectives-section">
     <div class="wrap">
       <div class="head-row"><div><span class="pill light">Leadership perspectives</span><h2>Monthly Thought-Leadership Blog</h2></div></div>
@@ -46,6 +55,7 @@
     </div>
   </section>
 
+  <!-- Press coverage (written here) -->
   <section class="section bg-grey" id="press">
     <div class="wrap">
       <div style="margin-bottom:32px"><span class="pill light">Press coverage</span><h2>ORG India in the news</h2></div>
@@ -57,6 +67,7 @@
     </div>
   </section>
 
+  <!-- CXO newsletter sign-up (dark band) -->
   <section class="section bg-night" id="newsletter-section">
     <div class="wrap narrow center">
       <span class="pill">Quarterly newsletter for CXOs</span>

@@ -12,10 +12,17 @@
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-page="careers">
+  <!-- ═══ PAGE GUIDE: CAREERS PAGE (data-page="careers") ═══
+       Sections: hero, why join us (five boxes), open roles.
+       Fixed text is written in this file. Lists, cards and people are filled in by assets/js/main.js from assets/js/data.js. Menu + footer are built by main.js. Look = assets/css/styles.css.
+       Open roles = data.js "roles". "Apply now" opens the contact form with the role pre-selected.
+  -->
 <div id="site-header"></div>
 <main id="main">
+  <!-- Page banner (photo = --img) -->
   <section class="photo-hero wide" style="--img:url(../img/photos/hero-careers.jpg), url(../img/hero-touch.jpg)"><div class="wrap"><h1>Join a Legacy of Research. Help Shape What&rsquo;s Next.</h1><p class="sub">Work alongside researchers, technology teams and field specialists across India and international markets.</p><p style="margin-top:28px"><a class="btn" href="#openings">View open positions</a></p></div></section>
 
+  <!-- Why join ORG India: five reason boxes (written here) -->
   <section class="section" id="why">
     <div class="wrap">
       <div class="reveal"><span class="pill light">Why join ORG India</span><h2>Work Where Research Meets Real-World Decisions</h2></div>
@@ -29,6 +36,7 @@
     </div>
   </section>
 
+  <!-- Open positions: cards drawn into #roles from data.js "roles" -->
   <section class="section bg-grey" id="openings">
     <div class="wrap">
       <div style="margin-bottom:32px"><span class="pill light">Open positions</span><h2>Opportunities at ORG India</h2><p class="lede">Don&rsquo;t see the right role? <a href="contact.html#enquiry">Send us your profile</a>.</p></div>

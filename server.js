@@ -1,15 +1,28 @@
-/* ORG India website - Node.js (Express) app.
-   Serves the site's pages and assets, and provides the form API:
-     POST /api/enquiry      contact / home enquiry form
-     POST /api/newsletter   CXO newsletter sign-up
-     GET  /api/health       status check
-     GET  /api/submissions  stored submissions (only when ADMIN_TOKEN is set)
-   Run:  npm install  then  npm start   (http://localhost:3000) */
+/* ═══════════════════════════════════════════════════════════════════
+   ORG India website: Node.js (Express) server  (server.js)
+   Serves the pages and assets, and provides the form API.
+
+   MAP OF THIS FILE:  1 Settings | 2 Spam protection | 3 Storing submissions | 4 App setup
+                      5 API routes | 6 Serving the site | 7 Start
+
+   API:  POST /api/enquiry      contact / home enquiry form
+         POST /api/newsletter   CXO newsletter sign-up
+         GET  /api/health       status check
+         GET  /api/submissions  stored submissions (only when ADMIN_TOKEN is set)
+   Run:  npm install  then  npm start   (http://localhost:3000)
+   ═══════════════════════════════════════════════════════════════════ */
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const express = require("express");
 
+
+/* ═══════════════════════════════════════════════════════════════
+   1. SETTINGS
+   Values come from the .env file (copy .env.example to .env). Real environment variables win over .env.
+   PORT = web address port (default 3000) | HOST = 127.0.0.1 (this computer only) or 0.0.0.0 (when deploying)
+   FORM_ENDPOINT / FORM_API_KEY = optional: also forward every form to a CRM / Zapier URL | ADMIN_TOKEN = unlocks /api/submissions
+   ═══════════════════════════════════════════════════════════════ */
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, "data");
 const STORE = path.join(DATA_DIR, "submissions.jsonl");
@@ -22,9 +35,15 @@ const FORM_ENDPOINT = (process.env.FORM_ENDPOINT || "").trim();
 const FORM_API_KEY = (process.env.FORM_API_KEY || "").trim();
 const ADMIN_TOKEN = (process.env.ADMIN_TOKEN || "").trim();
 
+/* EMAIL = what counts as a valid address; clean() = strips control characters and limits length of text we accept */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clean = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim().slice(0, max);
 
+
+/* ═══════════════════════════════════════════════════════════════
+   2. SPAM PROTECTION
+   limited(ip): at most 6 submissions per 10 minutes per visitor. To change: edit the 6 (count) or the 10 (minutes) below. Kept in memory, so it resets when the server restarts.
+   ═══════════════════════════════════════════════════════════════ */
 /* ── tiny in-memory rate limiter: 6 submissions per 10 minutes per IP ── */
 const hits = new Map();
 function limited(ip) {
@@ -34,6 +53,11 @@ function limited(ip) {
   return list.length > 6;
 }
 
+
+/* ═══════════════════════════════════════════════════════════════
+   3. STORING SUBMISSIONS
+   Every enquiry / newsletter sign-up is appended to data/submissions.jsonl (one JSON record per line; the data/ folder is git-ignored) and, if FORM_ENDPOINT is set, also sent there.
+   ═══════════════════════════════════════════════════════════════ */
 /* ── storage (+ optional forward to FORM_ENDPOINT) ── */
 async function save(record) {
   await fs.promises.mkdir(DATA_DIR, { recursive: true });
@@ -51,6 +75,11 @@ async function save(record) {
   }
 }
 
+
+/* ═══════════════════════════════════════════════════════════════
+   4. APP SETUP
+   Express app with basic security headers. Add new global headers or middleware here.
+   ═══════════════════════════════════════════════════════════════ */
 const app = express();
 app.disable("x-powered-by");
 app.set("trust proxy", "loopback");
@@ -59,12 +88,20 @@ app.use((req, res, next) => {
   next();
 });
 
+
+/* ═══════════════════════════════════════════════════════════════
+   5. API ROUTES  (all start with /api)
+   The browser code that calls these is in assets/js/main.js, section 9 (Forms).
+   ═══════════════════════════════════════════════════════════════ */
 /* ── API ── */
 const api = express.Router();
 api.use(express.json({ limit: "20kb" }));
 
+/* GET /api/health: quick "is the server up" check */
 api.get("/health", (req, res) => res.json({ ok: true }));
 
+/* POST /api/enquiry: contact + home enquiry form. Required: name, a valid email, message. Hidden field "website" is a trap for spam bots.
+   To make another field required, add a check next to the others below (and data-req on the input in the HTML). */
 api.post("/enquiry", async (req, res) => {
   const b = req.body && typeof req.body === "object" ? req.body : {};
   if (b.website) return res.json({ ok: true }); /* honeypot: bots fill hidden fields, people don't */
@@ -79,6 +116,7 @@ api.post("/enquiry", async (req, res) => {
   res.json({ ok: true });
 });
 
+/* POST /api/newsletter: CXO newsletter sign-up (just an email) */
 api.post("/newsletter", async (req, res) => {
   const email = clean(req.body && req.body.email, 200);
   if (limited(req.ip)) return res.status(429).json({ ok: false, error: "Too many submissions. Please try again in a few minutes." });
@@ -88,22 +126,35 @@ api.post("/newsletter", async (req, res) => {
   res.json({ ok: true });
 });
 
+/* GET /api/submissions: list stored submissions. Only works if ADMIN_TOKEN is set; send it as "Authorization: Bearer <token>". */
 api.get("/submissions", async (req, res) => {
   if (!ADMIN_TOKEN || req.get("Authorization") !== "Bearer " + ADMIN_TOKEN) return res.status(404).json({ ok: false });
   let text = ""; try { text = await fs.promises.readFile(STORE, "utf8"); } catch (e) { /* none yet */ }
   res.json(text.split("\n").filter(Boolean).map((l) => JSON.parse(l)));
 });
 
+/* anything else under /api = 404 JSON; bad request bodies = 400 JSON */
 api.use((req, res) => res.status(404).json({ ok: false, error: "Not found" }));
 api.use((err, req, res, next) => res.status(err.status || 400).json({ ok: false, error: "Invalid request." })); // eslint-disable-line no-unused-vars
 app.use("/api", api);
 
+
+/* ═══════════════════════════════════════════════════════════════
+   6. SERVING THE SITE
+   Only the pages (/about, /about.html ...) and the assets/ folder are public. server.js, package.json, .env, data/ and .git are never served.
+   To publish a new top-level folder (for example /docs/), add it to the PUBLIC pattern below. Caching is off so edits show on refresh.
+   ═══════════════════════════════════════════════════════════════ */
 /* ── site: only the pages and assets/ are public (never server.js, package.json, .env, data/, .git) ── */
 const PUBLIC = /^(\/|\/[\w-]+(\.html)?|\/assets\/.+)$/;
 app.use((req, res, next) => (PUBLIC.test(req.path) ? next() : res.status(404).type("text").send("Not found")));
 app.use(express.static(ROOT, { extensions: ["html"], index: "index.html", dotfiles: "ignore", etag: true, maxAge: 0, setHeaders: (res) => res.set("Cache-Control", "no-cache") }));
 app.use((req, res) => res.status(404).type("text").send("Not found"));
 
+
+/* ═══════════════════════════════════════════════════════════════
+   7. START
+   Run with: npm start (or npm run dev to auto-restart on changes). Port busy? In PowerShell: $env:PORT=3001; npm start
+   ═══════════════════════════════════════════════════════════════ */
 if (require.main === module) {
   const server = app.listen(PORT, HOST, () => console.log("ORG India site running at http://" + (HOST === "127.0.0.1" ? "localhost" : HOST) + ":" + PORT));
   server.on("error", (e) => {

@@ -12,11 +12,18 @@
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-page="work">
+  <!-- ═══ PAGE GUIDE: WORK PAGE (data-page="work") ═══
+       Sections: hero, spotlight carousel, project gallery with filters, sectors, clients, call-to-action band.
+       Fixed text is written in this file. Lists, cards and people are filled in by assets/js/main.js from assets/js/data.js. Menu + footer are built by main.js. Look = assets/css/styles.css.
+       Projects, sectors and clients come from data.js (projects, sectors, clientGroups).
+  -->
 <div id="site-header"></div>
 <main id="main">
 
+  <!-- Page banner (photo = --img) -->
   <section class="photo-hero wide" style="--img:url(../img/photos/hero-work.jpg), url(../img/hero-spiral.jpg)"><div class="wrap"><h1>Research That Creates Impact</h1><div class="hero-stats"><div><b>14+</b><span>Signature projects delivered</span></div><div><b>7</b><span>Sectors served</span></div><div><b>51</b><span>Field locations across India</span></div><div><b>60+</b><span>Years of institutional expertise</span></div></div></div></section>
 
+  <!-- Spotlight carousel: cards drawn into #spotlight from data.js "projects" -->
   <section class="section bg-grey" id="spotlight-section" data-carousel-host>
     <div class="wrap">
       <div class="head-row"><div><span class="pill light">Spotlight</span><h2>Spotlight Projects</h2></div><div data-nav></div></div>
@@ -24,6 +31,7 @@
     </div>
   </section>
 
+  <!-- Project gallery: filters #f-sector / #f-method, cards drawn into #gallery-grid -->
   <section class="section" id="gallery">
     <div class="wrap">
       <div class="head-row"><div><span class="pill light">Browse</span><h2>Project Gallery</h2></div><span class="label-count" id="gallery-count" aria-live="polite"></span></div>
@@ -35,6 +43,7 @@
     </div>
   </section>
 
+  <!-- Sectors: tiles drawn into #sectors-grid from data.js "sectors" -->
   <section class="section bg-night" id="sectors">
     <div class="wrap">
       <div style="margin-bottom:36px"><span class="pill">Sectors</span><h2>Sectors We Serve</h2><p class="lede">Select a sector to see the studies we have delivered in it.</p></div>
@@ -42,6 +51,7 @@
     </div>
   </section>
 
+  <!-- Clients & partners: lists drawn into #clients from data.js "clientGroups" -->
   <section class="section" id="clients-section">
     <div class="wrap">
       <div style="margin-bottom:36px"><span class="pill light">Trusted by</span><h2>Selected Clients and Partners</h2></div>
@@ -49,6 +59,7 @@
     </div>
   </section>
 
+  <!-- Call-to-action band -->
   <section class="intro-band"><div class="wrap"><p>Let us talk about your research challenge. <span style="font-weight:500;opacity:.85">For clients, agencies and organisations planning large-scale programmes.</span></p><a class="btn btn--outline" href="contact.html#enquiry">Get in touch</a></div></section>
 </main>
 <div id="site-footer"></div>

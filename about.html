@@ -12,11 +12,18 @@
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-page="about">
+  <!-- ═══ PAGE GUIDE: ABOUT PAGE (data-page="about") ═══
+       Sections: hero, who we are, journey timeline, vision, approach, team, certifications, call-to-action band.
+       Fixed text is written in this file. Lists, cards and people are filled in by assets/js/main.js from assets/js/data.js. Menu + footer are built by main.js. Look = assets/css/styles.css.
+       Timeline = data.js journey. Team and profile pop-up = data.js team.
+  -->
 <div id="site-header"></div>
 <main id="main">
 
+  <!-- Page banner. The photo is set by --img (first picture, then fallback). Change the heading text here. -->
   <section class="photo-hero" style="--img:url(../img/photos/hero-about.jpg), url(../img/hero-network.jpg)"><div class="wrap"><h1>Six decades of research that people can trust.</h1><p class="sub">From Dr. Vikram Sarabhai&rsquo;s Operations Research Group in 1962 to a technology-led research institution today.</p></div></section>
 
+  <!-- Who we are -->
   <section class="section">
     <div class="wrap reveal">
       <h2 class="center">Who we are</h2>
@@ -24,6 +31,7 @@
     </div>
   </section>
 
+  <!-- Journey: the timeline itself (#timeline) is filled from data.js "journey" -->
   <section class="section bg-night bg-glow" id="journey">
     <div class="wrap">
       <div class="center"><span class="pill">Our journey</span><h2>How we got here</h2><p class="lede" style="margin-inline:auto">Honouring the past, shaping the future.</p></div>
@@ -31,6 +39,7 @@
     </div>
   </section>
 
+  <!-- Vision & trusted knowledge partner -->
   <section class="section" id="vision">
     <div class="wrap split even reveal">
       <div>
@@ -46,6 +55,7 @@
     </div>
   </section>
 
+  <!-- Approach: blue band -->
   <section class="section approach" id="approach">
     <div class="wrap reveal">
       <span class="pill">Our approach</span>
@@ -56,6 +66,7 @@
     </div>
   </section>
 
+  <!-- Team: accordion (#team) and pop-up (#profile) are filled from data.js "team" -->
   <section class="section" id="team-section">
     <div class="wrap">
       <span class="pill light">Board of Directors, Advisors and Consultants</span><h2>Meet The Team</h2>
@@ -64,6 +75,7 @@
     </div>
   </section>
 
+  <!-- Certifications (ISO 9001:2015, MRSI, ESOMAR) -->
   <section class="section bg-grey" id="certifications">
     <div class="wrap center reveal">
       <span class="pill light">Memberships &amp; certifications</span><h2>Held to global standards.</h2>
@@ -75,6 +87,7 @@
     </div>
   </section>
 
+  <!-- Call-to-action band + the team profile pop-up (<dialog id="profile">) + footer placeholder -->
   <section class="intro-band"><div class="wrap"><p>Ready to collaborate? <span style="font-weight:500;opacity:.85">Tell us about your research challenge.</span></p><a class="btn btn--outline" href="contact.html#enquiry">Talk to us</a></div></section>
 </main>
 

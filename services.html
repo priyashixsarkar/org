@@ -12,11 +12,18 @@
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-page="services">
+  <!-- ═══ PAGE GUIDE: SERVICES PAGE (data-page="services") ═══
+       Sections: hero, four service lines, one section per service (retail, social, consumer, B2B), methodologies, workflow, technology & quality, call-to-action band.
+       Fixed text is written in this file. Lists, cards and people are filled in by assets/js/main.js from assets/js/data.js. Menu + footer are built by main.js. Look = assets/css/styles.css.
+       Each service section alternates dark / grey. Menu links go to the section ids (#retail, #social, #consumer, #b2b, #methods, #workflow).
+  -->
 <div id="site-header"></div>
 <main id="main">
 
+  <!-- Page banner (photo = --img). Change the heading text here. -->
   <section class="photo-hero wide" style="--img:url(../img/photos/hero-services.jpg), url(../img/hero-touch.jpg)"><div class="wrap"><h1>A knowledge partner for the decisions that matter.</h1><p class="sub">For six decades, ORG India has helped governments, institutions and companies read the market with clarity, through a nationwide field network, rigorous methodology and technology-led execution.</p><p style="margin-top:28px"><a class="btn" href="contact.html#enquiry">Talk to us</a></p></div></section>
 
+  <!-- Overview: the four service-line cards (links to the sections below) -->
   <section class="section" id="lines">
     <div class="wrap">
       <div class="reveal center" style="margin-bottom:36px"><h2>Four service lines</h2><p class="lede" style="margin-inline:auto">Choose the practice that fits the decision in front of you.</p></div>
@@ -126,6 +133,7 @@
     </div>
   </section>
 
+  <!-- Call-to-action band -->
   <section class="intro-band"><div class="wrap"><p>Ready to collaborate? <span style="font-weight:500;opacity:.85">Tell us about the decision you need to make and we will design the research around it.</span></p><a class="btn btn--outline" href="contact.html#enquiry">Talk to us</a></div></section>
 </main>
 <div id="site-footer"></div>

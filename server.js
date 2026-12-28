@@ -3,7 +3,7 @@
    Serves the pages and assets, and provides the form API.
 
    MAP OF THIS FILE:  1 Settings | 2 Spam protection | 3 Storing submissions | 4 App setup
-                      5 API routes | 6 Serving the site | 7 Start
+                      5 API routes | 6 Serving the site | 7 Start (+ 3b Email)
 
    API:  POST /api/enquiry      contact / home enquiry form
          POST /api/newsletter   CXO newsletter sign-up
@@ -22,6 +22,7 @@ const express = require("express");
    Values come from the .env file (copy .env.example to .env). Real environment variables win over .env.
    PORT = web address port (default 3000) | HOST = 127.0.0.1 (this computer only) or 0.0.0.0 (when deploying)
    FORM_ENDPOINT / FORM_API_KEY = optional: also forward every form to a CRM / Zapier URL | ADMIN_TOKEN = unlocks /api/submissions
+   SMTP_HOST / SMTP_PORT / SMTP_SECURE / SMTP_USER / SMTP_PASS / MAIL_TO / MAIL_FROM = email every enquiry (see section 3b)
    ═══════════════════════════════════════════════════════════════ */
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, "data");
@@ -34,6 +35,14 @@ const HOST = process.env.HOST || "127.0.0.1";
 const FORM_ENDPOINT = (process.env.FORM_ENDPOINT || "").trim();
 const FORM_API_KEY = (process.env.FORM_API_KEY || "").trim();
 const ADMIN_TOKEN = (process.env.ADMIN_TOKEN || "").trim();
+/* email notification (section 3b): leave SMTP_HOST empty to switch it off */
+const SMTP_HOST = (process.env.SMTP_HOST || "").trim();
+const SMTP_PORT = Number(process.env.SMTP_PORT) || 587;
+const SMTP_SECURE = SMTP_PORT === 465 || /^(1|true|yes)$/i.test((process.env.SMTP_SECURE || "").trim());
+const SMTP_USER = (process.env.SMTP_USER || "").trim();
+const SMTP_PASS = (process.env.SMTP_PASS || "").trim();
+const MAIL_TO = (process.env.MAIL_TO || "orgindia@orgindia.com").trim();
+const MAIL_FROM = (process.env.MAIL_FROM || SMTP_USER || MAIL_TO).trim();
 
 /* EMAIL = what counts as a valid address; clean() = strips control characters and limits length of text we accept */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -62,6 +71,7 @@ function limited(ip) {
 async function save(record) {
   await fs.promises.mkdir(DATA_DIR, { recursive: true });
   await fs.promises.appendFile(STORE, JSON.stringify(record) + "\n", "utf8");
+  notify(record); /* email in the background; a mail problem never loses or fails the submission (it is already saved above) */
   if (FORM_ENDPOINT) {
     try {
       const r = await fetch(FORM_ENDPOINT, {
@@ -75,6 +85,37 @@ async function save(record) {
   }
 }
 
+
+/* ═══════════════════════════════════════════════════════════════
+   3b. EMAIL NOTIFICATION
+   Every enquiry / newsletter sign-up is also emailed to MAIL_TO (default orgindia@orgindia.com) through your SMTP account.
+   Switched on by setting SMTP_HOST (+ SMTP_USER / SMTP_PASS) in .env. Replying to the email replies to the visitor.
+   TO CHANGE: subject / body = notify() below; recipient = MAIL_TO in .env (several addresses: separate with commas).
+   ═══════════════════════════════════════════════════════════════ */
+const mailer = SMTP_HOST ? require("nodemailer").createTransport({
+  host: SMTP_HOST, port: SMTP_PORT, secure: SMTP_SECURE,
+  auth: SMTP_USER ? { user: SMTP_USER, pass: SMTP_PASS } : undefined,
+  connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 20000
+}) : null;
+const oneLine = (v) => String(v || "").replace(/\s+/g, " ").trim();
+async function notify(record) {
+  if (!mailer) return;
+  const f = record.fields, lines = [];
+  let subject, body;
+  if (record.type === "newsletter") {
+    subject = "New CXO newsletter sign-up: " + oneLine(f.email);
+    body = "Please add this address to the ORG India CXO newsletter:\n\n" + f.email + "\n";
+  } else {
+    subject = ("New website enquiry" + (f.about ? ": " + oneLine(f.about) : "") + (f.name ? " (" + oneLine(f.name) + ")" : "")).slice(0, 150);
+    ["name", "org", "role", "email", "mobile", "as", "about", "method"].forEach((k) => { if (f[k]) lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ": " + f[k]); });
+    Object.keys(f).forEach((k) => { if (!["name", "org", "role", "email", "mobile", "as", "about", "method", "message"].includes(k)) lines.push(k + ": " + f[k]); });
+    body = lines.join("\n") + "\n\nMessage:\n" + (f.message || "") + "\n";
+  }
+  body += "\nReceived " + record.receivedAt + " through the ORG India website.\n";
+  try {
+    await mailer.sendMail({ from: MAIL_FROM, to: MAIL_TO, replyTo: EMAIL.test(f.email || "") ? f.email : undefined, subject, text: body });
+  } catch (e) { console.error("Email notification failed: " + oneLine(e.message).replace(SMTP_PASS || "\u0000", "***")); }
+}
 
 /* ═══════════════════════════════════════════════════════════════
    4. APP SETUP
@@ -156,7 +197,10 @@ app.use((req, res) => res.status(404).type("text").send("Not found"));
    Run with: npm start (or npm run dev to auto-restart on changes). Port busy? In PowerShell: $env:PORT=3001; npm start
    ═══════════════════════════════════════════════════════════════ */
 if (require.main === module) {
-  const server = app.listen(PORT, HOST, () => console.log("ORG India site running at http://" + (HOST === "127.0.0.1" ? "localhost" : HOST) + ":" + PORT));
+  const server = app.listen(PORT, HOST, () => {
+    console.log("ORG India site running at http://" + (HOST === "127.0.0.1" ? "localhost" : HOST) + ":" + PORT);
+    console.log(mailer ? "Enquiry emails: on, sent to " + MAIL_TO : "Enquiry emails: off (set SMTP_HOST in .env to turn on). Enquiries are still saved to data/submissions.jsonl");
+  });
   server.on("error", (e) => {
     console.error(e.code === "EADDRINUSE" ? "Port " + PORT + " is busy. Try: $env:PORT=" + (PORT + 1) + "; npm start" : e.message);
     process.exit(1);

@@ -351,6 +351,22 @@
     });
   }
 
+  /* ═══ 8b. WHOLE-CARD LINKS ═══ a card that holds one link opens it when you click anywhere on the card (not just the small link).
+     Ctrl/Cmd/Shift-click opens a new tab; selecting text or clicking another button/link does nothing extra.
+     TO CHANGE which cards behave like this: edit the list in CARD_LINKS. */
+  var CARD_LINKS = ".cc,.project,.prod,.job,.sol-card";
+  function wholeCards() {
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0) return;
+      if (e.target.closest("a,button,input,select,textarea,label,summary")) return;
+      var c = e.target.closest(CARD_LINKS); if (!c) return;
+      if (c.classList.contains("sol-card") && window.matchMedia("(hover: none)").matches) return; /* touch: first tap flips it (flipCards) */
+      var a = c.querySelector("a[href]"); if (!a) return;
+      if (window.getSelection && String(window.getSelection())) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey) window.open(a.href, "_blank", "noopener"); else window.location.href = a.href;
+    });
+  }
+
 
   /* ═══════════════════════════════════════════════════════════════
      9. FORMS (enquiry + newsletter)
@@ -543,5 +559,5 @@
   var runners = { home: home, about: about, work: work, case: casePage, updates: updatesPage, update: updatePage, events: events, careers: careers, contact: contact };
   if (runners[page]) runners[page]();
   $$("[data-carousel-host]").forEach(function (host) { var nav = $("[data-nav]", host); if (nav) nav.innerHTML = navBtns; carousel(host); });
-  hero(); counters(); reveal(); flipCards(); cardMotion(); pageMotion();
+  hero(); counters(); reveal(); flipCards(); wholeCards(); cardMotion(); pageMotion();
 })();

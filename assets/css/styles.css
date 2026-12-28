@@ -868,6 +868,25 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px rgba(72,174,13
 .scroll-bar { display: none; }
 }
 
+/* ═══ 22c. LOGOS & WHOLE-CARD LINKS ═══
+   Logos: ISO 9001:2015, MRSI and ESOMAR (files assets/img/logo-iso.png, logo-mrsi.png, logo-esomar.png), shown on
+   about.html (#certifications), index.html (.trust strip) and services.html (.iso). TO CHANGE a logo: replace the file, same name.
+   Whole-card links: cards that have one link (.cc, .project, .prod, .job, .sol-card) open it when clicked anywhere (main.js, "8b"). */
+.cert.has-logo { flex-direction: column; align-items: flex-start; gap: 14px; }
+.cert-logo { display: block; height: 64px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
+.cert-logo.wide { height: auto; width: 150px; margin: 17px 0; }
+.trust .box.logo { background: #fff; border-color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 14px 12px; min-height: 108px; }
+.trust .box.logo img { display: block; height: 56px; width: auto; max-width: 100%; object-fit: contain; }
+.trust .box.logo img.wide { height: auto; width: 140px; margin: 10px 0; }
+.trust .box.logo small { color: #44507a; margin-top: 0; }
+.iso { flex-wrap: wrap; }
+.iso-logos { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.iso-logos span { background: #fff; border-radius: 6px; padding: 8px 14px; display: grid; place-items: center; }
+.iso-logos img { display: block; height: 46px; width: auto; }
+.cc:has(a[href]), .project:has(a[href]), .prod:has(a[href]), .job:has(a[href]), .sol-card:has(a[href]) { cursor: pointer; }
+.cc:has(a[href]):hover .arrow-link::after, .project:has(a[href]):hover .arrow-link::after, .prod:has(a[href]):hover .arrow-link::after { transform: translateX(4px); }
+.job:has(a[href]):hover .btn { filter: brightness(1.08); }
+
 /* ═══ 23. COLOUR ROLES ═══ (ORG brand brief: "Our preferred colour scheme"). Keep this section after sections 1-22 so it overrides them (section 24, print, comes after it).
    Blue   #000297  content boxes and their borders (and primary buttons)
    Green  #48ae88  dividers / borders

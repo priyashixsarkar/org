@@ -32,7 +32,7 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var sectorName = function (id) { var s = D.sectors.filter(function (x) { return x.id === id; })[0]; return s ? s.name : id; };
-  var IMGS = ["assets/img/hero-touch.jpg", "assets/img/hero-network.jpg", "assets/img/hero-spiral.jpg", "assets/img/hero-idea.jpg"];
+  var IMGS = ["assets/img/topic-airport.jpg", "assets/img/topic-digital.jpg", "assets/img/topic-sustain.jpg", "assets/img/topic-ev-bus.jpg", "assets/img/hero-updates.jpg", "assets/img/hero-events.jpg"];
   var pick = function (i) { return IMGS[i % IMGS.length]; };
   var imgTag = function (src) { return '<img src="' + src + '" alt="" loading="lazy">'; };
 

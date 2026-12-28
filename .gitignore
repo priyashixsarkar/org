@@ -10,3 +10,6 @@ node_modules/
 
 # form submissions stored by the Node server
 data/
+
+# pictures from scripts/generate_images.py that still contain a mark and need a person to look at them
+generated_images/*.NEEDS-REVIEW.*

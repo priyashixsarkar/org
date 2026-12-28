@@ -50,6 +50,16 @@ Optional settings go in a `.env` file (copy `.env.example`).
 
 If `FORM_ENDPOINT` is set, each submission is also forwarded there as JSON (with `FORM_API_KEY` as a bearer token if given), for example to a CRM or Zapier webhook.
 
+## Generating images (Python + Gemini / Nano Banana)
+
+`scripts/generate_images.py` makes new pictures with the Gemini API and keeps logos out of them. It is a stand-alone helper: it only writes files to `generated_images/` and never edits the site. Copy the ones you want into `assets/img/` yourself.
+
+1. Put your key in `.env` (git-ignored): `GEMINI_API_KEY=your-key`. Image models need billing enabled on the key's Google project (a free-tier key answers "limit 0").
+2. Preview the prompts without a key: `python scripts/generate_images.py --dry-run`
+3. Generate: `python scripts/generate_images.py` (or `--only hero-about,hero-work`, `--force`, or `--name x --prompt "..." --aspect 4:3`)
+
+**No logos:** every prompt gets strict "no logos, text, brand names, signage or watermarks" rules, and each finished picture is inspected by a Gemini vision model. A picture with any mark is regenerated (up to 3 tries); one that still fails is saved as `<name>.NEEDS-REVIEW.png` so it cannot be used by mistake. The list of pictures and their prompts is `IMAGES` at the top of the script. Python 3.8+ is enough, nothing to install.
+
 ## Pages
 
 | File | Purpose |

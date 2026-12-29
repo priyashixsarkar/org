@@ -199,33 +199,7 @@ If the mail server is down the enquiry is still saved and the problem is written
 
 Run `npm test` before every update.
 
-## How do I publish and update it?
-
-### Publishing the site
-
-The live site runs on a **DigitalOcean Droplet** (small Ubuntu server) at https://orgindia.pulsefe.org. Installed on it: Node.js, **pm2** (keeps the site running, restarts it after a reboot), **nginx** (receives visitors), **certbot** (free HTTPS certificate, renews itself) and the **ufw** firewall. The site runs as a normal user called `org`, not `root`.
-
-Set up a new server either way:
-- **Automatic:** on a fresh Ubuntu Droplet, as `root`, run `deploy/droplet-setup.sh <domain> <your-email>`.
-- **By hand with an SSH program such as Termius:** follow [DEPLOY.md](DEPLOY.md).
-
-Then put these settings in the server's `.env` and restart:
-
-```
-HOST=127.0.0.1
-PORT=3000
-TRUST_PROXY=1
-NODE_ENV=production
-MAIL_TO=the address that receives enquiries
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=465
-SMTP_USER=the mailbox that sends the emails
-SMTP_PASS=its App Password
-```
-
-The domain's DNS **A record** must point to the server's IP address first. After publishing, run `npm run mail:test -- --send` on the server and submit the form once, because some hosts block outgoing email ports. Other hosts that run Node.js also work (DigitalOcean App Platform, Render and similar): use `npm start` with `HOST=0.0.0.0`.
-
-### Updating the live site
+## How do I update the live site?
 
 1. Change the code on your computer and test it (`npm test`, `npm start`).
 2. Save it to GitHub:
@@ -244,33 +218,6 @@ su - org -c "cd ~/org && git pull && npm ci --omit=dev && pm2 restart org"
 
 `git pull` asks for the GitHub username and a personal access token (read-only access to this repository is enough).
 
-## What do I do when it breaks?
+4. Open https://orgindia.pulsefe.org and press `Ctrl+F5` to see the change.
 
-### Troubleshooting
-
-| Problem | What to do |
-|---|---|
-| `Port 3000 is busy` | An older copy is still running. Stop it, or use another port: `$env:PORT=3001; npm start` |
-| Works locally but not from outside | Check `HOST`, the firewall and the DNS record |
-| Thank-you shows but no email arrives | Run `npm run mail:test`, check spam, and read the log for `Email notification failed` |
-| `Username and Password not accepted` (Gmail) | Gmail needs a 16-letter **App Password**: https://myaccount.google.com/apppasswords (2-Step Verification must be on) |
-| Email login times out | The host may block outgoing email ports. Ask the host to unblock them or use a mail service that works over HTTPS |
-| Page looks old after an update | Press `Ctrl+F5` |
-| `.env` changes have no effect | Restart: `pm2 restart org` on the server, or `Ctrl+C` then `npm start` locally |
-| An editor shows an old `.env` and saving breaks the settings | Close the tab without saving, reopen the file, never choose "Overwrite" |
-| Site is down | On the server: `pm2 status`, `pm2 logs org`, `curl http://127.0.0.1:3000/api/health` |
-
-## What is still unconfirmed?
-
-### Content that needs ORG India sign-off
-
-- **Sector count:** the brief's hero says 6 (draft) but the directory lists 7. The site shows **7**.
-- **Projects:** the brief says 14 supplied projects but details only some. The rest come from orgindia.com. Sector and method tags and the "research question" lines are editorial and should be verified.
-- **Updates:** "Expands Digital Transformation Initiatives" and "Launches Sustainability Program for Airports" are sample headlines. Their body copy is placeholder (`sample: true` in `data.js`).
-- **Team:** names and credentials come from orgindia.com. **Abhik Gupta** appears in the brief but not on the live site, so his profile is pending.
-- **Featured story (Livemint, Sept 2026)** is marked "illustrative attribution" in the brief. The Rajya Sabha TV clip is not embedded; confirm clip usage first.
-- **Testimonials:** only the HelpAge India quote is shown until real quotes exist.
-- **Open positions** are design samples. Confirm vacancies before publishing.
-- **Footer phone:** the site uses the registered-office landline from orgindia.com (+91 33 2283 0663 / 0742), not the brief's placeholder mobile number.
-- **Client logos:** text lists are used. Replace with approved logo artwork.
-- **Airports figure:** the brief says 58 airports, the current orgindia.com says 61. The site follows the brief.
+If you changed `.env` on the server, restart with `su - org -c "pm2 restart org"`. The file is read only at start-up.

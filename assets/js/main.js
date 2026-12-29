@@ -550,6 +550,22 @@
 
 
   /* ═══════════════════════════════════════════════════════════════
+     CLEAN ADDRESS: a link such as work#gallery scrolls to that section, then the "#gallery" is removed from the address bar,
+     so every page address stays short (/work). Works for links on the same page and from other pages.
+     ═══════════════════════════════════════════════════════════════ */
+  function tidyAddress() {
+    function go() {
+      var id = decodeURIComponent((location.hash || "").slice(1)); if (!id) return;
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ block: "start" });
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+    window.addEventListener("hashchange", go);
+    if (location.hash) setTimeout(go, 350); /* wait until the page has drawn its content */
+  }
+
+
+  /* ═══════════════════════════════════════════════════════════════
      BOOT: runs when the page loads
      Builds header + footer on every page, then runs the function for this page (runners: key = the data-page value in the HTML), then the shared effects.
      To add a new page: give its <body> a data-page name, write a function for it above, and add it to runners.
@@ -560,4 +576,5 @@
   if (runners[page]) runners[page]();
   $$("[data-carousel-host]").forEach(function (host) { var nav = $("[data-nav]", host); if (nav) nav.innerHTML = navBtns; carousel(host); });
   hero(); counters(); reveal(); flipCards(); wholeCards(); cardMotion(); pageMotion();
+  tidyAddress();
 })();

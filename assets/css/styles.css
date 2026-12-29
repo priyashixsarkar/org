@@ -13,7 +13,7 @@
      8. Comparison, testimonials, trust      19. Contact page form
      9. Carousels & resource cards           20. Scroll reveal
     10. Contact band & form fields           21. Responsive (tablet & phone)
-    11. Photo hero (inner pages)             22. Card motion (22b. Page motion, 22d. Fixed head & peeking footer)   23. Colour roles (wins over 1-22)   24. Print
+    11. Photo hero (inner pages)             22. Card motion (22b. Page motion, 22d. Fixed head & peeking footer, 22e. Motion settings & page cross-fade)   23. Colour roles (wins over 1-22)   24. Print
 
    QUICK CHANGES
      - Brand colours / fonts / widths ......... section 1 (variables just below)
@@ -682,7 +682,7 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
    TO CHANGE: speed/distance = .reveal
    ═══════════════════════════════════════════════════════════════════ */
 /* reveal */
-.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .65s cubic-bezier(.22,.61,.36,1), transform .65s cubic-bezier(.22,.61,.36,1); }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -757,8 +757,8 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
    TO CHANGE: entrance speed = .card-anim.in-view animation; hover lift = .fx:hover; turn off = delete this section.
    main.js adds .card-anim (entrance) and .fx (hover effects) to the cards and sets --d, --mx, --my */
 .card-anim { opacity: 0; }
-.card-anim.in-view { opacity: 1; animation: card-in .75s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--d, 0) * 90ms); }
-@keyframes card-in { from { opacity: 0; transform: translateY(32px) scale(.96); } to { opacity: 1; transform: none; } }
+.card-anim.in-view { opacity: 1; animation: card-in .7s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 70ms); }
+@keyframes card-in { from { opacity: 0; transform: translateY(20px) scale(.985); } to { opacity: 1; transform: none; } }
 .fx { position: relative; overflow: hidden; --sheen: rgba(0,2,151,.07); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s, background-color .35s; }
 .t-card.fx, .sector.fx { --sheen: rgba(255,255,255,.13); }
 .fx::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--sheen), transparent 70%); }
@@ -770,12 +770,12 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
 .carousel-track { padding: 14px 0 34px; margin: -12px 0 -26px; }
 .carousel-track .fx:hover { box-shadow: 0 10px 18px rgba(0,6,60,.16); }
 @media (hover: hover) {
-.fx:hover { transform: translateY(-7px); box-shadow: 0 20px 40px rgba(0,6,60,.18); }
+.fx:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(0,6,60,.14); }
 .fx:hover::before { opacity: 1; }
 .fx:hover::after { transform: scaleX(1); }
-.fx:hover .cc-head .ic { transform: rotate(-10deg) scale(1.15); }
-.res:hover { transform: translateY(-7px); box-shadow: 0 20px 40px rgba(0,6,60,.28); }
-.res:hover .rb { transform: translateY(-4px); }
+.fx:hover .cc-head .ic { transform: scale(1.1); }
+.res:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(0,6,60,.24); }
+.res:hover .rb { transform: translateY(-3px); }
 }
 @media (prefers-reduced-motion: reduce) {
 .card-anim, .card-anim.in-view { opacity: 1; animation: none; }
@@ -786,19 +786,19 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
 /* ═══════════════════════════════════════════════════════════════════
    22b. PAGE MOTION  (animation for every element)
    - On load: page fades in, header slides down, hero / banner text rises in one line at a time, the hero photo slowly zooms.
-   - On scroll: headings, text, buttons, images, list items, form fields and footer items animate in (main.js pageMotion()).
-   - On hover: buttons lift, links and menu items get a sliding underline, images zoom, icons pop, chips lift, inputs glow.
+   - On scroll: headings, paragraphs, buttons, images and accordion items fade up gently (main.js pageMotion()); cards fade up in a short stagger (section 22).
+   - On hover: buttons and cards lift slightly, menu items get a sliding underline, images zoom gently, icons grow a little, inputs glow.
    - Always on (subtle): scroll-progress bar, floating diamond, pulsing "now" dot and "New" tag dot.
    TO CHANGE: speed = the .7s / .6s values; distance = translateY(...) in the rv-* keyframes;
               turn everything here off = delete this section (and the pageMotion() call in main.js).
    All of it is switched off for visitors who set "reduce motion" in their system.
    ═══════════════════════════════════════════════════════════════════ */
 /* on load */
-body { animation: page-in .6s ease both; }
+body { animation: page-in .4s var(--ease) both; }
 @keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
-.site-header { animation: head-in .7s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes head-in { from { transform: translateY(-100%); } to { transform: none; } }
-.hero-slide.active .hero-content > *, .photo-hero .wrap > * { animation: rv-up .8s cubic-bezier(.2,.7,.2,1) backwards; }
+.site-header { animation: head-in .5s var(--ease) both; }
+@keyframes head-in { from { opacity: 0; } to { opacity: 1; } }
+.hero-slide.active .hero-content > *, .photo-hero .wrap > * { animation: rv-up .9s var(--ease) backwards; }
 .hero-slide.active .hero-content > :nth-child(2), .photo-hero .wrap > :nth-child(2) { animation-delay: .12s; }
 .hero-slide.active .hero-content > :nth-child(3), .photo-hero .wrap > :nth-child(3) { animation-delay: .24s; }
 .hero-slide.active .hero-content > :nth-child(4), .photo-hero .wrap > :nth-child(4) { animation-delay: .36s; }
@@ -808,14 +808,14 @@ body { animation: page-in .6s ease both; }
 @keyframes bg-drift { from { transform: scale(1); } to { transform: scale(1.07); } }
 /* on scroll: main.js adds .rv (hidden) then .rv-in (play) to each element */
 .rv { opacity: 0; }
-.rv.rv-in { opacity: 1; animation: rv-up .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--rd, 0) * 70ms); }
+.rv.rv-in { opacity: 1; animation: rv-up .65s var(--ease) backwards; animation-delay: calc(var(--rd, 0) * 60ms); }
 .rv.rv-in.rv-zoom { animation-name: rv-zoom; }
 .rv.rv-in.rv-left { animation-name: rv-left; }
 .rv.rv-in.rv-pop { animation-name: rv-pop; }
-@keyframes rv-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes rv-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes rv-left { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
-@keyframes rv-zoom { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
-@keyframes rv-pop { from { opacity: 0; transform: translateY(14px) scale(.9); } 60% { transform: translateY(-3px) scale(1.03); } to { opacity: 1; transform: none; } }
+@keyframes rv-zoom { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes rv-pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 /* scroll progress bar (top of the page) */
 .scroll-bar { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 400; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--brand), var(--accent)); pointer-events: none; }
 /* always-on, subtle */
@@ -830,7 +830,7 @@ body { animation: page-in .6s ease both; }
 /* on hover */
 @media (hover: hover) {
 .btn { transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s; }
-.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,2,120,.28); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,2,120,.22); }
 .btn:active { transform: translateY(0); box-shadow: none; }
 .brand-logo img { transition: transform .3s; } .brand-logo:hover img { transform: scale(1.05); }
   @media (min-width: 981px) {
@@ -839,22 +839,22 @@ body { animation: page-in .6s ease both; }
 .nav-item:hover > button::after { transform: scaleX(1); }
   }
 .mega-list a { transition: background .2s, transform .25s; } .mega-list a:hover { transform: translateX(6px); }
-.mega-ico { transition: transform .3s; } .mega-list a:hover .mega-ico { transform: rotate(-8deg) scale(1.1); }
+.mega-ico { transition: transform .3s; } .mega-list a:hover .mega-ico { transform: scale(1.08); }
 .res img, .featured .art img, .news-card img, .gal-card, .person .avatar { transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
 .res:hover img, .featured:hover .art img { transform: scale(1.07); }
 .news-card:hover img { transform: scale(1.1); } .news-card { overflow: hidden; }
 .person:hover .avatar { transform: scale(1.08); }
 .sector svg, .tech-list svg, .cert svg, .step .n { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
-.sector:hover svg, .tech-list li:hover svg, .cert:hover svg { transform: scale(1.18) rotate(-6deg); }
+.sector:hover svg, .tech-list li:hover svg, .cert:hover svg { transform: scale(1.1); }
 .step:hover .n { transform: translateX(6px); }
 .chip, .pill, .tag { transition: transform .2s, background .2s, color .2s, border-color .2s; }
-.chip:hover, .pill:hover { transform: translateY(-3px); border-color: var(--brand); }
+.chip:hover, .pill:hover { transform: translateY(-2px); border-color: var(--brand); }
 .sol-list a:hover .ti { transform: translateY(-3px) scale(1.06); }
 .clients li, .method li, .facts-table > div, .bullets li, .tech-list li { transition: padding-left .25s, background .25s; }
 .clients li:hover, .method li:hover { padding-left: 10px; }
 .facts-table > div:hover { background: var(--grey-bg); }
 .site-footer a { transition: padding-left .2s, color .2s; } .site-footer li a:hover { padding-left: 6px; color: var(--accent); text-decoration: none; }
-.flag { transition: transform .3s; } .flag:hover { transform: translateY(-5px); }
+.flag { transition: transform .3s; } .flag:hover { transform: translateY(-3px); }
 .acc-btn { transition: background .2s, padding-left .25s; } .acc-btn:hover { padding-left: 10px; }
 }
 input, select, textarea { transition: border-color .2s, box-shadow .25s; }
@@ -905,6 +905,17 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px rgba(72,174,13
 .pin #site-footer { position: sticky; bottom: calc(var(--peek) - var(--foot)); z-index: 2; box-shadow: 0 -10px 30px rgba(0,6,60,.2); }
 @media (max-width: 780px) { .foot-lock span, .foot-quick .foot-mail { display: none; } .foot-quick { gap: 14px; } .foot-strip .wrap { min-height: 58px; } }
 @media print { .pin #site-footer { position: static; box-shadow: none; } }
+
+/* ═══ 22e. MOTION SETTINGS & SMOOTH PAGE CHANGES ═══
+   --ease = the one curve used by every entrance (starts quickly, settles gently). Distances are small (16-20px) and delays are short, so the page feels calm rather than busy.
+   Moving between pages cross-fades instead of flashing white (Chrome / Edge); the header and footer stay still while the content fades. Other browsers just load the next page normally.
+   TO CHANGE: speed = the .65s / .7s values in sections 20, 22 and 22b; page cross-fade length = the .3s below; turn the cross-fade off = delete the @view-transition rule. */
+:root { --ease: cubic-bezier(.22,.61,.36,1); }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+#site-header { view-transition-name: site-head; }
+.pin #site-footer { view-transition-name: site-foot; }
+::view-transition-group(root) { animation-duration: .3s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-timing-function: var(--ease); }
 
 /* ═══ 23. COLOUR ROLES ═══ (ORG brand brief: "Our preferred colour scheme"). Keep this section after sections 1-22 so it overrides them (section 24, print, comes after it).
    Blue   #000297  content boxes and their borders (and primary buttons)

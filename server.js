@@ -188,9 +188,16 @@ app.use("/api", api);
 
 /* ═══════════════════════════════════════════════════════════════
    6. SERVING THE SITE
-   Only the pages (/about, /about.html ...) and the assets/ folder are public. server.js, package.json, .env, data/ and .git are never served.
+   Only the pages (/about ... ; /about.html is redirected to /about) and the assets/ folder are public. server.js, package.json, .env, data/ and .git are never served.
    To publish a new top-level folder (for example /docs/), add it to the PUBLIC pattern below. Caching is off so edits show on refresh.
    ═══════════════════════════════════════════════════════════════ */
+/* ── clean addresses: /about.html and /index.html are sent to /about and / (the pages are shown without ".html") ── */
+app.use((req, res, next) => {
+  const m = /^\/([\w-]+)\.html$/.exec(req.path);
+  if (!m) return next();
+  const q = req.originalUrl.indexOf("?") > -1 ? req.originalUrl.slice(req.originalUrl.indexOf("?")) : "";
+  res.redirect(301, (m[1] === "index" ? "/" : "/" + m[1]) + q);
+});
 /* ── site: only the pages and assets/ are public (never server.js, package.json, .env, data/, .git) ── */
 const PUBLIC = /^(\/|\/[\w-]+(\.html)?|\/assets\/.+)$/;
 app.use((req, res, next) => (PUBLIC.test(req.path) ? next() : res.status(404).type("text").send("Not found")));

@@ -99,34 +99,34 @@
      ═══════════════════════════════════════════════════════════════ */
   /* ── header / footer ── */
   var MENUS = [
-    { key: "about", label: "About Us", href: "about.html", items: [
-      { t: "About ORG India", d: "An institution built on a vision and re-established with renewed purpose.", href: "about.html", ic: "landmark" },
-      { t: "Our Journey", d: "From Dr. Vikram Sarabhai's founding in 1962 to today.", href: "about.html#journey", ic: "bars" },
-      { t: "Vision & Approach", d: "A trusted knowledge partner built on collaboration.", href: "about.html#vision", ic: "eye" },
-      { t: "Meet the Team", d: "Board of Directors, Advisors and Consultants.", href: "about.html#team-section", ic: "people" },
-      { t: "Certifications", d: "ISO 9001:2015, MRSI and ESOMAR standards.", href: "about.html#certifications", ic: "badge" },
-      { t: "Careers", d: "Join a legacy of research.", href: "careers.html", ic: "brief" }],
-      promo: { t: "Six decades of insight", p: "Founded in 1962, re-established in 2004, trusted across India and international markets.", a: "Read our story", href: "about.html#journey" } },
-    { key: "services", label: "Services", href: "services.html", items: [
-      { t: "Retail Research", d: "Retail audits and tracking with AI and computer vision.", href: "services.html#retail", ic: "cart" },
-      { t: "Social Research", d: "Evaluations and surveys that stand up to public scrutiny.", href: "services.html#social", ic: "people" },
-      { t: "Consumer Research", d: "Pricing, brand, concept and go-to-market evidence.", href: "services.html#consumer", ic: "pulse" },
-      { t: "B2B Research & Consulting", d: "Demand estimation, feasibility and market assessment.", href: "services.html#b2b", ic: "chip" },
-      { t: "Research Methodologies", d: "Quantitative, qualitative and technology-enabled.", href: "services.html#methods", ic: "book" },
-      { t: "Field-to-Insight Workflow", d: "Five steps from research design to delivery.", href: "services.html#workflow", ic: "flag" }],
-      promo: { t: "Custom research", p: "Our seasoned experts design research around the decision you need to make.", a: "Talk to us", href: "contact.html#enquiry" } },
-    { key: "work", label: "Our Work", href: "work.html", items: [
-      { t: "Spotlight Projects", d: "Signature studies that shaped policy and strategy.", href: "work.html#spotlight-section", ic: "award" },
-      { t: "Project Gallery", d: "Filter 14 studies by sector and method.", href: "work.html#gallery", ic: "bars" },
-      { t: "Sectors We Serve", d: "Seven sectors, from government to technology.", href: "work.html#sectors", ic: "globe" },
-      { t: "Clients & Partners", d: "Government, multilaterals and corporates.", href: "work.html#clients-section", ic: "landmark" }],
-      promo: { t: "Research that creates impact", p: "14+ signature projects, 51 field locations and 1.2 million interviews.", a: "See our work", href: "work.html" } },
-    { key: "events", label: "Events & Media", href: "events-media.html", items: [
-      { t: "Updates", d: "Programme milestones and announcements by year.", href: "updates.html", ic: "news" },
-      { t: "Insights Archive", d: "Articles and reports from the research team.", href: "events-media.html#insights", ic: "book" },
-      { t: "Leadership Perspectives", d: "A monthly thought-leadership blog.", href: "events-media.html#perspectives-section", ic: "mic" },
-      { t: "Press Coverage", d: "ORG India in the news.", href: "events-media.html#press", ic: "flag" }],
-      promo: { t: "CXO newsletter", p: "A quarterly briefing on market trends and changing purchase habits.", a: "Subscribe", href: "events-media.html#newsletter-section" } }
+    { key: "about", label: "About Us", href: "about", items: [
+      { t: "About ORG India", d: "An institution built on a vision and re-established with renewed purpose.", href: "about", ic: "landmark" },
+      { t: "Our Journey", d: "From Dr. Vikram Sarabhai's founding in 1962 to today.", href: "about#journey", ic: "bars" },
+      { t: "Vision & Approach", d: "A trusted knowledge partner built on collaboration.", href: "about#vision", ic: "eye" },
+      { t: "Meet the Team", d: "Board of Directors, Advisors and Consultants.", href: "about#team-section", ic: "people" },
+      { t: "Certifications", d: "ISO 9001:2015, MRSI and ESOMAR standards.", href: "about#certifications", ic: "badge" },
+      { t: "Careers", d: "Join a legacy of research.", href: "careers", ic: "brief" }],
+      promo: { t: "Six decades of insight", p: "Founded in 1962, re-established in 2004, trusted across India and international markets.", a: "Read our story", href: "about#journey" } },
+    { key: "services", label: "Services", href: "services", items: [
+      { t: "Retail Research", d: "Retail audits and tracking with AI and computer vision.", href: "services#retail", ic: "cart" },
+      { t: "Social Research", d: "Evaluations and surveys that stand up to public scrutiny.", href: "services#social", ic: "people" },
+      { t: "Consumer Research", d: "Pricing, brand, concept and go-to-market evidence.", href: "services#consumer", ic: "pulse" },
+      { t: "B2B Research & Consulting", d: "Demand estimation, feasibility and market assessment.", href: "services#b2b", ic: "chip" },
+      { t: "Research Methodologies", d: "Quantitative, qualitative and technology-enabled.", href: "services#methods", ic: "book" },
+      { t: "Field-to-Insight Workflow", d: "Five steps from research design to delivery.", href: "services#workflow", ic: "flag" }],
+      promo: { t: "Custom research", p: "Our seasoned experts design research around the decision you need to make.", a: "Talk to us", href: "contact#enquiry" } },
+    { key: "work", label: "Our Work", href: "work", items: [
+      { t: "Spotlight Projects", d: "Signature studies that shaped policy and strategy.", href: "work#spotlight-section", ic: "award" },
+      { t: "Project Gallery", d: "Filter 14 studies by sector and method.", href: "work#gallery", ic: "bars" },
+      { t: "Sectors We Serve", d: "Seven sectors, from government to technology.", href: "work#sectors", ic: "globe" },
+      { t: "Clients & Partners", d: "Government, multilaterals and corporates.", href: "work#clients-section", ic: "landmark" }],
+      promo: { t: "Research that creates impact", p: "14+ signature projects, 51 field locations and 1.2 million interviews.", a: "See our work", href: "work" } },
+    { key: "events", label: "Events & Media", href: "events-media", items: [
+      { t: "Updates", d: "Programme milestones and announcements by year.", href: "updates", ic: "news" },
+      { t: "Insights Archive", d: "Articles and reports from the research team.", href: "events-media#insights", ic: "book" },
+      { t: "Leadership Perspectives", d: "A monthly thought-leadership blog.", href: "events-media#perspectives-section", ic: "mic" },
+      { t: "Press Coverage", d: "ORG India in the news.", href: "events-media#press", ic: "flag" }],
+      promo: { t: "CXO newsletter", p: "A quarterly briefing on market trends and changing purchase habits.", a: "Subscribe", href: "events-media#newsletter-section" } }
   ];
   /* which menu is highlighted for each page (inner pages light up their parent menu) */
   var parentOf = { case: "work", updates: "events", update: "events", careers: "about" };
@@ -141,9 +141,9 @@
         '</div><div class="mega-promo"><h4>' + m.promo.t + "</h4><p>" + m.promo.p + '</p><a href="' + m.promo.href + '">' + m.promo.a + " \u2192</a></div></div></div></div></li>";
     }).join("");
     var h = '<a class="skip" href="#main">Skip to content</a>' +
-      '<div class="utility"><div class="wrap"><a href="about.html">About</a><a href="careers.html">Careers</a><a href="updates.html">Updates</a></div></div>' +
-      '<header class="site-header"><div class="wrap"><a class="brand-logo" href="index.html" aria-label="ORG India home"><img src="assets/img/logo.jpg" alt="ORG India" width="168" height="42"></a>' +
-      '<nav class="nav" id="nav" aria-label="Primary"><ul>' + nav + '</ul><div class="nav-tools"><button class="icon-btn" type="button" id="search-open" aria-label="Search the site">' + I.search + '</button><a class="btn btn--pill" href="contact.html">Contact Us</a></div></nav>' +
+      '<div class="utility"><div class="wrap"><a href="about">About</a><a href="careers">Careers</a><a href="updates">Updates</a></div></div>' +
+      '<header class="site-header"><div class="wrap"><a class="brand-logo" href="/" aria-label="ORG India home"><img src="assets/img/logo.jpg" alt="ORG India" width="168" height="42"></a>' +
+      '<nav class="nav" id="nav" aria-label="Primary"><ul>' + nav + '</ul><div class="nav-tools"><button class="icon-btn" type="button" id="search-open" aria-label="Search the site">' + I.search + '</button><a class="btn btn--pill" href="contact">Contact Us</a></div></nav>' +
       '<button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">' + I.menu + "</button></div></header>" +
       '<div class="search-pop" id="search-pop" role="dialog" aria-modal="true" aria-label="Search"><div class="search-box"><input type="text" id="search-input" placeholder="Search services, projects, updates\u2026" aria-label="Search"><div class="search-results" id="search-results"></div></div></div>';
     var m = document.getElementById("site-header"); if (m) m.innerHTML = h;
@@ -167,12 +167,12 @@
     /* search */
     var pop = $("#search-pop"), inp = $("#search-input"), res = $("#search-results");
     var index = [
-      ["Home", "index.html", "Page"], ["About Us", "about.html", "Page"], ["Our Journey", "about.html#journey", "About"], ["Meet the Team", "about.html#team-section", "About"],
-      ["Services", "services.html", "Page"], ["Retail Research", "services.html#retail", "Service"], ["Social Research", "services.html#social", "Service"], ["Consumer Research", "services.html#consumer", "Service"], ["B2B Research & Consulting", "services.html#b2b", "Service"],
-      ["Our Work", "work.html", "Page"], ["Events & Media", "events-media.html", "Page"], ["Updates", "updates.html", "Page"], ["Careers", "careers.html", "Page"], ["Contact", "contact.html", "Page"]
-    ].concat(D.projects.map(function (p) { return [p.title + " \u2013 " + p.client, "case.html?id=" + p.id, "Project"]; }))
-      .concat(D.updates.map(function (u) { return [u.title, "update.html?id=" + u.id, "Update"]; }))
-      .concat(D.team["Board of Directors"].map(function (p) { return [p.name + " \u2013 " + p.role, "about.html#team-section", "Team"]; }));
+      ["Home", "/", "Page"], ["About Us", "about", "Page"], ["Our Journey", "about#journey", "About"], ["Meet the Team", "about#team-section", "About"],
+      ["Services", "services", "Page"], ["Retail Research", "services#retail", "Service"], ["Social Research", "services#social", "Service"], ["Consumer Research", "services#consumer", "Service"], ["B2B Research & Consulting", "services#b2b", "Service"],
+      ["Our Work", "work", "Page"], ["Events & Media", "events-media", "Page"], ["Updates", "updates", "Page"], ["Careers", "careers", "Page"], ["Contact", "contact", "Page"]
+    ].concat(D.projects.map(function (p) { return [p.title + " \u2013 " + p.client, "case?id=" + p.id, "Project"]; }))
+      .concat(D.updates.map(function (u) { return [u.title, "update?id=" + u.id, "Update"]; }))
+      .concat(D.team["Board of Directors"].map(function (p) { return [p.name + " \u2013 " + p.role, "about#team-section", "Team"]; }));
     function render(q) {
       q = q.trim().toLowerCase();
       var r = (q ? index.filter(function (x) { return x[0].toLowerCase().indexOf(q) > -1; }) : index.slice(0, 8)).slice(0, 12);
@@ -197,7 +197,7 @@
   function footer() {
     var c = D.contact, f = '<footer class="site-footer"><div class="wrap"><div class="foot-grid">' +
       '<div><img src="assets/img/logo.jpg" alt="ORG India" width="160" height="40"><p>Six decades of market research insight. India\u2019s pioneering research institution, founded in 2004.</p><p>Branches: ' + c.branches.join(" | ") + "</p></div>" +
-      '<div><h5>Company</h5><ul><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="work.html">Our Work</a></li><li><a href="events-media.html">Events &amp; Media</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div>' +
+      '<div><h5>Company</h5><ul><li><a href="about">About Us</a></li><li><a href="services">Services</a></li><li><a href="work">Our Work</a></li><li><a href="events-media">Events &amp; Media</a></li><li><a href="careers">Careers</a></li><li><a href="contact">Contact</a></li></ul></div>' +
       '<div><h5>Get in Touch</h5><div class="foot-row">' + I.pin + "<address><strong>Registered Office</strong><br>" + c.address.join("<br>") + '</address></div><div class="foot-row">' + I.phone + '<p>' + c.phone + '</p></div><div class="foot-row">' + I.mail + '<p><a href="mailto:' + c.email + '">' + c.email + "</a></p></div></div></div></div>" +
       '<div class="foot-bottom"><div class="wrap">\u00A9 2026 ORG India. All rights reserved. Market Research \u00B7 Est. 2004</div></div></footer>';
     var m = document.getElementById("site-footer"); if (m) m.innerHTML = f;
@@ -248,7 +248,7 @@
       pb.addEventListener("click", function () { setPaused(!paused); }); ui.appendChild(pb); setPaused(false);
     }
     go(0); restart();
-    var wn = $("#hero-news-list"); if (wn) wn.innerHTML = D.updates.slice(0, 4).map(function (u, i) { return '<a class="news-card" href="update.html?id=' + u.id + '">' + imgTag(pick(i)) + '<span><span class="tag">New</span><span class="t">' + esc(u.title) + "</span></span></a>"; }).join("");
+    var wn = $("#hero-news-list"); if (wn) wn.innerHTML = D.updates.slice(0, 4).map(function (u, i) { return '<a class="news-card" href="update?id=' + u.id + '">' + imgTag(pick(i)) + '<span><span class="tag">New</span><span class="t">' + esc(u.title) + "</span></span></a>"; }).join("");
   }
 
 
@@ -417,7 +417,7 @@
      ═══════════════════════════════════════════════════════════════ */
   /* ── renderers ── */
   function projectCard(p) {
-    return '<article class="project"><span class="meta">' + esc(p.client) + "</span><h3>" + esc(p.title) + "</h3><p>" + esc(p.summary) + '</p><div class="scale"><span>' + esc(p.scale) + '</span><a class="arrow-link" href="case.html?id=' + p.id + '" aria-label="Case summary: ' + esc(p.title) + '">Case</a></div></article>';
+    return '<article class="project"><span class="meta">' + esc(p.client) + "</span><h3>" + esc(p.title) + "</h3><p>" + esc(p.summary) + '</p><div class="scale"><span>' + esc(p.scale) + '</span><a class="arrow-link" href="case?id=' + p.id + '" aria-label="Case summary: ' + esc(p.title) + '">Case</a></div></article>';
   }
   function resCard(href, img, tagCls, tag, title, p, foot) { return '<a class="res" href="' + href + '">' + imgTag(img) + '<span class="tag ' + tagCls + '">' + tag + '</span><div class="rb"><h3>' + esc(title) + "</h3>" + (p ? "<p>" + esc(p) + "</p>" : "") + (foot ? "<small>" + foot + "</small>" : "") + "</div></a>"; }
 
@@ -426,13 +426,13 @@
     var sp = $("#home-projects"); if (sp) sp.innerHTML = D.projects.slice(0, 8).map(projectCard).join("");
     var rs = $("#home-resources"); if (rs) {
       var out = [];
-      D.updates.slice(0, 3).forEach(function (u, i) { out.push(resCard("update.html?id=" + u.id, pick(i + 1), "cta", "Update", u.title, "", u.year + " \u00B7 " + esc(u.sector))); });
-      D.blogs.forEach(function (b, i) { out.push(resCard("events-media.html#insights", pick(i), "dark", "Blog", b.title, "", esc(b.cat))); });
+      D.updates.slice(0, 3).forEach(function (u, i) { out.push(resCard("update?id=" + u.id, pick(i + 1), "cta", "Update", u.title, "", u.year + " \u00B7 " + esc(u.sector))); });
+      D.blogs.forEach(function (b, i) { out.push(resCard("events-media#insights", pick(i), "dark", "Blog", b.title, "", esc(b.cat))); });
       rs.innerHTML = out.join("");
     }
     var fl = $("#flags"); if (fl) fl.innerHTML = [["ng", "Nigeria"], ["bd", "Bangladesh"], ["lk", "Sri Lanka"], ["np", "Nepal"]].map(function (f) { return '<div class="flag">' + flagSvg(f[0]) + "<span>" + f[1] + "</span></div>"; }).join("");
     $$(".cc-head .ic").forEach(function (el) { el.innerHTML = I.tick; });
-    var sl = $("#sol-list"); if (sl) sl.innerHTML = [["Retail Research", "services.html#retail", "cart"], ["Social Research", "services.html#social", "people"], ["Consumer Consulting", "services.html#consumer", "pulse"], ["B2B Consulting", "services.html#b2b", "chip"]].map(function (x) { return '<a href="' + x[1] + '"><span class="ti">' + I[x[2]] + "</span>" + x[0] + "</a>"; }).join("");
+    var sl = $("#sol-list"); if (sl) sl.innerHTML = [["Retail Research", "services#retail", "cart"], ["Social Research", "services#social", "people"], ["Consumer Consulting", "services#consumer", "pulse"], ["B2B Consulting", "services#b2b", "chip"]].map(function (x) { return '<a href="' + x[1] + '"><span class="ti">' + I[x[2]] + "</span>" + x[0] + "</a>"; }).join("");
     bindEnquiry($("#home-form"));
   }
 
@@ -468,7 +468,7 @@
     var sp = $("#spotlight"); if (sp) sp.innerHTML = D.projects.map(projectCard).join("");
     var sec = $("#sectors-grid"); if (sec) sec.innerHTML = D.sectors.map(function (s) {
       var n = D.projects.filter(function (p) { return p.sector === s.id; }).length;
-      return '<a class="sector" href="work.html?sector=' + s.id + '#gallery">' + I[s.icon] + "<b>" + esc(s.name) + "</b><span>" + n + (n === 1 ? " study" : " studies") + "</span></a>";
+      return '<a class="sector" href="work?sector=' + s.id + '#gallery">' + I[s.icon] + "<b>" + esc(s.name) + "</b><span>" + n + (n === 1 ? " study" : " studies") + "</span></a>";
     }).join("");
     var cl = $("#clients"); if (cl) cl.innerHTML = D.clientGroups.map(function (g) { return "<div><h3>" + esc(g.title) + "</h3><ul>" + g.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul></div>"; }).join("");
     var g = $("#gallery-grid"); if (!g) return;
@@ -481,7 +481,7 @@
       var list = D.projects.filter(function (p) { return (!fs.value || p.sector === fs.value) && (!fm.value || p.method === fm.value); });
       $("#gallery-count").textContent = list.length + (list.length === 1 ? " project" : " projects");
       g.innerHTML = list.length ? list.map(function (p) {
-        return '<a class="gal-card" href="case.html?id=' + p.id + '"><span class="client">' + esc(p.client) + "</span><h3>" + esc(p.title) + '</h3><div class="tags"><span class="tag">' + esc(sectorName(p.sector)) + '</span><span class="tag method">' + esc(p.method) + "</span></div><p>" + esc(p.summary) + '</p><span class="scale">' + esc(p.scale) + "</span></a>";
+        return '<a class="gal-card" href="case?id=' + p.id + '"><span class="client">' + esc(p.client) + "</span><h3>" + esc(p.title) + '</h3><div class="tags"><span class="tag">' + esc(sectorName(p.sector)) + '</span><span class="tag method">' + esc(p.method) + "</span></div><p>" + esc(p.summary) + '</p><span class="scale">' + esc(p.scale) + "</span></a>";
       }).join("") : '<div class="empty" style="grid-column:1/-1">No projects match these filters yet.</div>';
     }
     fs.addEventListener("change", draw); fm.addEventListener("change", draw); draw();
@@ -494,7 +494,7 @@
     $("#case-facts").innerHTML = [["Client", p.client], ["Research question", p.question], ["Method", p.method], ["Coverage", p.coverage], ["Sector", sectorName(p.sector)]].concat(p.fy ? [["Period", "FY " + p.fy]] : []).map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
     $("#case-summary").textContent = p.summary;
     var i = D.projects.indexOf(p), nx = D.projects[(i + 1) % D.projects.length];
-    $("#case-next").href = "case.html?id=" + nx.id; $("#case-next").textContent = "Next: " + nx.title;
+    $("#case-next").href = "case?id=" + nx.id; $("#case-next").textContent = "Next: " + nx.title;
   }
 
   /* UPDATES list page (updates.html): year and sector filters */
@@ -506,7 +506,7 @@
     fs.innerHTML = '<option value="">All sectors</option>' + secs.map(function (s) { return "<option>" + esc(s) + "</option>"; }).join("");
     function draw() {
       var r = D.updates.filter(function (u) { return (!fy.value || String(u.year) === fy.value) && (!fs.value || u.sector === fs.value); });
-      list.innerHTML = r.length ? r.map(function (u) { return '<a class="list-card" href="update.html?id=' + u.id + '"><span class="when">' + u.year + " \u00B7 " + esc(u.sector) + "</span><h3>" + esc(u.title) + "</h3><p>" + esc(u.excerpt) + '</p><span class="arrow-link">Learn more</span></a>'; }).join("") : '<div class="empty">No updates match these filters.</div>';
+      list.innerHTML = r.length ? r.map(function (u) { return '<a class="list-card" href="update?id=' + u.id + '"><span class="when">' + u.year + " \u00B7 " + esc(u.sector) + "</span><h3>" + esc(u.title) + "</h3><p>" + esc(u.excerpt) + '</p><span class="arrow-link">Learn more</span></a>'; }).join("") : '<div class="empty">No updates match these filters.</div>';
     }
     fy.addEventListener("change", draw); fs.addEventListener("change", draw); draw();
   }
@@ -517,11 +517,11 @@
     $("#u-title").textContent = u.title; $("#u-meta").textContent = u.sector + " \u00B7 " + u.year;
     $("#u-body").innerHTML = u.body.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
     var others = D.updates.filter(function (x) { return x !== u; }).slice(0, 2);
-    $("#u-more").innerHTML = others.map(function (x) { return '<a class="list-card" href="update.html?id=' + x.id + '"><span class="when">' + x.year + "</span><h3>" + esc(x.title) + '</h3><span class="arrow-link">Read more</span></a>'; }).join("");
+    $("#u-more").innerHTML = others.map(function (x) { return '<a class="list-card" href="update?id=' + x.id + '"><span class="when">' + x.year + "</span><h3>" + esc(x.title) + '</h3><span class="arrow-link">Read more</span></a>'; }).join("");
   }
   /* EVENTS & MEDIA page: insights cards, perspectives, CXO newsletter sign-up */
   function events() {
-    var a = $("#insights-grid"); if (a) a.innerHTML = D.insights.map(function (i, k) { return resCard("updates.html", pick(k + 1), k === 2 ? "accent" : "brand", i.cat, i.title, i.summary, ""); }).join("");
+    var a = $("#insights-grid"); if (a) a.innerHTML = D.insights.map(function (i, k) { return resCard("updates", pick(k + 1), k === 2 ? "accent" : "brand", i.cat, i.title, i.summary, ""); }).join("");
     var p = $("#perspectives"); if (p) p.innerHTML = D.perspectives.map(function (x) { return '<article class="card"><span class="meta">' + esc(x.author) + " \u00B7 " + esc(x.role) + "</span><h3>" + esc(x.title) + "</h3></article>"; }).join("");
     var f = $("#newsletter"); if (f) f.addEventListener("submit", function (e) {
       e.preventDefault(); var inp = $("input", f), em = inp.value.trim();
@@ -537,7 +537,7 @@
   /* CAREERS page: open roles from data.js */
   function careers() {
     var r = $("#roles"); if (!r) return;
-    r.innerHTML = D.roles.map(function (x) { return '<article class="job"><div><h3>' + esc(x.title) + "</h3><p>" + esc(x.resp) + '</p></div><dl><dt>Location</dt><dd>' + esc(x.loc) + "</dd><dt>Experience</dt><dd>" + esc(x.exp) + '</dd></dl><a class="btn btn--pill" href="contact.html?role=' + encodeURIComponent(x.title) + '#enquiry">Apply now</a></article>'; }).join("");
+    r.innerHTML = D.roles.map(function (x) { return '<article class="job"><div><h3>' + esc(x.title) + "</h3><p>" + esc(x.resp) + '</p></div><dl><dt>Location</dt><dd>' + esc(x.loc) + "</dd><dt>Experience</dt><dd>" + esc(x.exp) + '</dd></dl><a class="btn btn--pill" href="contact?role=' + encodeURIComponent(x.title) + '#enquiry">Apply now</a></article>'; }).join("");
   }
   /* CONTACT page: pre-selects a role when coming from "Apply now", shows branches, handles the enquiry form */
   function contact() {

@@ -35,14 +35,14 @@ for (const f of pages) {
   for (const m of s.matchAll(/\b(?:src|href)="([^"#?][^"]*)"/g)) {
     const u = m[1];
     if (/^(https?:|mailto:|tel:|data:)/.test(u)) continue;
-    if (!fs.existsSync(path.join(root, u.split(/[?#]/)[0]))) bad(f + ": links to a missing file: " + u);
+    const t = u.split(/[?#]/)[0]; if (!fs.existsSync(path.join(root, t)) && !fs.existsSync(path.join(root, t + ".html"))) bad(f + ": links to a missing file: " + u);
   }
 }
 
 const main = read("assets/js/main.js");
 const anchors = [];
-for (const f of pages) for (const m of read(f).replace(/<!--[\s\S]*?-->/g, "").matchAll(/href="([\w-]+\.html)#([\w-]+)"/g)) anchors.push([f, m[1], m[2]]);
-for (const m of main.matchAll(/href: "([\w-]+\.html)#([\w-]+)"/g)) anchors.push(["main.js", m[1], m[2]]);
+for (const f of pages) for (const m of read(f).replace(/<!--[\s\S]*?-->/g, "").matchAll(/href="([\w-]+)#([\w-]+)"/g)) anchors.push([f, m[1] + ".html", m[2]]);
+for (const m of main.matchAll(/href: "([\w-]+)#([\w-]+)"/g)) anchors.push(["main.js", m[1] + ".html", m[2]]);
 for (const [from, page, id] of anchors) if (!ids[page] || !ids[page].has(id)) bad(from + ": anchor #" + id + " not found on " + page);
 
 global.window = {};

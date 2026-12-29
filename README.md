@@ -45,6 +45,8 @@ The official website of **ORG India** (Operations Research Guild India Private L
 | Careers | `careers.html` | Why join, open positions; Apply Now opens the contact page with that role selected |
 | Contact | `contact.html` | Enquiry form, registered office, phone, email, branches |
 
+Addresses are shown without `.html` (for example `/about`, `/case?id=...`). An old `/about.html` address is redirected to `/about` by `server.js`.
+
 Every page shares the same header (utility bar, logo, four mega-menus, search, Contact button) and footer, both built by `assets/js/main.js`.
 
 ### Features

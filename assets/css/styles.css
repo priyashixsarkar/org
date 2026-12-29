@@ -753,13 +753,13 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
 .update-card { padding: 26px 22px; }
 }
 
-/* ═══ 22. CARD MOTION ═══ every card: staggered entrance, then an outline on hover.
-   On hover a thin dark outline grows from just inside the card edge out to the edge, and a small arrow slides in at the bottom right. No fill colour is added and the card does not move.
-   TO CHANGE: outline colour = --line on .fx; thickness = border width in .fx::before; entrance speed = .card-anim.in-view; turn off = delete this section.*/
+/* ═══ 22. CARD MOTION ═══ every card: staggered entrance, then an outline and a lift on hover.
+   On hover the card rises a few pixels with a soft grey shadow, a thin dark outline grows from just inside the card edge out to the edge, and a small arrow slides in at the bottom right. No fill colour is added.
+   TO CHANGE: lift = translateY in .fx:hover; outline colour = --line on .fx; thickness = border width in .fx::before; entrance speed = .card-anim.in-view; turn off = delete this section.*/
 .card-anim { opacity: 0; }
 .card-anim.in-view { opacity: 1; animation: card-in .7s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 70ms); }
 @keyframes card-in { from { opacity: 0; transform: translateY(20px) scale(.985); } to { opacity: 1; transform: none; } }
-.fx { position: relative; overflow: hidden; --line: #0a0f3c; transition: box-shadow .35s, border-color .35s, background-color .35s; }
+.fx { position: relative; overflow: hidden; --line: #0a0f3c; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s, background-color .35s; }
 .fx > * { position: relative; z-index: 1; }
 .t-card.fx, .sector.fx { --line: #fff; }
 /* the outline: sits just inside the card edge and grows out to it on hover; the arrow slides in at the bottom right */
@@ -771,6 +771,7 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
 .carousel-track { padding: 14px 0 34px; margin: -12px 0 -26px; }
 @media (hover: hover) {
 .fx:has(.arrow-link)::after { content: none; } /* cards that already end with a "→ link" keep just that one arrow */
+.fx:hover { transform: translateY(-6px); box-shadow: 0 18px 34px rgba(0,6,60,.15); }
 .fx:hover::before { inset: 0; opacity: 1; }
 .fx:hover::after { opacity: 1; transform: none; }
 .fx:hover .cc-head .ic { transform: scale(1.1); }

@@ -200,9 +200,9 @@
       '<div class="foot-quick"><a href="tel:' + tel + '">' + I.phone + "<span>" + esc(c.phone) + '</span></a><a class="foot-mail" href="mailto:' + esc(c.email) + '">' + I.mail + "<span>" + esc(c.email) + "</span></a>" +
       (page === "contact" ? "" : '<a class="foot-cta" href="contact#enquiry">Enquire</a>') + "</div></div></div>" +
       '<div class="wrap"><div class="foot-grid">' +
-      '<div><img src="assets/img/logo.jpg" alt="ORG India" width="160" height="40"><p>Six decades of market research insight. India\u2019s pioneering research institution, founded in 2004.</p><p>Branches: ' + c.branches.join(" | ") + "</p></div>" +
+      '<div><p>Six decades of market research insight. India\u2019s pioneering research institution, founded in 2004.</p><p>Branches: ' + c.branches.join(" | ") + "</p></div>" +
       '<div><h5>Company</h5><ul><li><a href="about">About Us</a></li><li><a href="services">Services</a></li><li><a href="work">Our Work</a></li><li><a href="events-media">Events &amp; Media</a></li><li><a href="careers">Careers</a></li><li><a href="contact">Contact</a></li></ul></div>' +
-      '<div><h5>Get in Touch</h5><div class="foot-row">' + I.pin + "<address><strong>Registered Office</strong><br>" + c.address.join("<br>") + '</address></div><div class="foot-row">' + I.phone + '<p>' + c.phone + '</p></div><div class="foot-row">' + I.mail + '<p><a href="mailto:' + c.email + '">' + c.email + "</a></p></div></div></div></div>" +
+      '<div><h5>Get in Touch</h5><div class="foot-row">' + I.pin + "<address><strong>Registered Office</strong><br>" + c.address.join("<br>") + '</address></div></div></div></div>' +
       '<div class="foot-bottom"><div class="wrap">\u00A9 2026 ORG India. All rights reserved. Market Research \u00B7 Est. 2004</div></div></footer>';
     var m = document.getElementById("site-footer"); if (m) m.innerHTML = f;
   }

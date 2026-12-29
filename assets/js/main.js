@@ -306,6 +306,12 @@
     /* cards that are drawn later (gallery filters, carousels) get the same treatment */
     var main = $("main") || document.body, t = 0;
     if ("MutationObserver" in window) new MutationObserver(function () { clearTimeout(t); t = setTimeout(scan, 60); }).observe(main, { childList: true, subtree: true });
+    /* the orange glow inside a card follows the mouse */
+    var raf = 0;
+    document.addEventListener("mousemove", function (e) {
+      var c = e.target.closest && e.target.closest(".fx"); if (!c || raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; var r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+    });
   }
 
 

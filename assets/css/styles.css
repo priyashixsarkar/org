@@ -754,16 +754,16 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
 }
 
 /* ═══ 22. CARD MOTION ═══ every card: staggered entrance, then an outline and a lift on hover.
-   On hover the card rises a few pixels with a soft grey shadow, a thin dark outline grows from just inside the card edge out to the edge, a very light orange tint fades in inside the card, and a small arrow slides in at the bottom right.
-   TO CHANGE: lift = translateY in .fx:hover; orange tint strength = --tint on .fx (the last number is the opacity); outline colour = --line on .fx; thickness = border width in .fx::before; entrance speed = .card-anim.in-view; turn off = delete this section.*/
+   On hover the card rises a few pixels with a soft grey shadow, a thin dark outline grows from just inside the card edge out to the edge, a soft orange glow follows the cursor inside the card (like a spotlight), and a small arrow slides in at the bottom right.
+   TO CHANGE: lift = translateY in .fx:hover; glow strength = --tint on .fx (the last number is the opacity), glow size = the 260px in .fx::before; outline colour = --line on .fx; thickness = border width in .fx::before; entrance speed = .card-anim.in-view; turn off = delete this section.*/
 .card-anim { opacity: 0; }
 .card-anim.in-view { opacity: 1; animation: card-in .7s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 70ms); }
 @keyframes card-in { from { opacity: 0; transform: translateY(20px) scale(.985); } to { opacity: 1; transform: none; } }
-.fx { position: relative; overflow: hidden; --line: #0a0f3c; --tint: rgba(245,116,30,.07); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s, background-color .35s; }
+.fx { position: relative; overflow: hidden; --line: #0a0f3c; --mx: 50%; --my: 50%; --tint: rgba(245,116,30,.2); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s, background-color .35s; }
 .fx > * { position: relative; z-index: 1; }
-.t-card.fx, .sector.fx { --line: #fff; --tint: rgba(245,116,30,.14); }
+.t-card.fx, .sector.fx { --line: #fff; --tint: rgba(245,116,30,.3); }
 /* the outline: sits just inside the card edge and grows out to it on hover; the arrow slides in at the bottom right */
-.fx::before { content: ""; position: absolute; inset: 7px; border: 2px solid var(--line); border-radius: inherit; background: var(--tint); opacity: 0; pointer-events: none; z-index: 2; transition: inset .35s var(--ease), opacity .25s; }
+.fx::before { content: ""; position: absolute; inset: 7px; border: 2px solid var(--line); border-radius: inherit; background: radial-gradient(260px circle at var(--mx) var(--my), var(--tint), transparent 72%); opacity: 0; pointer-events: none; z-index: 2; transition: inset .35s var(--ease), opacity .25s; }
 .fx::after { content: "→"; position: absolute; right: 18px; bottom: 12px; font-size: 20px; font-weight: 700; line-height: 1; color: var(--line); opacity: 0; transform: translateX(-12px); pointer-events: none; z-index: 2; transition: transform .35s var(--ease), opacity .25s; }
 .cc-head .ic { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
 .res { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }

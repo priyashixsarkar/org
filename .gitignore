@@ -13,3 +13,9 @@ data/
 
 # pictures from scripts/generate_images.py that still contain a mark and need a person to look at them
 generated_images/*.NEEDS-REVIEW.*
+
+# Claude Code workspace folder and the picture-script output (the pictures the site uses are copied into assets/img)
+.claude/
+generated_images/
+# local copy of the live-server settings (contains passwords)
+.env.server

@@ -25,7 +25,7 @@ RUN (from the project folder)
   python scripts/generate_images.py --list-models         show which image models your key can use
 
 SAME LOOK AS THE SITE: the prompts follow the idea of the site's current hero pictures (cinematic, dark navy and blue, glowing
-network / light concepts), and those pictures (assets/img/hero-*.jpg) are attached to each request as style references.
+network / light concepts), and the four sample pictures in scripts/style-refs/ (the site's earlier hero images) are attached to each request as style references.
 Use --no-style-ref to turn the references off.
 
 HOW "NO LOGO" IS ENFORCED (two layers)
@@ -59,7 +59,7 @@ IMAGE_MODELS = ["gemini-2.5-flash-image", "gemini-2.5-flash-image-preview", "gem
 # to time, so if one answers "not found" the next is tried automatically ("-latest" always points at a current one).
 CHECK_MODELS = ["gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"]
 
-# Look of the pictures. It is matched to the site's existing hero images (assets/img/hero-*.jpg): cinematic, conceptual,
+# Look of the pictures. It is matched to the site's earlier hero images (scripts/style-refs/): cinematic, conceptual,
 # dark navy / deep blue with a cool glow and a few warm accents. Appended to EVERY prompt.
 STYLE = (
     "Cinematic conceptual photograph in the same visual style as the reference pictures: dark navy and deep blue palette, "
@@ -220,12 +220,12 @@ def style_ref_parts(enabled):
     if _ref_parts is None:
         _ref_parts = []
         for f in STYLE_REFS:
-            path = ROOT / "assets" / "img" / f
+            path = ROOT / "scripts" / "style-refs" / f
             if path.exists():
                 mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
                 _ref_parts.append({"inlineData": {"mimeType": mime, "data": base64.b64encode(path.read_bytes()).decode("ascii")}})
         if not _ref_parts:
-            say("      (no style reference pictures found in assets/img, using the written style only)")
+            say("      (no style reference pictures found in scripts/style-refs, using the written style only)")
     return _ref_parts
 
 

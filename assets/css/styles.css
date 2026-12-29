@@ -934,6 +934,7 @@ input, select, textarea { border-color: var(--box); }
 /* orange is no longer a fill: buttons are blue (white on dark sections), labels and bullets blue or green */
 .btn { background: var(--brand); }
 .btn:hover { background: var(--brand-dark); }
+.btn--outline:hover { background: #fff; color: var(--brand); } /* outline buttons: white fill with blue text on hover (without this line the dark fill above hides the text) */
 .hero .btn:not(.btn--outline), .photo-hero .btn:not(.btn--outline), .bg-night .btn:not(.btn--outline),
 .contact-band .btn:not(.btn--outline), .approach .btn:not(.btn--outline), .svc-section.dark .btn:not(.btn--outline),
 .intro-band .btn:not(.btn--outline), .mega-promo .btn:not(.btn--outline), .modal-side .btn:not(.btn--outline) { background: #fff; color: var(--brand); }

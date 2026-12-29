@@ -35,6 +35,7 @@ The official website of **ORG India** (Operations Research Guild India Private L
 15. [Updating the live site](#updating-the-live-site)
 16. [Troubleshooting](#troubleshooting)
 17. [Content that needs ORG India sign-off](#content-that-needs-org-india-sign-off)
+18. [Ownership and access](#ownership-and-access)
 
 ## What visitors can do
 
@@ -318,6 +319,35 @@ Taken from the brief's own flags and from gaps found while building:
 - **Footer phone:** the brief's footer has a placeholder mobile number. The site uses the registered-office landline from orgindia.com: +91 33 2283 0663 / 0742.
 - **Client logos:** text lists are used. Replace with approved logo artwork.
 - **Airports figure:** the brief says 58 airports. The current orgindia.com says 61. The site follows the brief.
+
+## Ownership and access
+
+**Who looks after the site**
+
+| | |
+|---|---|
+| Maintainer | Priyashi Sarkar |
+| Owner of the content | ORG India (Operations Research Guild India Private Limited) |
+| Public contact shown on the site | orgindia@orgindia.com, +91 33 2283 0663 / 0742 |
+| Where enquiries are sent | The address set as `MAIL_TO` in the server's `.env` |
+
+**Who needs access to what** (ask the maintainer; never share logins in chat, email or Git)
+
+| System | What it is used for |
+|---|---|
+| GitHub: `priyashixsarkar/org` (private repository) | The code. Pushing to `main` is how changes are saved |
+| DigitalOcean | The Droplet (server) that runs the site, reached over SSH, for example with Termius |
+| DNS for `pulsefe.org` (Amazon Route 53) | The `orgindia` address that points to the server's IP. Needed only to change the address or the server |
+| The sending mailbox (Gmail / Google Workspace) | Sends the enquiry emails. It uses a 16-letter App Password stored only in the server's `.env` |
+| Let's Encrypt | The HTTPS certificate. Renews by itself, and no login is needed |
+
+**If something is lost or shared by mistake:** delete the old password, token or key at its provider, create a new one, put it in the server's `.env`, and run `pm2 restart org`. Nothing secret is ever stored in Git.
+
+**If the site is down:** log in to the server, run `pm2 status` and `pm2 logs org`, and see "Troubleshooting" above.
+
+## Licence and ownership
+
+The code, text, pictures and logos in this repository are for ORG India's website. They are not open source and may not be copied or reused without ORG India's permission. The ISO, MRSI and ESOMAR logos belong to those organisations.
 
 ## Credits
 

@@ -52,7 +52,7 @@ Every page shares the same header (utility bar, logo, four mega-menus, search, C
 ### Features
 
 - **Mega-menus** with descriptions and a promo box, for mouse, touch and keyboard.
-- **Fixed head and footer bar:** the top bar and header stay on screen while scrolling. A slim bar with phone, email and an Enquire button stays at the bottom and slides away when the full footer comes into view.
+- **Fixed head, peeking footer:** the top bar and header stay on screen while scrolling. The footer is pinned to the bottom with only its top strip showing (logo, phone, email, Enquire); when you reach the end the rest of the footer slides up.
 - **Site search** pop-up that finds pages, services, projects, updates and board members.
 - **Home hero** that changes every 7.5 seconds, with dots and a pause button.
 - **Solutions circle** that rotates, and four **flip cards** (hover on desktop, tap on touch screens).

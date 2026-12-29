@@ -13,7 +13,7 @@
      8. Comparison, testimonials, trust      19. Contact page form
      9. Carousels & resource cards           20. Scroll reveal
     10. Contact band & form fields           21. Responsive (tablet & phone)
-    11. Photo hero (inner pages)             22. Card motion (22b. Page motion, 22d. Fixed head & footer bar)   23. Colour roles (wins over 1-22)   24. Print
+    11. Photo hero (inner pages)             22. Card motion (22b. Page motion, 22d. Fixed head & peeking footer)   23. Colour roles (wins over 1-22)   24. Print
 
    QUICK CHANGES
      - Brand colours / fonts / widths ......... section 1 (variables just below)
@@ -885,23 +885,26 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px rgba(72,174,13
 .cc:has(a[href]):hover .arrow-link::after, .project:has(a[href]):hover .arrow-link::after, .prod:has(a[href]):hover .arrow-link::after { transform: translateX(4px); }
 .job:has(a[href]):hover .btn { filter: brightness(1.08); }
 
-/* ═══ 22d. FIXED HEAD & FOOTER BAR ═══
-   The utility bar and header stay at the top while scrolling. A slim bar (.dock) stays at the bottom in the footer's colour; when the real footer scrolls into view the bar slides away, so it blends into the full footer.
-   TO CHANGE: bar height = .dock .wrap height; bar colour = --footer (section 1); what it shows = dock() in main.js. */
+/* ═══ 22d. FIXED HEAD & PEEKING FOOTER ═══
+   The utility bar and header stay on screen while scrolling. The footer is pinned to the bottom of the screen with only its top strip (.foot-strip) showing;
+   when you scroll to the end the rest of the footer slides up and the strip becomes part of it. main.js (footerPin) measures the footer and sets --foot (full height) and --peek (strip height).
+   TO CHANGE: the strip's content = footer() in main.js; how much shows = the height of .foot-strip; to turn the pinning off, delete the "pin" line in main.js (footerPin). */
 #site-header { position: sticky; top: 0; z-index: 120; }
 .site-header { position: relative; top: auto; }
-.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 110; background: var(--footer); color: #fff; font-size: .82rem; box-shadow: 0 -6px 22px rgba(0,6,60,.2); transition: transform .4s cubic-bezier(.2,.7,.2,1), opacity .3s; }
-.dock .wrap { display: flex; align-items: center; gap: 22px; height: 46px; }
-.dock b { font-family: var(--head); font-size: .9rem; letter-spacing: .02em; }
-.dock a { color: #fff; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.dock a:hover { color: var(--accent); text-decoration: none; }
-.dock svg { width: 16px; height: 16px; flex: none; }
-.dock .dock-cta { margin-left: auto; border: 1px solid rgba(255,255,255,.65); border-radius: 999px; padding: 6px 18px; font-weight: 700; }
-.dock .dock-cta:hover { background: #fff; color: var(--footer); }
-.dock.off { transform: translateY(100%); opacity: 0; pointer-events: none; }
-@media (max-width: 640px) { .dock b, .dock .dock-mail { display: none; } .dock .wrap { gap: 14px; height: 44px; } }
-@media (prefers-reduced-motion: reduce) { .dock { transition: none; } }
-@media print { .dock { display: none; } }
+.foot-strip { background: var(--footer); border-bottom: 1px solid rgba(255,255,255,.12); }
+.foot-strip .wrap { display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 64px; }
+.foot-lock { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.foot-lock img { height: 34px; width: auto; border-radius: 2px; flex: none; }
+.foot-lock span { font-size: .82rem; color: rgba(255,255,255,.82); line-height: 1.35; }
+.foot-quick { display: flex; align-items: center; gap: 22px; font-size: .85rem; }
+.foot-quick a { color: #fff; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.foot-quick a:hover { color: var(--accent); text-decoration: none; }
+.foot-quick svg { width: 16px; height: 16px; flex: none; }
+.foot-quick .foot-cta { border: 1px solid rgba(255,255,255,.65); border-radius: 999px; padding: 7px 20px; font-weight: 700; }
+.foot-quick .foot-cta:hover { background: #fff; color: var(--footer); }
+.pin #site-footer { position: sticky; bottom: calc(var(--peek) - var(--foot)); z-index: 2; box-shadow: 0 -10px 30px rgba(0,6,60,.2); }
+@media (max-width: 780px) { .foot-lock span, .foot-quick .foot-mail { display: none; } .foot-quick { gap: 14px; } .foot-strip .wrap { min-height: 58px; } }
+@media print { .pin #site-footer { position: static; box-shadow: none; } }
 
 /* ═══ 23. COLOUR ROLES ═══ (ORG brand brief: "Our preferred colour scheme"). Keep this section after sections 1-22 so it overrides them (section 24, print, comes after it).
    Blue   #000297  content boxes and their borders (and primary buttons)

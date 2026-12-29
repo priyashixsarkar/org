@@ -6,7 +6,7 @@
    MAP OF THIS FILE (search for the number, e.g. "5." to jump):
      1. Icons                 6. Scroll effects (counters, reveal)
      2. Flags                 7. Card motion
-     3. Header, footer & footer bar       8. Solutions flip cards
+     3. Header & footer       8. Solutions flip cards
      4. Carousels             9. Forms
      5. Home hero slider     10. Page builders (home, about, work, case, updates, events, careers, contact)
      BOOT (bottom) = what runs on load
@@ -195,23 +195,24 @@
 
   /* builds the footer (company links, address, phone, email, branches). Address/phone/email come from data.js "contact". */
   function footer() {
-    var c = D.contact, f = '<footer class="site-footer"><div class="wrap"><div class="foot-grid">' +
+    var c = D.contact, tel = c.phone.split("/")[0].replace(/[^\d+]/g, ""), f = '<footer class="site-footer">' +
+      '<div class="foot-strip"><div class="wrap"><div class="foot-lock"><img src="assets/img/logo.jpg" alt="ORG India" width="136" height="34"><span>Operations Research Guild India \u00B7 Est. 2004</span></div>' +
+      '<div class="foot-quick"><a href="tel:' + tel + '">' + I.phone + "<span>" + esc(c.phone) + '</span></a><a class="foot-mail" href="mailto:' + esc(c.email) + '">' + I.mail + "<span>" + esc(c.email) + "</span></a>" +
+      (page === "contact" ? "" : '<a class="foot-cta" href="contact#enquiry">Enquire</a>') + "</div></div></div>" +
+      '<div class="wrap"><div class="foot-grid">' +
       '<div><img src="assets/img/logo.jpg" alt="ORG India" width="160" height="40"><p>Six decades of market research insight. India\u2019s pioneering research institution, founded in 2004.</p><p>Branches: ' + c.branches.join(" | ") + "</p></div>" +
       '<div><h5>Company</h5><ul><li><a href="about">About Us</a></li><li><a href="services">Services</a></li><li><a href="work">Our Work</a></li><li><a href="events-media">Events &amp; Media</a></li><li><a href="careers">Careers</a></li><li><a href="contact">Contact</a></li></ul></div>' +
       '<div><h5>Get in Touch</h5><div class="foot-row">' + I.pin + "<address><strong>Registered Office</strong><br>" + c.address.join("<br>") + '</address></div><div class="foot-row">' + I.phone + '<p>' + c.phone + '</p></div><div class="foot-row">' + I.mail + '<p><a href="mailto:' + c.email + '">' + c.email + "</a></p></div></div></div></div>" +
       '<div class="foot-bottom"><div class="wrap">\u00A9 2026 ORG India. All rights reserved. Market Research \u00B7 Est. 2004</div></div></footer>';
     var m = document.getElementById("site-footer"); if (m) m.innerHTML = f;
   }
-  /* a slim bar fixed to the bottom of the screen (phone, email, Enquire). It slides away when the full footer comes into view, so it blends into it */
-  function dock() {
-    var c = D.contact, f = $(".site-footer"); if (!f) return;
-    var tel = c.phone.split("/")[0].replace(/[^\d+]/g, "");
-    var d = document.createElement("div"); d.className = "dock"; d.id = "dock";
-    d.innerHTML = '<div class="wrap"><b>ORG India</b><a href="tel:' + tel + '">' + I.phone + "<span>" + esc(c.phone) + '</span></a><a class="dock-mail" href="mailto:' + esc(c.email) + '">' + I.mail + "<span>" + esc(c.email) + "</span></a>" +
-      (page === "contact" ? "" : '<a class="dock-cta" href="contact#enquiry">Enquire</a>') + "</div>";
-    document.body.appendChild(d);
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { d.classList.toggle("off", e[0].isIntersecting); }, { threshold: 0 }).observe(f);
-    else window.addEventListener("scroll", function () { d.classList.toggle("off", f.getBoundingClientRect().top < window.innerHeight); }, { passive: true });
+  /* pins the footer to the bottom of the screen with only its top strip showing; the rest slides up when you reach the end (see CSS 22d). Delete the "pin" class line to switch this off. */
+  function footerPin() {
+    var f = $(".site-footer"), s = $(".foot-strip"); if (!f || !s) return;
+    function measure() { var r = document.documentElement.style; r.setProperty("--foot", f.offsetHeight + "px"); r.setProperty("--peek", s.offsetHeight + "px"); }
+    measure(); window.addEventListener("resize", measure); window.addEventListener("load", measure);
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(f);
+    document.documentElement.classList.add("pin");
   }
 
 
@@ -582,7 +583,7 @@
      To add a new page: give its <body> a data-page name, write a function for it above, and add it to runners.
      ═══════════════════════════════════════════════════════════════ */
   /* ── boot ── */
-  header(); footer(); dock();
+  header(); footer(); footerPin();
   var runners = { home: home, about: about, work: work, case: casePage, updates: updatesPage, update: updatePage, events: events, careers: careers, contact: contact };
   if (runners[page]) runners[page]();
   $$("[data-carousel-host]").forEach(function (host) { var nav = $("[data-nav]", host); if (nav) nav.innerHTML = navBtns; carousel(host); });

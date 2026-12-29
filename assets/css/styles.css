@@ -754,15 +754,15 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
 }
 
 /* ═══ 22. CARD MOTION ═══ every card: staggered entrance, lift, cursor-following sheen, growing accent bar.
-   TO CHANGE: entrance speed = .card-anim.in-view animation; hover lift = .fx:hover; colour glow that follows the cursor = .fx::before (soft fill) and .fx::after (glowing edge), colours --sheen / --ring-a / --ring-b; turn off = delete this section.
+   TO CHANGE: entrance speed = .card-anim.in-view animation; hover lift = .fx:hover; colour wash that follows the cursor = .fx::before (colours --glow-a green core, --glow-b blue halo); the bottom line grows outward from where the cursor is = .fx::after; turn off = delete this section.
    main.js adds .card-anim (entrance) and .fx (hover effects) to the cards and sets --d, --mx, --my */
 .card-anim { opacity: 0; }
 .card-anim.in-view { opacity: 1; animation: card-in .7s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 70ms); }
 @keyframes card-in { from { opacity: 0; transform: translateY(20px) scale(.985); } to { opacity: 1; transform: none; } }
-.fx { position: relative; overflow: hidden; --mx: -400px; --my: -400px; --sheen: rgba(72,174,136,.2); --ring-a: var(--accent); --ring-b: var(--brand); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s, background-color .35s; }
-.t-card.fx, .sector.fx { --sheen: rgba(255,255,255,.15); --ring-b: #fff; }
-.fx::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(300px circle at var(--mx) var(--my), var(--sheen), transparent 72%); }
-.fx::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(260px circle at var(--mx) var(--my), var(--ring-a), var(--ring-b) 50%, transparent 76%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.fx { position: relative; overflow: hidden; --mx: -400px; --my: -400px; --glow-a: rgba(72,174,136,.28); --glow-b: rgba(0,2,151,.1); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s, background-color .35s; }
+.t-card.fx, .sector.fx { --glow-a: rgba(72,174,136,.3); --glow-b: rgba(255,255,255,.12); }
+.fx::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(240px 190px at var(--mx) var(--my), var(--glow-a), transparent 70%), radial-gradient(440px 340px at var(--mx) var(--my), var(--glow-b), transparent 75%); }
+.fx::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; pointer-events: none; background: linear-gradient(90deg, var(--accent), var(--brand)); transform: scaleX(0); transform-origin: var(--mx) 50%; transition: transform .5s cubic-bezier(.22,.61,.36,1); }
 .fx > * { position: relative; z-index: 1; }
 .cc-head .ic { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
 .res { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
@@ -772,7 +772,8 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
 @media (hover: hover) {
 .fx:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(0,6,60,.14); }
 .fx:hover::before { opacity: 1; }
-.fx:hover::after { opacity: 1; }
+.fx:hover::after { transform: scaleX(1); }
+.fx:hover { border-color: var(--accent); }
 .fx:hover .cc-head .ic { transform: scale(1.1); }
 .res:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(0,6,60,.24); }
 .res:hover .rb { transform: translateY(-3px); }

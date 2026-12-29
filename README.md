@@ -58,7 +58,7 @@ The official website of **ORG India** (Operations Research Guild India Private L
 | Events & Media | `events-media.html` | Featured story, insights archive, leadership perspectives, press, CXO newsletter sign-up |
 | Updates | `updates.html` | All updates, filtered by year and sector |
 | Update | `update.html?id=...` | One update in full |
-| Careers | `careers.html` | Why join, open positions with an Apply Now button that opens the enquiry form |
+| Careers | `careers.html` | Why join, open positions; Apply Now opens the contact page with that role already selected |
 | Contact | `contact.html` | Enquiry form, registered office, phone, email, branches |
 
 Every page shares the same header (utility bar, logo, four mega-menus, search, Contact button) and footer. They are built by `assets/js/main.js`.
@@ -66,7 +66,7 @@ Every page shares the same header (utility bar, logo, four mega-menus, search, C
 ## Features
 
 - **Mega-menus** with descriptions and a promo box, working with mouse, touch and keyboard.
-- **Site search** pop-up that finds pages, projects and updates.
+- **Site search** pop-up (header magnifier, closes with Esc) that finds pages, services, projects, updates and board members.
 - **Home hero** that changes every 7.5 seconds, with dots, a pause button and a "What's new" panel.
 - **Solutions circle** that rotates, and four **flip cards** (hover on desktop, tap on touch screens).
 - **Counters** that count up when they scroll into view.
@@ -86,10 +86,10 @@ Every page shares the same header (utility bar, logo, four mega-menus, search, C
   - orange `#F5741E` only for highlighted text, used very sparingly
   The roles are defined in section 23 ("Colour roles") at the end of `assets/css/styles.css`. The basic colours are variables at the top of the same file.
 - **Fonts:** Figtree for headings and Raleway for body text, loaded from Google Fonts. (Toluna's own heading font is proprietary; Figtree is the closest free match.)
-- **Pictures:** hero and card pictures were generated with Gemini (see the optional tool below). They contain no logos, text or real people. Team portraits and the world map are real artwork and are never replaced by generated pictures.
+- **Pictures:** the hero and card pictures were generated with Gemini (see the optional tool below). They are made without logos or text. Team portraits and the world map are real artwork, not generated pictures.
 - **Logos:** the ISO 9001:2015, MRSI and ESOMAR logos are shown on the About page (certifications), the home page (trust strip) and the Services page.
 - **Responsive:** laid out for desktop, tablet and phone.
-- **Accessibility:** a "skip to content" link, labelled controls, keyboard-friendly menus and pop-ups, alt text on images, focus outlines, text contrast checked, a pause button for the moving hero, and reduced-motion support.
+- **Accessibility:** a "skip to content" link, labelled controls, keyboard-friendly menus and pop-ups, alt text on images, focus outlines, a pause button for the moving hero, and reduced-motion support.
 
 ## How it works
 
@@ -134,7 +134,6 @@ org/
 │   └── style-refs/           four sample pictures that set the style for generate_images.py
 ├── deploy/droplet-setup.sh   one-time setup of a DigitalOcean server
 ├── DEPLOY.md                 step-by-step publishing guide
-├── .env.example              list of settings (copy to .env)
 ├── .vscode/                  VS Code tasks to start the site
 └── data/                     created at run time: saved enquiries (not in Git)
 ```
@@ -154,7 +153,7 @@ Every code file starts with a map of its sections, and each section carries a co
 | Slider speed, card animation, forms behaviour | `assets/js/main.js` (sections 5, 7 and 9) |
 | Pictures | replace the file in `assets/img/` and keep the same name |
 | Form rules, spam limit, where enquiries go | `server.js` and `.env` |
-| Port, admin token, mail account, recipient | `.env` (copy `.env.example`) |
+| Port, admin token, mail account, recipient | `.env` (see "Settings") |
 
 After editing pages or content, run `npm test` (see "Checks and tests").
 
@@ -173,7 +172,7 @@ On Windows PowerShell, if `npm` is blocked from running scripts, use `npm.cmd` i
 
 ## Settings (.env)
 
-Settings live in a file called `.env` in the project folder. It is **never** uploaded to GitHub and the browser can never read it. Copy `.env.example` to `.env` and fill it in. Real environment variables take priority over `.env`.
+Settings live in a file called `.env` in the project folder. It is **never** uploaded to GitHub and the browser can never read it. Create it as a plain text file with one `NAME=value` per line, using the table below. Real environment variables take priority over `.env`.
 
 | Setting | What it does | Default |
 |---|---|---|
@@ -187,7 +186,7 @@ Settings live in a file called `.env` in the project folder. It is **never** upl
 | `FORM_ENDPOINT`, `FORM_API_KEY` | Also forward every submission to this URL as JSON (CRM, Zapier) | off |
 | `GEMINI_API_KEY` | Used only by the optional picture tool, never by the website | none |
 
-Mail examples: Gmail or Google Workspace uses `smtp.gmail.com`, port `465`, and a 16-letter **App Password** (not the normal password). Microsoft 365 uses `smtp.office365.com`, port `587`.
+Mail example: Gmail or Google Workspace uses `smtp.gmail.com`, port `465`, and a 16-letter **App Password** (not the normal password). Any other mail provider works with its own SMTP host, port, user and password.
 
 ## Forms, email and the API
 

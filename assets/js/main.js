@@ -298,7 +298,7 @@
         if (!c.matches(NOFX)) c.classList.add("fx");
         if (!io) return;
         var sibs = Array.prototype.filter.call(c.parentNode.children, function (x) { return x.matches(ALL); });
-        c.style.setProperty("--d", Math.min(sibs.indexOf(c), 4));
+        c.style.setProperty("--d", Math.min(sibs.indexOf(c), 6));
         c.classList.add("card-anim"); io.observe(c);
       });
     }
@@ -306,7 +306,7 @@
     /* cards that are drawn later (gallery filters, carousels) get the same treatment */
     var main = $("main") || document.body, t = 0;
     if ("MutationObserver" in window) new MutationObserver(function () { clearTimeout(t); t = setTimeout(scan, 60); }).observe(main, { childList: true, subtree: true });
-    /* the orange glow inside a card follows the mouse */
+    if (!io) return;
     var raf = 0;
     document.addEventListener("mousemove", function (e) {
       var c = e.target.closest && e.target.closest(".fx"); if (!c || raf) return;
@@ -328,15 +328,16 @@
     function progress() { var h = document.documentElement.scrollHeight - window.innerHeight; bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ")"; tick = 0; }
     window.addEventListener("scroll", function () { if (!tick) tick = requestAnimationFrame(progress); }, { passive: true }); progress();
     if (!("IntersectionObserver" in window)) return;
-    var MOVE = "main h1,main h2,main h3,main h4,main p,main .eyebrow,main .btn,main .arrow-link,main img,main figure,main .acc-item";
+    var MOVE = "main h1,main h2,main h3,main h4,main p,main .eyebrow,main .pill,main .btn,main .arrow-link,main li,main img,main figure,main dl>div,main .chip,main .flag,main .form-grid>div,main .fgrid>*,main .acc-item,main .facts-table>div," +
+      "footer h5,footer p,footer li,footer img,footer address,footer .foot-row";
     var SKIP = ".card-anim,.reveal,.hero,.photo-hero,.mega,.search-pop,dialog,.orb,.sol-card,.carousel-track,.modal,.site-header,.utility,.modal-side";
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } }); }, { threshold: .08, rootMargin: "0px 0px -30px 0px" });
-    function variant(el) { var t = el.tagName; return (t === "IMG" || t === "FIGURE") ? "rv-zoom" : ""; }
+    function variant(el) { var t = el.tagName; return (t === "IMG" || t === "FIGURE") ? "rv-zoom" : (t === "LI" ? "rv-left" : (el.matches(".btn,.chip,.pill,.flag") ? "rv-pop" : "")); }
     function scan() {
       $$(MOVE).forEach(function (el) {
         if (el.hasAttribute("data-rv") || el.closest(SKIP)) return; el.setAttribute("data-rv", "");
         var sibs = Array.prototype.filter.call(el.parentNode.children, function (x) { return x.matches(MOVE); });
-        el.style.setProperty("--rd", Math.min(sibs.indexOf(el), 3));
+        el.style.setProperty("--rd", Math.min(sibs.indexOf(el), 6));
         el.classList.add("rv"); var v = variant(el); if (v) el.classList.add(v);
         io.observe(el);
       });

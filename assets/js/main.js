@@ -310,7 +310,7 @@
     var raf = 0;
     document.addEventListener("mousemove", function (e) {
       var c = e.target.closest && e.target.closest(".fx"); if (!c || raf) return;
-      raf = requestAnimationFrame(function () { raf = 0; var r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5, T = 5; c.style.setProperty("--ry", (px * T * 2).toFixed(2) + "deg"); c.style.setProperty("--rx", (-py * T * 2).toFixed(2) + "deg"); c.style.setProperty("--sx", (-px * 22).toFixed(1) + "px"); });
+      raf = requestAnimationFrame(function () { raf = 0; var r = c.getBoundingClientRect(); c.style.setProperty("--px", ((e.clientX - r.left) / r.width - .5).toFixed(3)); c.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
     });
   }
 

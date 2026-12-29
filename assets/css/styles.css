@@ -753,21 +753,23 @@ dialog.modal::backdrop { background: rgba(0,6,43,.7); backdrop-filter: blur(3px)
 .update-card { padding: 26px 22px; }
 }
 
-/* ═══ 22. CARD MOTION ═══ every card: staggered entrance, then a tilt and lift on hover.
-   Cards tilt gently towards the cursor and lift, with a neutral shadow that shifts the opposite way (no colour is added). main.js (cardMotion) sets --rx / --ry (tilt) and --sx (shadow shift) from the cursor position.
-   TO CHANGE: tilt strength = the 5 in cardMotion() (degrees); lift = translateY in .fx:hover; entrance speed = .card-anim.in-view; turn off = delete this section.*/
+/* ═══ 22. CARD MOTION ═══ every card: staggered entrance, then a lift with layered drift on hover.
+   Cards lift with a soft neutral shadow, and the things inside (label, title, text, footer line) drift a few pixels toward the cursor, each by a different amount, so the card feels layered. No colour is added. main.js (cardMotion) sets --px / --py (cursor position, -0.5 to 0.5).
+   TO CHANGE: drift strength = the --k numbers on .fx > * (pixels); lift = translateY in .fx:hover; entrance speed = .card-anim.in-view; turn off = delete this section.*/
 .card-anim { opacity: 0; }
 .card-anim.in-view { opacity: 1; animation: card-in .7s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 70ms); }
 @keyframes card-in { from { opacity: 0; transform: translateY(20px) scale(.985); } to { opacity: 1; transform: none; } }
-.fx { position: relative; overflow: hidden; --rx: 0deg; --ry: 0deg; --sx: 0px; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s, background-color .35s; }
-.fx > * { position: relative; z-index: 1; }
+.fx { position: relative; overflow: hidden; --px: 0; --py: 0; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s, background-color .35s; }
+.fx > * { position: relative; z-index: 1; --k: 8; transition: transform .3s cubic-bezier(.22,.61,.36,1); }
+.fx > :nth-child(2) { --k: 13; } .fx > :nth-child(3) { --k: 18; } .fx > :nth-child(n+4) { --k: 10; }
 .cc-head .ic { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
 .res { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
 .res .rb { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
 .carousel-track { padding: 14px 0 34px; margin: -12px 0 -26px; }
 .carousel-track .fx:hover { box-shadow: 0 10px 18px rgba(0,6,60,.16); }
 @media (hover: hover) {
-.fx:hover { transform: perspective(900px) translateY(-6px) rotateX(var(--rx)) rotateY(var(--ry)); box-shadow: var(--sx) 20px 38px rgba(0,6,60,.16); transition: transform .18s ease-out, box-shadow .3s; }
+.fx:hover { transform: translateY(-6px); box-shadow: 0 20px 38px rgba(0,6,60,.16); }
+.fx:hover > * { transform: translate(calc(var(--px) * var(--k) * 1px), calc(var(--py) * var(--k) * 1px)); }
 .fx:hover .cc-head .ic { transform: scale(1.1); }
 .res:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(0,6,60,.24); }
 .res:hover .rb { transform: translateY(-3px); }

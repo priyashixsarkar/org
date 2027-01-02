@@ -60,7 +60,7 @@ Every page shares the same header (utility bar, logo, four mega-menus, search, C
 - **Whole-card links:** a card with one link opens it when clicked anywhere on the card.
 - **Motion:** content fades in while scrolling, cards lift on hover, a thin progress bar shows scroll position. Switched off for visitors who ask for reduced motion.
 - **Accessibility and print:** a "skip to content" link, labelled controls, keyboard-friendly menus and pop-ups, alt text on all images, and print styles.
-- **Design:** blue `#000297` for boxes and buttons, green `#48AE88` for dividers, orange `#F5741E` only for highlighted text. Fonts are Figtree (headings) and Raleway (body) from Google Fonts. Hero and card pictures were generated with Gemini without logos or text.
+- **Design:** blue `#000297` for boxes and buttons, green `#48AE88` for dividers, orange `#FC6B01` (the orange of the logo) only for highlighted text. Fonts are Figtree (headings) and Raleway (body) from Google Fonts. Hero and card pictures were generated with Gemini without logos or text.
 
 ## How is it built?
 

@@ -925,10 +925,8 @@ input, select, textarea { border-color: var(--box); }
 /* more of the logo orange: a dot and soft orange border on the small section labels (pills), and an orange menu underline on hover */
 /* text inside the Solutions circle: sized from the circle's own width so whole words always fit (no more "Experienc / e") */
 .orb { container-type: inline-size; }
-.orb-inner > a { font-size: clamp(.78rem, calc((40cqw - 40px) / 6.1), 1.4rem); padding: 12px 6px 12px 14px; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.orb-inner > a { font-size: clamp(.78rem, 4.2cqw, 1.3rem); padding: 12px 6px 12px 14px; overflow-wrap: normal; word-break: normal; hyphens: none; }
 .orb-inner .a { padding-right: 34px; } .orb-inner .b { padding-left: 34px; }
-/* like the Toluna layout: the right-hand cards sit a little lower than the left-hand ones (wide screens only) */
-@media (min-width: 1101px) { .solutions-grid > .sol-col:last-child { transform: translateY(10px); } }
 .pill::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--cta); margin-right: 9px; vertical-align: 1px; }
 .pill { border-color: rgba(252,107,1,.55); }
 .pill.light { border-color: rgba(252,107,1,.45); }

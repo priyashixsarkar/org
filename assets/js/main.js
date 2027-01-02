@@ -142,7 +142,7 @@
     }).join("");
     var h = '<a class="skip" href="#main">Skip to content</a>' +
       '<div class="utility"><div class="wrap"><a href="about">About</a><a href="careers">Careers</a><a href="updates">Updates</a></div></div>' +
-      '<header class="site-header"><div class="wrap"><a class="brand-logo" href="/" aria-label="ORG India home"><img src="assets/img/logo.jpg" alt="ORG India" width="168" height="42"></a>' +
+      '<header class="site-header"><div class="wrap"><a class="brand-logo" href="/" aria-label="ORG India home"><img src="assets/img/logo.png" alt="ORG India" width="148" height="42"></a>' +
       '<nav class="nav" id="nav" aria-label="Primary"><ul>' + nav + '</ul><div class="nav-tools"><button class="icon-btn" type="button" id="search-open" aria-label="Search the site">' + I.search + '</button><a class="btn btn--pill" href="contact">Contact Us</a></div></nav>' +
       '<button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">' + I.menu + "</button></div></header>" +
       '<div class="search-pop" id="search-pop" role="dialog" aria-modal="true" aria-label="Search"><div class="search-box"><input type="text" id="search-input" placeholder="Search services, projects, updates\u2026" aria-label="Search"><div class="search-results" id="search-results"></div></div></div>';
@@ -196,7 +196,7 @@
   /* builds the footer (company links, address, phone, email, branches). Address/phone/email come from data.js "contact". */
   function footer() {
     var c = D.contact, tel = c.phone.split("/")[0].replace(/[^\d+]/g, ""), f = '<footer class="site-footer">' +
-      '<div class="foot-strip"><div class="wrap"><div class="foot-lock"><img src="assets/img/logo.jpg" alt="ORG India" width="136" height="34"><span>Operations Research Guild India \u00B7 Est. 2004</span></div>' +
+      '<div class="foot-strip"><div class="wrap"><div class="foot-lock"><img src="assets/img/logo.png" alt="ORG India" width="120" height="34"><span>Operations Research Guild India \u00B7 Est. 2004</span></div>' +
       '<div class="foot-quick"><a href="tel:' + tel + '">' + I.phone + "<span>" + esc(c.phone) + '</span></a><a class="foot-mail" href="mailto:' + esc(c.email) + '">' + I.mail + "<span>" + esc(c.email) + "</span></a>" +
       (page === "contact" ? "" : '<a class="foot-cta" href="contact#enquiry">Enquire</a>') + "</div></div></div>" +
       '<div class="wrap"><div class="foot-grid">' +
